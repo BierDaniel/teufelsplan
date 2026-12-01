@@ -328,6 +328,8 @@ body.stu #top,body.stu #timer{display:none!important}
 .shist>div:not(.muted){display:grid;grid-template-columns:1fr auto auto;gap:.8rem;align-items:center;border-left:5px solid var(--tc);padding:.3rem .6rem;border-radius:8px;background:#ffffff08}
 .shist b{font-family:ui-monospace,Consolas,monospace;font-size:1.3rem;letter-spacing:.15em}
 
+.fexpl{max-width:52rem;margin:0 auto 1rem;padding:.7rem 1rem;border-radius:14px;background:#f2c14e14;border:1px solid #f2c14e44;color:#f7dc95;font-size:1.15rem;line-height:1.4}
+
 </style>
 </head>
 <body>
@@ -2821,7 +2823,8 @@ function nextOrEnd(isLast, nextAction, nextLabel) {
 }
 
 /* ================= Handy-Modus (Echtzeit über MQTT) ================= */
-const BROKERS = ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://test.mosquitto.org:8081'];
+// Zuerst ein Server auf Port 443 (wie normale Webseiten) – den lassen Schulnetze am ehesten durch
+const BROKERS = ['wss://mqtt.eclipseprojects.io/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://test.mosquitto.org:8081'];
 const QS = new URLSearchParams(location.search);
 const NET = { cl: null, code: null, b: -1, status: 'off', ask: null, msg: '', subs: {}, logs: {}, devs: {}, seq: 0, extra: null, fb: {} };
 function brokerList() { const o = QS.get('broker'); return o ? [o] : BROKERS; }
@@ -3666,10 +3669,10 @@ function choiceBadge(c) { return `<div style="margin-top:.4rem;font-size:1.6rem;
 /* ---------- Teufelswürfel (Risiko) ---------- */
 regGame({
   id: 'wuerfel', name: 'Teufelswürfel', icon: '🎲', minutes: 8, levels: [1, 2, 3], needs: [],
-  short: 'Alle stehen. Weiterwürfeln oder hinsetzen und sichern? Bei der 1 ist alles weg.',
+  short: 'Pro Team steht eine Person. Weiterwürfeln oder hinsetzen und sichern? Bei der 1 ist alles weg.',
   material: () => 'nichts – die App würfelt für alle',
   rules: level => `<ul>
-   <li>Zu Beginn jedes Durchgangs <b>stehen alle Teams auf</b>.</li>
+   <li>Zu Beginn jedes Durchgangs steht aus jedem Team <b>genau eine Person</b> stellvertretend auf (jeden Durchgang jemand anderes).</li>
    <li>Die App würfelt${level === 3 ? ' mit <b>zwei Würfeln</b>' : ''}. Alle stehenden Teams sammeln die Augenzahl in ihrem Topf.</li>
    <li>Vor jedem Wurf darf jedes Team sich <b>hinsetzen</b>${how('', ' (oder auf dem Handy „Sichern“ drücken)')} – dann ist der Topf <b>gesichert</b>.</li>
    <li>Fällt eine <b>1</b>${level === 3 ? ' (auf einem der Würfel)' : ''}, verlieren alle noch stehenden Teams ihren Topf dieses Durchgangs!</li>
@@ -3683,7 +3686,7 @@ regGame({
     const dice = g.dice.map(v => dieHTML(v, g.rolling, g.bust)).join('');
     return `<div class="play"><div class="card center">
       <div>${dice}</div>
-      <div style="font-size:1.4rem;margin:.6rem 0;min-height:2em">${g.bust ? '💥 <b style="color:var(--bad)">EINE 1!</b> Alle Stehenden verlieren ihren Topf.' : g.rolled ? `+${g.dice.reduce((a, b) => a + b, 0)} für alle Stehenden` : 'Alle stehen auf!'}</div>
+      <div style="font-size:1.4rem;margin:.6rem 0;min-height:2em">${g.bust ? '💥 <b style="color:var(--bad)">EINE 1!</b> Alle Stehenden verlieren ihren Topf.' : g.rolled ? `+${g.dice.reduce((a, b) => a + b, 0)} für alle Stehenden` : 'Aus jedem Team steht eine Person auf!'}</div>
       <div class="row center">${!g.roundOver ? `<button class="btn primary big" onclick="act('roll')" ${anyIn && !g.rolling ? '' : 'disabled'}>🎲 Würfeln</button>` : `<button class="btn primary big" onclick="act('nextRound')">${g.round >= g.rounds - 1 ? 'Zur Auswertung ▶' : 'Nächster Durchgang ▶'}</button>`}</div>
       <p class="muted">${!g.roundOver ? 'Tippt ein Team an, das sich hinsetzt (Topf sichern).' : 'Durchgang vorbei.'}</p>
     </div><div class="side"><div class="card"><div style="display:grid;grid-template-columns:1fr auto auto auto;gap:.3rem .6rem;font-size:.8rem;color:var(--muted);padding:0 .6rem"><span>Team</span><span>Status</span><span>Topf</span><span>Gesamt</span></div>
@@ -3717,7 +3720,7 @@ regGame({
   short: 'Ist die nächste Karte höher oder tiefer? Weiter riskieren oder sichern?',
   material: () => 'nichts – die App zieht die Karten',
   rules: () => `<ul>
-   <li>Alle Teams <b>stehen</b>. Die App zeigt eine Karte (2 ist am niedrigsten, Ass am höchsten).</li>
+   <li>Aus jedem Team steht <b>eine Person</b> auf. Die App zeigt eine Karte (2 ist am niedrigsten, Ass am höchsten).</li>
    <li>Jedes stehende Team tippt ${how('per Daumen: <b>👍 höher</b> oder <b>👎 tiefer</b>', 'auf dem Handy: <b>höher</b> oder <b>tiefer</b>')}.</li>
    <li>Richtig: Die Serie wächst um 1 Punkt. <b>Falsch: alle Punkte dieses Durchgangs sind weg!</b> Gleich hoch zählt als richtig.</li>
    <li>Vor jeder Karte darf sich ein Team <b>hinsetzen</b> und seine Serie sichern${how('', ' (Handy: „Sichern“)')}.</li>
@@ -4052,6 +4055,7 @@ function viewFinale() {
   else if (q.kind === 'hunt') body = `<div class="target">Erreicht <b>${q.p.target}</b></div><div class="tiles">${q.p.nums.map(n => `<div class="tile">${n}</div>`).join('')}</div><div class="muted">${q.p.div ? '+ − × ÷' : '+ − ×'} · jede Zahl höchstens einmal</div>`;
   else if (q.kind === 'cube') body = `<div class="target">Wie viele Würfel sind es?</div>${cubeSVG(q.p.H)}`;
   else body = `<div class="muted">Wie geht die Folge weiter?</div><div class="qseq">${q.p.q}, <span class="qm">?</span></div>`;
+  const expl = { rect: '▦ <b>Rechtecke zählen:</b> Wie viele Rechtecke aus ganzen Kästchen ergeben zusammen genau die Zielzahl? Leere Felder zählen 0, einzelne Kästchen und Quadrate zählen mit.', hunt: '🎯 <b>Zahlenjagd:</b> Rechnet mit den Zahlen so, dass genau die Zielzahl herauskommt. Jede Zahl höchstens einmal, Klammern erlaubt.', seq: '⚡ <b>Zahlenfolge:</b> Findet die Regel und nennt die nächste Zahl.', cube: '🧊 <b>Würfel zählen:</b> Wie viele Würfel sind es insgesamt – auch die versteckten? Kein Würfel schwebt.' }[q.kind];
   const pm = phoneMode(); const done = q.point !== null || q.revealed;
   const status = G.fin.map(t => { const g = q.got[t]; return `<span class="pill ${g === 'yes' ? 'win' : ''}" style="--tc:${tcol(t)}">${tname(t)}: ${g === 'yes' ? '✅ richtig – Punkt!' : g === 'no' ? '❌ falsch' + (q.ans && q.ans[t] !== undefined ? ` (${esc(fmtV(q.ans[t]))})` : '') : pm ? '📱 …' : '✍️ schreibt'}</span>`; }).join(' ');
   let ctrl;
@@ -4060,7 +4064,7 @@ function viewFinale() {
   else ctrl = `<p class="muted">Beide Finalteams schreiben ihre Antwort auf. Dann: Zettel hoch, Lösung zeigen – wer richtig liegt, bekommt einen Punkt (auch beide).</p>
     ${!q.revealed ? `<div class="row center"><button class="btn primary" onclick="G.fq.revealed=true;stopTimer();render()">Lösung zeigen</button></div>` :
       `<div class="row center">${G.fin.map((f, k) => `<button class="tbtn ${G.pkF.includes(k) ? 'on' : ''}" style="--tc:${tcol(f)};font-size:1.2rem" onclick="finTog(${k})">${tname(f)} richtig</button>`).join('')}<button class="btn gold big" onclick="finPoints()">${G.pkF.length ? 'Punkte vergeben' : 'Keiner richtig – weiter'}</button></div>`}`;
-  return head + `<div class="card center">${score}${body}${q.revealed || q.point !== null ? `<div class="answer">Lösung: <b>${q.a}</b></div>` : ''}${ctrl}</div>`;
+  return head + `<div class="card center">${score}<div class="fexpl">Aufgabe ${G.k}: ${expl}</div>${body}${q.revealed || q.point !== null ? `<div class="answer">Lösung: <b>${q.a}</b></div>` : ''}${ctrl}</div>`;
 }
 function finBet(i, k, v) { const b = G.bets[i] || (G.bets[i] = { on: null, s: 0 }); b[k] = v; render(); }
 function finTog(k) { const i = G.pkF.indexOf(k); i < 0 ? G.pkF.push(k) : G.pkF.splice(i, 1); render(); }
