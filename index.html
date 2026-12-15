@@ -330,6 +330,105 @@ body.stu #top,body.stu #timer{display:none!important}
 
 .fexpl{max-width:52rem;margin:0 auto 1rem;padding:.7rem 1rem;border-radius:14px;background:#f2c14e14;border:1px solid #f2c14e44;color:#f7dc95;font-size:1.15rem;line-height:1.4}
 
+/* ===== Teufelsbörse ===== */
+.bxtop{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;margin-bottom:1rem}
+.bxclockbox{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:.7rem 1.1rem}
+.bxclockbox .die{width:4rem;height:4rem;padding:.5rem;border-radius:12px;margin:0}
+.bxclockbox .die i{width:.7rem;height:.7rem}
+.bxclock{font-size:3rem;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.bxclock.low{color:var(--gold)}
+.bxwrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:start}
+.bxwrap .side{width:22rem}
+@media (max-width:1100px){.bxwrap{grid-template-columns:1fr}.bxwrap .side{width:auto}}
+.bxgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+@media (max-width:1000px){.bxgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bxc{background:linear-gradient(180deg,var(--panel),#13111a);border:1px solid var(--line);border-top:5px solid var(--tc);border-radius:16px;padding:.8rem 1rem}
+.bxh{display:flex;align-items:center;gap:.5rem;font-size:1.15rem}
+.bxe{font-size:1.5rem}
+.bxsec{font-size:.85rem;background:#a855f733;border:1px solid #a855f7;border-radius:999px;padding:.1em .6em}
+.bxp{display:flex;align-items:baseline;gap:.5rem;margin:.3rem 0}
+.bxv{font-size:2.6rem;font-weight:900;font-variant-numeric:tabular-nums}
+.bxu{color:var(--muted)}
+.bxd{font-weight:900;font-size:1.2rem;margin-left:auto}
+.bxd.up,.up{color:var(--ok)}.bxd.down,.down{color:var(--bad)}
+.spark{width:100%;height:4.2rem;display:block;margin:.2rem 0}
+.sparkph{display:grid;place-items:center;color:var(--muted);font-size:.85rem;border:1px dashed var(--line);border-radius:10px}
+.bxr{font-size:.95rem;color:#d9d3e6;line-height:1.4;min-height:2.8em;letter-spacing:.01em}
+/* Handy */
+.sbxstat{text-align:center;font-size:1.15rem;margin:.7rem 0;font-weight:700}
+.sbxmoney{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:.7rem}
+.sbxmoney>div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.5rem;text-align:center;display:flex;flex-direction:column}
+.sbxmoney b{font-size:1.35rem}
+.sbxq{display:flex;align-items:center;gap:.4rem;margin:.6rem 0}
+.sbxq button{flex:1;padding:.5rem;border-radius:10px;border:2px solid var(--line);background:var(--panel2);color:#fff;font-weight:800}
+.sbxq button.on{background:var(--gold);color:#221800;border-color:#fff}
+.sbx{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--tc);border-radius:12px;padding:.6rem .7rem;margin:.5rem 0}
+.sbxh{display:flex;align-items:center;gap:.5rem;font-size:1.05rem;cursor:pointer}
+.sbxh .sp{flex:1}
+.sbxp{font-size:1.4rem;font-weight:900;font-variant-numeric:tabular-nums}
+.sbxr{display:flex;align-items:center;gap:.5rem;margin-top:.5rem}
+.sbxr .sp{flex:1}
+.sbxr button{border:0;border-radius:10px;padding:.6rem .9rem;font-weight:900;color:#fff;font-size:1rem}
+.sbxr .buy{background:#16a34a}.sbxr .sell{background:#dc2626}
+.sbxr button:disabled{opacity:.3}
+.sbxx{margin-top:.5rem}
+.sfb.bad{background:#f8717122;border-color:#f8717199}
+
+/* ===== Schwarzmarkt ===== */
+.pitem.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.mkgrid{display:grid;gap:1rem}
+.mkgrid.t2{grid-template-columns:1fr 1fr}.mkgrid.t3{grid-template-columns:1fr 1fr 1fr}
+@media (max-width:1100px){.mkgrid.t2,.mkgrid.t3{grid-template-columns:1fr}}
+.mkt{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--tc);border-radius:16px;padding:.8rem 1rem}
+.mkth{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;font-size:1.05rem}
+.mkth>b{font-size:1.3rem;color:var(--tc)}
+.mkclock{font-weight:900;color:var(--ok)}.mkclock.low{color:var(--gold)}
+.mkmid{display:flex;gap:1.5rem;justify-content:center;margin:.6rem 0;padding:.5rem;border-radius:12px;background:#ffffff06}
+.mkrow{display:flex;gap:.4rem}
+.mkseats{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.mks{display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.35rem;border-radius:12px;border:2px solid transparent;min-width:4.6rem}
+.mks.cur{border-color:var(--gold);background:#f2c14e14}
+.mkn{font-weight:800;font-size:.9rem;max-width:6rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mkpts{font-weight:900;color:var(--ok);font-size:.95rem}.mkpts.neg{color:var(--bad)}.mkpts small{font-weight:600;color:var(--muted)}
+.mkc{width:3.6rem;height:5rem;border-radius:10px;background:#fafafa;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid var(--kc,#fff);box-shadow:0 4px 12px #0008}
+.mkc .mke{font-size:1.3rem;line-height:1}.mkc b{font-size:1.5rem;line-height:1.1;color:#111}.mkc small{font-size:.6rem;font-weight:700;color:#555}
+.mkc.back{background:repeating-linear-gradient(45deg,#3a0d14,#3a0d14 6px,#5a1520 6px,#5a1520 12px);border-color:#7a2430;color:#f2c14e;font-weight:900;font-size:1.4rem}
+.mkc.sm{width:3rem;height:4.2rem}.mkc.sm .mke{font-size:1rem}.mkc.sm b{font-size:1.15rem}.mkc.sm small{font-size:.5rem}
+.mkc.xl{width:9rem;height:12.5rem;border-radius:18px;border-width:5px}.mkc.xl .mke{font-size:3.2rem}.mkc.xl b{font-size:3.4rem}.mkc.xl small{font-size:1rem}
+.mkc.back.xl{font-size:4rem}
+.mkbig{display:flex;justify-content:center;margin:.8rem 0}
+.mkch{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.5rem}
+.mkch button{font-size:1.1rem!important;padding:.8rem .4rem!important}
+.smt{border-left:5px solid var(--tc);padding:.4rem .7rem;border-radius:8px;background:#ffffff08;margin:.6rem 0;font-size:.95rem}
+/* ===== Teufelszaun ===== */
+.zsvg{display:block;margin:0 auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+
+/* Einzelspieler */
+.singlewrap{display:grid;grid-template-columns:minmax(0,1fr) 26rem;gap:1.2rem;align-items:start}
+@media (max-width:1100px){.singlewrap{grid-template-columns:1fr}}
+.spanel{position:sticky;top:4.5rem}
+.spanel .sprompt{font-size:1.15rem}
+.spanel .skeys button{height:3.2rem}
+
+/* Wall Go */
+.wsvg{display:block;margin:0 auto;touch-action:manipulation;user-select:none}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem;align-items:start}
+.wcard{padding:.8rem}
+.whd{display:flex;gap:.6rem;align-items:baseline;margin-bottom:.4rem}.whd .wdl{margin-left:auto;font-weight:900;font-variant-numeric:tabular-nums}.whd .wdl.low{color:var(--gold)}
+.wchips{display:flex;flex-direction:column;gap:.25rem;margin-top:.5rem}
+.wchip{display:flex;align-items:center;gap:.45rem;border:2px solid transparent;border-radius:10px;padding:.15rem .5rem;font-weight:700}
+.wchip i{width:.9rem;height:.9rem;border-radius:50%;background:var(--tc);flex:none}
+.wchip .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wchip.turn{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 18%,transparent)}
+.wchip.turn .nm::before{content:'▶ '}
+.warrows{display:grid;grid-template-columns:repeat(3,3.8rem);grid-template-rows:repeat(3,2.6rem);gap:.3rem;justify-content:center;margin:.3rem 0}
+.warrows button{border:2px solid var(--line);background:var(--panel);color:#fff;border-radius:12px;font-size:1.6rem}
+.warrows button.on{background:var(--gold);color:#111;border-color:var(--gold)}
+.warrows button:disabled{opacity:.2}
+.warrows .wmid{display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+body.stu .wchips{gap:.1rem;margin-top:.2rem}body.stu .wchip{padding:.05rem .5rem;font-size:.95rem}
+body.stu .warrows button{font-size:1.3rem}
+
 </style>
 </head>
 <body>
@@ -2676,7 +2775,7 @@ const TEAM_PRESETS = [
 const LEVELS = { 1: 'Klasse 5–7', 2: 'Klasse 8–10', 3: 'Klasse 11–13' };
 
 /* ================= Zustand ================= */
-const DEFAULT_SETTINGS = { duration: 45, level: 1, numTeams: 4, students: 24, teamMode: 'numbers', individual: false, finale: true, dice: true, cards: true, phones: true, sound: true, excluded: [] };
+const DEFAULT_SETTINGS = { players: 'teams', bigGame: 'boerse', wgVar: '1', wgSize: 2, wgTurn: 60, mkTurn: 40, mkManitto: true, mode: 'show', duration: 45, level: 1, numTeams: 4, students: 24, teamMode: 'numbers', individual: false, finale: true, dice: true, cards: true, phones: true, sound: true, excluded: [] };
 let S = null;   // gespeicherter Show-Zustand
 let G = null;   // Zustand des laufenden Spiels
 let CUR = null; // laufendes Spielmodul
@@ -2780,10 +2879,15 @@ function pkGo(p) { G.pk.sel.forEach(i => award(i, p)); if (G.pk.sel.length) beep
 function gameMinutes(g) { return typeof g.minutes === 'function' ? g.minutes(S.settings.numTeams, S.settings.level) : g.minutes; }
 function gameOK(g) {
   const st = S.settings;
-  return g.levels.includes(st.level) && !st.excluded.includes(g.id) && (!g.needs.includes('dice') || st.dice) && (!g.needs.includes('cards') || st.cards) && (!g.needs.includes('phones') || st.phones);
+  return g.levels.includes(st.level) && (!solo() || g.solo) && (!single() || g.single) && !st.excluded.includes(g.id) && (!g.needs.includes('dice') || st.dice) && (!g.needs.includes('cards') || st.cards) && (!g.needs.includes('phones') || st.phones);
 }
+const solo = () => !!(S && S.settings.mode === 'show' && S.settings.players === 'solo');
+const single = () => !!(S && S.settings.mode === 'show' && S.settings.players === 'single' && !QS.get('join'));
+const soloCol = i => `hsl(${Math.round((i * 137.5) % 360)} 72% 56%)`;
+// Regeltexte für 'Jeder für sich' anpassen
+function soloText(h) { if (!solo()) return h; return h.replace(/Jedes Team/g, 'Jede/r').replace(/jedes Team/g, 'jede/r').replace(/Jedes stehende Team/g, 'Wer noch steht,').replace(/Das Team, das/g, 'Wer').replace(/das zweitbeste/g, 'der/die Zweitbeste').replace(/Das <b>erste Team<\/b>/g, 'Die <b>erste Person</b>').replace(/Schnellstes richtiges Team/g, 'Schnellste richtige Person').replace(/Teams/g, 'Spieler').replace(/Team/g, 'Spieler'); }
 function eligibleGames() { return GAMES.filter(gameOK); }
-function planBudget() { const st = S.settings; return st.duration - 5 - (st.finale ? 8 : 0) - 2; }
+function planBudget() { const st = S.settings; return st.duration - (single() ? 2 : 5) - (st.finale && !single() ? 8 : 0) - 2; }
 function makePlan() {
   const out = []; let used = 0; const budget = planBudget();
   for (const g of shuffle(eligibleGames())) { const m = gameMinutes(g); if (used + m <= budget) { out.push(g.id); used += m; } }
@@ -2817,7 +2921,7 @@ function endGame() {
   S.planIdx++; S.screen = 'interlude'; G = null; CUR = null; save(); unask('Zwischenstand – schaut nach vorne! 📊'); render();
 }
 function confirmEnd() { confirmBox('Spiel beenden? Vergebene Punkte bleiben erhalten.', 'endGame()', 'Spiel beenden'); }
-function showRules() { openModal(`<h2>${CUR.icon} ${CUR.name}</h2><div class="rules">${CUR.rules(lv())}</div><div class="row"><button class="btn primary" onclick="closeModal()">Schließen</button></div>`); }
+function showRules() { openModal(`<h2>${CUR.icon} ${CUR.name}</h2><div class="rules">${soloText(CUR.rules(lv()))}</div><div class="row"><button class="btn primary" onclick="closeModal()">Schließen</button></div>`); }
 function nextOrEnd(isLast, nextAction, nextLabel) {
   return isLast ? `<button class="btn primary big" onclick="endGame()">Spiel beenden ✔</button>` : `<button class="btn primary big" onclick="act('${nextAction}')">${nextLabel || 'Weiter ▶'}</button>`;
 }
@@ -2830,7 +2934,7 @@ const NET = { cl: null, code: null, b: -1, status: 'off', ask: null, msg: '', su
 function brokerList() { const o = QS.get('broker'); return o ? [o] : BROKERS; }
 const topicOf = (code, dir) => `teufelsplan/v2/${code}/${dir}`;
 function genCode() { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; return Array.from({ length: 5 }, () => A[Math.floor(Math.random() * A.length)]).join(''); }
-const phoneMode = () => !!(S && S.settings.phones && NET.code && ['on', 'reconnecting'].includes(NET.status));
+const phoneMode = () => single() || !!(S && S.settings.phones && NET.code && ['on', 'reconnecting'].includes(NET.status));
 
 function inClaudeFrame() { return /claude\.ai|claudeusercontent|anthropic/i.test(location.hostname); }
 function studentBase() {
@@ -2850,36 +2954,76 @@ function netConnect() {
   if (NET.status === 'on' || NET.status === 'connecting') return;
   if (typeof mqtt === 'undefined') { NET.status = 'fail'; NET.err = 'Bibliothek fehlt'; render(); return; }
   NET.code = NET.code || S.netCode || genCode(); S.netCode = NET.code; save();
-  NET.status = 'connecting'; NET.err = ''; renderTop();
+  NET.status = 'connecting'; NET.err = ''; NET.tried = []; renderTop(); if (S.screen === 'phones') render();
   const list = brokerList(); let i = 0;
   const tryNext = () => {
-    if (i >= list.length) { NET.status = 'fail'; NET.err = inClaudeFrame() ? 'In der Claude-Ansicht sind Verbindungen nach außen gesperrt.' : 'Kein Server erreichbar – evtl. blockiert das Schul-WLAN die Verbindung.'; render(); return; }
+    if (i >= list.length) {
+      NET.status = 'fail';
+      const half = NET.tried.some(t => t.r === 'nodata');
+      NET.err = inClaudeFrame() ? 'In der Claude-Ansicht sind Verbindungen nach außen gesperrt.' :
+        half ? 'Das Netzwerk lässt die Live-Verbindung nicht durch (Verbindung wird aufgebaut, aber es kommen keine Daten an). Typisch für Schulnetze mit Filter.' :
+          'Kein Live-Server erreichbar – das Netzwerk blockiert die Verbindung.';
+      render(); return;
+    }
     const url = list[i], bi = i; i++;
-    let done = false, cl;
-    try { cl = mqtt.connect(url, { clientId: 'tpT' + NET.code + Math.random().toString(36).slice(2, 7), connectTimeout: 6000, reconnectPeriod: 0, clean: true, keepalive: 30 }); }
-    catch (e) { tryNext(); return; }
-    const to = setTimeout(() => { if (!done) { done = true; try { cl.end(true); } catch (e) { } tryNext(); } }, 7000);
+    let phase = 'connect', cl; const nonce = Math.random().toString(36).slice(2);
+    const fail = (r) => { if (phase === 'done') return; phase = 'done'; clearTimeout(to); NET.tried.push({ url, r }); try { cl.end(true); } catch (e) { } tryNext(); };
+    try { cl = mqtt.connect(url, { clientId: 'tpT' + NET.code + Math.random().toString(36).slice(2, 7), connectTimeout: 6000, reconnectPeriod: 0, clean: true, keepalive: 20 }); }
+    catch (e) { NET.tried.push({ url, r: 'error' }); tryNext(); return; }
+    let to = setTimeout(() => fail('timeout'), 7000);
     cl.on('connect', () => {
-      if (!done) { done = true; clearTimeout(to); NET.cl = cl; NET.b = bi; cl.options.reconnectPeriod = 2000; }
+      if (phase === 'connect') {
+        // Prüfen, ob wirklich Daten durchkommen (Schulfilter lassen oft nur den Verbindungsaufbau zu)
+        phase = 'probe'; clearTimeout(to); to = setTimeout(() => fail('nodata'), 6000);
+        cl.subscribe(topicOf(NET.code, 'ping'), { qos: 0 }, () => cl.publish(topicOf(NET.code, 'ping'), nonce, { qos: 0 }));
+        return;
+      }
       if (NET.cl !== cl) return;
-      NET.status = 'on'; cl.subscribe(topicOf(NET.code, 'up'), { qos: 1 }); netPublish(true); render();
+      NET.status = 'on'; cl.subscribe([topicOf(NET.code, 'up'), topicOf(NET.code, 'ping')], { qos: 1 }); netPublish(true); render();
     });
-    cl.on('error', () => { if (!done) { done = true; clearTimeout(to); try { cl.end(true); } catch (e) { } tryNext(); } });
-    cl.on('close', () => { if (NET.cl === cl && NET.status === 'on') { NET.status = 'reconnecting'; renderTop(); } });
-    cl.on('message', (t, m) => { if (NET.cl !== cl) return; try { netIn(JSON.parse(m.toString())); } catch (e) { } });
+    cl.on('message', (t, m) => {
+      if (phase === 'probe' && t === topicOf(NET.code, 'ping') && m.toString() === nonce) {
+        phase = 'done'; clearTimeout(to); NET.cl = cl; NET.b = bi; NET.url = url; cl.options.reconnectPeriod = 2000;
+        NET.status = 'on'; cl.subscribe(topicOf(NET.code, 'up'), { qos: 1 }); netPublish(true); startHeartbeat(); render(); return;
+      }
+      if (NET.cl !== cl) return;
+      if (t === topicOf(NET.code, 'ping')) { if (m.toString() === NET.hbNonce) NET.hbOk = Date.now(); return; }
+      try { netIn(JSON.parse(m.toString())); } catch (e) { }
+    });
+    cl.on('error', () => { if (phase !== 'done') fail(phase === 'probe' ? 'nodata' : 'error'); });
+    cl.on('close', () => { if (phase === 'connect' || phase === 'probe') { fail(phase === 'probe' ? 'nodata' : 'closed'); return; } if (NET.cl === cl && NET.status === 'on') { NET.status = 'reconnecting'; renderTop(); } });
   };
   tryNext();
 }
-function netDisconnect() { try { if (NET.cl) { NET.cl.publish(topicOf(NET.code, 'down'), JSON.stringify({ v: 2, closed: true }), { qos: 1, retain: true }); NET.cl.end(); } } catch (e) { } NET.cl = null; NET.status = 'off'; NET.code = null; NET.devs = {}; }
+// Herzschlag: alle 15 s prüfen, ob Nachrichten wirklich ankommen
+function startHeartbeat() {
+  clearInterval(NET.hb); NET.hbOk = Date.now(); NET.hbFails = 0;
+  NET.hb = setInterval(() => {
+    if (!NET.cl) { clearInterval(NET.hb); return; }
+    if (NET.hbNonce && Date.now() - NET.hbOk > 14000) {
+      NET.hbFails++;
+      if (NET.status === 'on') { NET.status = 'reconnecting'; renderTop(); }
+      if (NET.hbFails >= 3) { clearInterval(NET.hb); const old = NET.cl; NET.cl = null; try { old.end(true); } catch (e) { } NET.status = 'off'; netConnect(); return; }
+      try { NET.cl.reconnect(); } catch (e) { }
+    } else if (NET.hbNonce) { NET.hbFails = 0; if (NET.status === 'reconnecting' && NET.cl.connected) { NET.status = 'on'; renderTop(); } }
+    NET.hbNonce = Math.random().toString(36).slice(2);
+    try { NET.cl.publish(topicOf(NET.code, 'ping'), NET.hbNonce, { qos: 0 }); } catch (e) { }
+  }, 15000);
+}
+function netDisconnect() { clearInterval(NET.hb); try { if (NET.cl) { NET.cl.publish(topicOf(NET.code, 'down'), JSON.stringify({ v: 2, closed: true }), { qos: 1, retain: true }); NET.cl.end(); } } catch (e) { } NET.cl = null; NET.status = 'off'; NET.code = null; NET.devs = {}; }
 
 function netState() {
-  return { v: 2, teams: S.teams.map(t => ({ n: t.name, c: t.color })), ask: NET.ask, extra: NET.extra, msg: NET.msg, fb: NET.fb, game: CUR ? CUR.name : (S.screen === 'finale' ? 'Finale' : ''),
+  if (S.screen === 'boerse' && BX) return boerseState();
+  if (S.screen === 'markt' && MX) return marktState();
+  if (S.screen === 'zaun' && ZX) return zaunState();
+  if (S.screen === 'wall' && WX) return wallState();
+  return { v: 2, solo: solo(), pmap: solo() ? S.pmap : null, teams: S.teams.map(t => ({ n: t.name, c: t.color })), ask: NET.ask, extra: NET.extra, msg: NET.msg, fb: NET.fb, game: CUR ? CUR.name : (S.screen === 'finale' ? 'Finale' : ''),
     recv: NET.ask ? Object.keys(NET.subs[NET.ask.id] || {}).map(Number) : [], ts: Date.now() };
 }
 function netPublish(now) {
   if (!NET.cl || NET.status !== 'on') return;
   clearTimeout(NET.pubT);
-  const go = () => { try { NET.cl.publish(topicOf(NET.code, 'down'), JSON.stringify(netState()), { qos: 1, retain: true }); } catch (e) { } };
+  const go = () => { try { NET.cl.publish(topicOf(NET.code, 'down'), JSON.stringify(netState()), { qos: 1, retain: true }); } catch (e) { } if (S.screen === 'markt' && MX) marktPrivPub(); };
   if (now) go(); else NET.pubT = setTimeout(go, 150);
 }
 function sanitize(v, a) {
@@ -2889,11 +3033,23 @@ function sanitize(v, a) {
     if (a.kind === 'text' || a.kind === 'expr') { const s = String(v).trim().slice(0, 80); return s || undefined; }
     if (a.kind === 'code') { if (!Array.isArray(v) || v.length !== a.len) return; const d = v.map(Number); if (d.some(x => !(x >= a.lo && x <= a.hi))) return; if (!a.rep && new Set(d).size !== d.length) return; return d; }
     if (a.kind === 'pick') { if (!Array.isArray(v) || v.length !== a.n) return; const d = v.map(Number); if (d.some(x => !(x >= 1 && x <= a.max)) || new Set(d).size !== d.length) return; return d.sort((x, y) => x - y); }
+    if (a.kind === 'zaun') { const s = String(v); return /^[01]+\|[01]+$/.test(s) && s.length < 300 ? s : undefined; }
     if (a.kind === 'riddles') { const n = Number(v && v.n); if (!a.items.some(it => it.n === n)) return; const s = String(v.a || '').trim().slice(0, 80); return s ? { n, a: s } : undefined; }
   } catch (e) { }
 }
 function netIn(m) {
   if (!m || typeof m !== 'object') return;
+  if (S.screen === 'boerse' && BX) { boerseIn(m); return; }
+  if (S.screen === 'markt' && MX) { marktIn(m); return; }
+  if (S.screen === 'zaun' && ZX) { zaunIn(m); return; }
+  if (S.screen === 'wall' && WX) { wallIn(m); return; }
+  if (solo() && m.type === 'bjoin') {
+    const pid = String(m.pid || '').slice(0, 16), name = String(m.name || '').trim().slice(0, 14) || 'Spieler'; if (!pid) return;
+    S.pmap = S.pmap || {};
+    if (S.pmap[pid] === undefined) { if (S.teams.length >= 40) return; const i = S.teams.length; S.teams.push({ name, color: soloCol(i), score: 0, members: [] }); S.pmap[pid] = i; }
+    else S.teams[S.pmap[pid]].name = name;
+    save(); netPublish(); if (S.screen === 'phones') render(); else renderTop(); return;
+  }
   const team = Number(m.team); if (!(team >= 0 && team < NT())) return;
   const dev = String(m.dev || '').slice(0, 20);
   const isNew = !NET.devs[dev] || NET.devs[dev].team !== team;
@@ -2912,14 +3068,14 @@ function netIn(m) {
 }
 
 /* ---- Hilfen für die Spiele ---- */
-function ask(spec) { if (!S.settings.phones) return null; spec.id = 'a' + (++NET.seq) + Date.now().toString(36).slice(-4); NET.ask = spec; NET.msg = ''; NET.fb = {}; netPublish(); return spec.id; }
-function feedback(team, txt) { if (team < 0 || !S.settings.phones) return; NET.fb[team] = txt; netPublish(); }
+function ask(spec) { if (!S.settings.phones && !single()) return null; spec.id = 'a' + (++NET.seq) + Date.now().toString(36).slice(-4); NET.ask = spec; NET.msg = ''; NET.fb = {}; netPublish(); return spec.id; }
+function feedback(team, txt) { if (team < 0 || (!S.settings.phones && !single())) return; NET.fb[team] = txt; netPublish(); }
 function feedbackAll(id, judge) { const s = subs(id); Object.keys(s).forEach(i => { const j = judge(s[i].v); NET.fb[i] = j === 'yes' ? '✅ Richtig!' : j === 'no' ? '❌ Leider falsch.' : '❓ Die Lehrkraft prüft eure Antwort.'; }); netPublish(); }
 function unask(msg, keepFb) { if (!keepFb) NET.fb = {}; NET.ask = null; NET.extra = null; NET.msg = msg || ''; netPublish(); }
 const subs = id => (id && NET.subs[id]) || {};
 const fmtV = v => Array.isArray(v) ? v.join(v.length > 3 ? '' : ' · ') : (v && typeof v === 'object') ? `${v.n}: ${v.a}` : String(v);
 function subsHTML(id, onlyTeams) {
-  if (!phoneMode() || !id) return '<span id="subsline"></span>';
+  if (!phoneMode() || !id || single()) return '<span id="subsline"></span>';
   const s = subs(id); const teams = onlyTeams || S.teams.map((_, i) => i);
   const all = teams.every(i => s[i]);
   return `<div class="subs" id="subsline">📱 ${teams.map(i => `<span class="pill ${s[i] ? 'win' : ''}" style="--tc:${tcol(i)}">${tname(i)} ${s[i] ? '✓' : '…'}</span>`).join('')}${all ? ' <b class="gold">Alle haben abgegeben!</b>' : ''}</div>`;
@@ -2931,7 +3087,14 @@ function answersHTML(id, judge, fmt) {
     <p class="muted" style="font-size:.85rem">✅ automatisch erkannt · ❓ bitte selbst prüfen – unten anpassen</p></div>`;
 }
 function preselect(id, judge) { const s = subs(id); G.pk = { sel: Object.keys(s).map(Number).filter(i => judge(s[i].v) === 'yes'), done: false }; }
-const how = (paper, phone) => phoneMode() ? phone : paper;
+const how = (paper, phone) => single() ? phone.replace(/ auf dem Handy/g, ' rechts').replace(/ ins Handy/g, ' rechts ein').replace(/ aufs Handy/g, '').replace(/ein Handy pro Team/g, 'nur dieses Gerät').replace(/Gebt eure/g, 'Gib deine').replace(/Gebt euren/g, 'Gib deinen').replace(/Zieht den Zaun/g, 'Zieh den Zaun').replace(/Tippt euren/g, 'Tipp deinen').replace(/gebt ab/g, 'gib ab') : phoneMode() ? phone : paper;
+/* Einzelspieler: Antwortfeld direkt am Gerät (nutzt die Handy-Ansicht lokal) */
+function singlePanel() {
+  if (!single() || !NET.ask || !CUR || !CUR.panel) return '';
+  ST.state = netState(); ST.recvAt = Date.now(); ST.team = 0; ST.status = 'on';
+  const fb = NET.fb[0];
+  return `<div class="card spanel"><h3>✍️ Deine Antwort</h3>${fb ? `<div class="sfb">${esc(fb)}</div>` : ''}${stuAsk(ST.state)}</div>`;
+}
 
 /* ---- Antworten prüfen ---- */
 function normAns(s) { return String(s).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9/]/g, ''); }
@@ -2967,7 +3130,9 @@ function phonesPanelHTML() {
   const st = { off: 'aus', connecting: '⏳ verbinde …', on: '🟢 verbunden', reconnecting: '🟠 Verbindung wird wiederhergestellt …', fail: '🔴 keine Verbindung' }[NET.status];
   const counts = S.teams.map((_, i) => Object.values(NET.devs).filter(d => d.team === i).length);
   let body;
-  if (NET.status === 'fail') body = `<div class="banner">🔴 ${NET.err || 'Keine Verbindung.'} Ihr könnt trotzdem spielen – mit Zetteln.</div><div class="row"><button class="btn" onclick="NET.status='off';netConnect()">🔄 Nochmal versuchen</button></div>`;
+  if (NET.status === 'fail') body = `<div class="banner" style="display:block">🔴 <b>${NET.err || 'Keine Verbindung.'}</b>
+     <ul style="margin:.6rem 0 0;line-height:1.5"><li><b>Lösung:</b> Dieses Gerät (Whiteboard/iPad/PC) mit dem <b>Handy-Hotspot</b> verbinden und „Nochmal versuchen“ – die Schüler-Handys nutzen mobile Daten.</li><li>Oder ohne Handys spielen – mit Zetteln funktioniert alles.</li></ul></div>
+     <div class="row"><button class="btn gold" onclick="NET.status='off';netConnect()">🔄 Nochmal versuchen</button><button class="btn" onclick="itText()">✉️ Text für die Schul-IT</button></div>`;
   else if (!url) body = `<div class="banner" style="display:block">📎 <b>Wo liegt die Datei im Internet?</b> Damit die Handys mitspielen können, muss die Teufelsplan-Datei unter einer Webadresse erreichbar sein (z. B. GitHub Pages).
      <div class="row"><input id="purl" class="tinput" placeholder="https://…/teufelsplan.html" value="${esc(S.settings.phoneUrl || '')}"><button class="btn gold" onclick="S.settings.phoneUrl=$('#purl').value.trim();save();render()">Speichern</button></div></div>`;
   else body = `<div class="joinbox"><div class="qrbig">${qrSVG(url, 6)}</div><div><div class="muted">Mit der Handy-Kamera scannen oder eintippen:</div><div class="joinurl">${esc(url.replace(/^https?:\/\//, ''))}</div><div class="muted" style="margin-top:.8rem">Raum-Code</div><div class="joincode">${NET.code || ''}</div>
@@ -2976,11 +3141,23 @@ function phonesPanelHTML() {
    ${NET.status !== 'fail' ? `<div class="teams" style="margin-top:1rem">${S.teams.map((t, i) => `<div class="tcard" style="--tc:${t.color};animation:none;padding:.6rem .9rem"><b style="font-size:1.2rem">${esc(t.name)}</b> <span class="${counts[i] ? 'gold' : 'muted'}" style="float:right;font-weight:800">📱 ${counts[i]}</span></div>`).join('')}</div>` : ''}`;
 }
 function viewPhones() {
+  if (solo()) {
+    const url = studentURL();
+    return `<div class="ghead"><div class="gicon">👤</div><div><div class="gname">Jeder für sich</div><div class="gsub">Alle verbinden ihr eigenes Handy und geben einen Namen ein.</div></div><div class="sp"></div>
+     <button class="btn primary big" onclick="phonesContinue()" ${S.teams.length >= 2 ? '' : 'disabled'}>Weiter ▶</button></div>
+     <div class="grid2"><div class="card">${NET.status === 'on' && url ? `<div class="joinbox"><div class="qrbig">${qrSVG(url, 6)}</div><div><div class="muted">Jede/r scannt mit dem eigenen Handy:</div><div class="joinurl">${esc(url.replace(/^https?:\/\//, ''))}</div><div class="muted" style="margin-top:.8rem">Raum-Code</div><div class="joincode">${NET.code}</div><p class="muted">Mobile Daten statt WLAN. Wer später kommt, kann jederzeit noch einsteigen.</p></div></div>` : phonesPanelHTML()}</div>
+     <div class="card"><h2>Spieler (${S.teams.length})</h2><div class="res">${S.teams.map(t => `<span class="pill" style="--tc:${t.color}">${esc(t.name)}</span>`).join('') || '<span class="muted">Noch niemand da.</span>'}</div>${S.teams.length < 2 ? '<p class="muted">Mindestens 2 Spieler.</p>' : ''}</div></div>`;
+  }
   return `<div class="ghead"><div class="gicon">📱</div><div><div class="gname">Handys verbinden</div><div class="gsub">Jedes Team verbindet ein Handy – darüber werden die Antworten abgegeben.</div></div><div class="sp"></div>
    <button class="btn" onclick="S.settings.phones=false;netDisconnect();save();phonesContinue()">Ohne Handys spielen</button>
    <button class="btn primary big" onclick="phonesContinue()">Weiter ▶</button></div><div class="card">${phonesPanelHTML()}</div>`;
 }
-function openPhonesModal() { openModal(`<h2>📱 Handys</h2>${phonesPanelHTML()}<div class="row"><button class="btn primary" onclick="closeModal()">Schließen</button></div>`); }
+function openPhonesModal() { if (solo()) { const url = studentURL(); openModal(`<h2>📱 Nachzügler einladen</h2>${url ? `<div class="joinbox"><div class="qrbig">${qrSVG(url, 6)}</div><div><div class="joinurl">${esc(url.replace(/^https?:\/\//, ''))}</div><div class="joincode">${NET.code}</div></div></div>` : phonesPanelHTML()}<p>${S.teams.length} Spieler verbunden.</p><div class="row"><button class="btn primary" onclick="closeModal()">Schließen</button></div>`); return; } openModal(`<h2>📱 Handys</h2>${phonesPanelHTML()}<div class="row"><button class="btn primary" onclick="closeModal()">Schließen</button></div>`); }
+
+function itText() {
+  const t = 'Hallo, für eine Unterrichts-App (Teufelsplan, läuft im Browser über GitHub Pages) brauche ich im Schulnetz eine verschlüsselte WebSocket-Verbindung (wss, Port 443) zu mqtt.eclipseprojects.io (Pfad /mqtt). Die Verbindung wird aktuell zwar aufgebaut, aber die Daten kommen nicht durch – vermutlich durch den Webfilter/die SSL-Prüfung. Könnten Sie mqtt.eclipseprojects.io (alternativ broker.hivemq.com Port 8884, broker.emqx.io Port 8084) von der Filterung/SSL-Inspektion ausnehmen? Übertragen werden nur Teamnamen und Spielantworten, keine personenbezogenen Daten. Vielen Dank!';
+  openModal(`<h2>✉️ Text für die Schul-IT</h2><textarea id="ittxt" style="width:100%;min-height:12rem;font:inherit;padding:.8rem;border-radius:12px;background:#0006;color:#fff;border:2px solid var(--line)">${esc(t)}</textarea><div class="row"><button class="btn gold" onclick="try{navigator.clipboard.writeText($('#ittxt').value).then(()=>{this.textContent='✓ Kopiert'}).catch(()=>{$('#ittxt').select()})}catch(e){$('#ittxt').select()}">📋 Kopieren</button><button class="btn" onclick="closeModal()">Schließen</button></div>`);
+}
 
 /* ================= Generatoren ================= */
 
@@ -3220,6 +3397,7 @@ function triDeck() { const d = []; for (let a = 0; a < 3; a++) for (let b = 0; b
 /* ---------- Baukasten für Frage-Spiele (Zettel oder Handy) ---------- */
 function qGame(cfg) {
   regGame({
+    single: true, panel: true,
     ...cfg,
     init: level => ({ i: 0, n: cfg.count(level), qs: cfg.prepare ? cfg.prepare(level) : null }),
     progress: g => `${cfg.unit} ${g.i + 1} von ${g.n}`,
@@ -3231,10 +3409,10 @@ function qGame(cfg) {
          <button class="btn primary big" onclick="act('reveal')">${cfg.revealLabel || 'Lösung zeigen'}</button>`
         : answersHTML(g.ask, v => cfg.judge(q, v), cfg.fmt ? v => cfg.fmt(q, v) : null) + pickerHTML(cfg.pts) + (g.pk && g.pk.done ? nextOrEnd(g.i >= g.n - 1, 'next', cfg.nextLabel) : '')}</div></div>`;
     },
-    onSub(g) { },
+    onSub(g) { if (single() && !g.reveal) CUR.actions.reveal(g); },
     actions: {
       load(g) { clearAuto(); g.q = g.qs ? g.qs[g.i] : cfg.make(lv()); g.reveal = false; g.pk = null; g.ask = ask(cfg.ask(g.q)); startTimer(cfg.time(lv())); },
-      reveal(g) { g.reveal = true; stopTimer(); const id = g.ask; unask('Auflösung – schaut nach vorne!'); feedbackAll(id, v => cfg.judge(g.q, v)); preselect(id, v => cfg.judge(g.q, v)); if (cfg.onReveal) cfg.onReveal(g); },
+      reveal(g) { g.reveal = true; stopTimer(); const id = g.ask; unask('Auflösung – schaut nach vorne!'); feedbackAll(id, v => cfg.judge(g.q, v)); preselect(id, v => cfg.judge(g.q, v)); if (single()) { G.pk.sel.forEach(i => award(i, cfg.pts)); if (G.pk.sel.length) beep('win'); else beep('end'); G.pk.done = true; } if (cfg.onReveal) cfg.onReveal(g); },
       next(g) { g.i++; this.load(g); },
       ...(cfg.actions || {})
     }
@@ -3244,7 +3422,7 @@ function lvTime() { return { 1: 90, 2: 120, 3: 150 }[lv()]; }
 
 /* ---------- Rechtecke zählen ---------- */
 qGame({
-  id: 'rechtecke', name: 'Rechtecke zählen', icon: '▦', minutes: 9, levels: [1, 2, 3], needs: [],
+  id: 'rechtecke', solo: true, name: 'Rechtecke zählen', icon: '▦', minutes: 9, levels: [1, 2, 3], needs: [],
   short: 'Wie viele Rechtecke im Zahlengitter ergeben genau die Zielzahl?',
   material: () => how('Zettel & Stift pro Team', 'ein Handy pro Team'),
   rules: () => `<ul>
@@ -3281,7 +3459,7 @@ function startAuto() {
 
 /* ---------- Würfel zählen ---------- */
 qGame({
-  id: 'wuerfelzaehlen', name: 'Würfel zählen', icon: '🧊', minutes: 8, levels: [1, 2, 3], needs: [],
+  id: 'wuerfelzaehlen', solo: true, name: 'Würfel zählen', icon: '🧊', minutes: 8, levels: [1, 2, 3], needs: [],
   short: 'Wie viele Würfel stecken im Turm – auch die versteckten?',
   material: () => how('Zettel & Stift pro Team', 'ein Handy pro Team'),
   rules: level => `<ul>
@@ -3305,7 +3483,7 @@ qGame({
 
 /* ---------- Zahlenjagd ---------- */
 qGame({
-  id: 'zahlenjagd', name: 'Zahlenjagd', icon: '🎯', minutes: 8, levels: [1, 2, 3], needs: [],
+  id: 'zahlenjagd', solo: true, name: 'Zahlenjagd', icon: '🎯', minutes: 8, levels: [1, 2, 3], needs: [],
   short: 'Mit den Zahlen und den Grundrechenarten genau die Zielzahl treffen.',
   material: () => how('Zettel & Stift pro Team', 'ein Handy pro Team'),
   rules: level => `<ul>
@@ -3325,7 +3503,7 @@ qGame({
 
 /* ---------- Logik-Blitz ---------- */
 qGame({
-  id: 'blitz', name: 'Logik-Blitz', icon: '⚡', minutes: 9, levels: [1, 2, 3], needs: [],
+  id: 'blitz', solo: true, name: 'Logik-Blitz', icon: '⚡', minutes: 9, levels: [1, 2, 3], needs: [],
   short: 'Zahlenfolgen und Knobelfragen (auch Mathe & Chemie) – schnell lösen!',
   material: () => how('Zettel & Stift pro Team', 'ein Handy pro Team'),
   rules: () => `<ul>
@@ -3350,7 +3528,7 @@ function entryRowsNum(g, M) {
 
 /* ---------- Die einsame Zahl ---------- */
 regGame({
-  id: 'einsam', name: 'Die einsame Zahl', icon: '1️⃣', minutes: 7, levels: [1, 2, 3], needs: [],
+  id: 'einsam', solo: true, name: 'Die einsame Zahl', icon: '1️⃣', minutes: 7, levels: [1, 2, 3], needs: [],
   short: 'Die kleinste Zahl, die nur EIN Team gewählt hat, gewinnt.',
   material: () => how('Zettel & Stift pro Team', 'ein Handy pro Team'),
   rules: level => `<ul>
@@ -3390,11 +3568,11 @@ regGame({
     next(g) { g.round++; this.newRound(g); }
   }
 });
-function einsamMax() { return Math.min(12, Math.max(5, NT() + 3)); }
+function einsamMax() { return solo() ? Math.min(40, Math.max(5, NT() + 3)) : Math.min(12, Math.max(5, NT() + 3)); }
 
 /* ---------- Die goldene Mitte ---------- */
 regGame({
-  id: 'mitte', name: 'Die goldene Mitte', icon: '⚖️', minutes: 7, levels: [1, 2, 3], needs: [],
+  id: 'mitte', solo: true, name: 'Die goldene Mitte', icon: '⚖️', minutes: 7, levels: [1, 2, 3], needs: [],
   short: 'Zahl von 0–100 tippen – wer liegt am nächsten am Bruchteil des Durchschnitts?',
   material: () => how('Zettel & Stift pro Team', 'ein Handy pro Team'),
   rules: level => `<ul>
@@ -3445,7 +3623,7 @@ function mitteFrac() { return { 1: { v: 1, l: '1' }, 2: { v: .5, l: '½' }, 3: {
 const MIN_Q = [['Sommer', 'Winter', 'Herbst'], ['Hund', 'Katze', 'Pferd'], ['Pizza', 'Pasta', 'Burger'], ['Mathe', 'Chemie', 'Sport'], ['Berge', 'Meer', 'Stadt'], ['Rot', 'Blau', 'Grün'],
   ['Kino', 'Konzert', 'Freizeitpark'], ['Morgens', 'Mittags', 'Abends'], ['Links', 'Mitte', 'Rechts'], ['Stein', 'Schere', 'Papier'], ['Tee', 'Kakao', 'Saft'], ['Drache', 'Einhorn', 'Phönix']];
 regGame({
-  id: 'minderheit', name: 'Die Minderheit', icon: '🐑', minutes: 6, levels: [1, 2, 3], needs: [],
+  id: 'minderheit', solo: true, name: 'Die Minderheit', icon: '🐑', minutes: 6, levels: [1, 2, 3], needs: [],
   short: 'Wählt geheim – nur wer bei der kleinsten Gruppe landet, punktet.',
   material: () => how('Zettel & Stift pro Team', 'ein Handy pro Team'),
   rules: () => `<ul>
@@ -3486,7 +3664,7 @@ regGame({
 
 /* ---------- Der letzte Stein (gegen den Teufel) ---------- */
 regGame({
-  id: 'nim', name: 'Der letzte Stein', icon: '🪨', minutes: n => 3 + Math.ceil(n * 1.3), levels: [1, 2, 3], needs: [],
+  id: 'nim', single: true, name: 'Der letzte Stein', icon: '🪨', minutes: n => 3 + Math.ceil(n * 1.3), levels: [1, 2, 3], needs: [],
   short: 'Jedes Team gegen den Teufel: Wer den letzten Stein nimmt, verliert.',
   material: () => 'nichts – wird am Board gespielt',
   rules: () => `<ul>
@@ -3551,7 +3729,7 @@ function nimK() { return { 1: 2, 2: 3, 3: 4 }[lv()]; }
 
 /* ---------- Code knacken ---------- */
 regGame({
-  id: 'code', name: 'Code knacken', icon: '🔐', minutes: 10, levels: [1, 2, 3], needs: [],
+  id: 'code', single: true, name: 'Code knacken', icon: '🔐', minutes: 10, levels: [1, 2, 3], needs: [],
   short: 'Alle Teams raten abwechselnd den Geheimcode des Teufels.',
   material: () => how('Zettel & Stift pro Team (zum Mitschreiben)', 'ein Handy pro Team'),
   rules: () => { const c = codeCfg(); return `<ul>
@@ -3570,7 +3748,7 @@ regGame({
       `<div class="vs"><span style="color:${tcol(ti)}">${tname(ti)}</span><span class="muted">ist dran</span></div>
        <div class="slots">${Array.from({ length: c.len }, (_, k) => `<div class="slot ${g.buf[k] !== undefined ? 'f' : ''}" style="--tc:${tcol(ti)}">${g.buf[k] ?? ''}</div>`).join('')}</div>
        <div class="keypad">${keys.map(d => `<button onclick="act('key',${d})" ${g.buf.length >= c.len || (!c.rep && g.buf.includes(d)) ? 'disabled' : ''}>${d}</button>`).join('')}</div>
-       ${phoneMode() ? `<p class="muted">📱 ${tname(ti)} tippt den Code auf dem Handy – oder hier eingeben:</p>` : ''}
+       ${phoneMode() && !single() ? `<p class="muted">📱 ${tname(ti)} tippt den Code auf dem Handy – oder hier eingeben:</p>` : ''}
        <div class="row center"><button class="btn" onclick="act('back')">⌫ Löschen</button><button class="btn primary big" onclick="act('guess')" ${g.buf.length === c.len ? '' : 'disabled'}>Tipp abgeben</button><button class="btn small" onclick="act('skip')">Team überspringen</button></div>`;
     return `<div class="play"><div class="card center">${left}</div>
      <div class="side"><div class="card"><h3>Alle Tipps (${g.hist.length})</h3><div style="display:flex;flex-direction:column;gap:.2rem;max-height:60vh;overflow:auto">${hist || '<span class="muted">Noch keine Tipps.</span>'}</div>
@@ -3611,7 +3789,7 @@ function mmScore(code, guess) {
 
 /* ---------- Teilen oder Nehmen ---------- */
 regGame({
-  id: 'teilen', name: 'Teilen oder Nehmen', icon: '🤝', minutes: 8, levels: [1, 2, 3], needs: [],
+  id: 'teilen', solo: true, name: 'Teilen oder Nehmen', icon: '🤝', minutes: 8, levels: [1, 2, 3], needs: [],
   short: 'Je zwei Teams teilen sich einen Schatz – oder verraten sich.',
   material: () => how('Zettel & Stift pro Team', 'ein Handy pro Team'),
   rules: () => `<ul>
@@ -3668,11 +3846,11 @@ function choiceBadge(c) { return `<div style="margin-top:.4rem;font-size:1.6rem;
 
 /* ---------- Teufelswürfel (Risiko) ---------- */
 regGame({
-  id: 'wuerfel', name: 'Teufelswürfel', icon: '🎲', minutes: 8, levels: [1, 2, 3], needs: [],
+  id: 'wuerfel', single: true, solo: true, name: 'Teufelswürfel', icon: '🎲', minutes: 8, levels: [1, 2, 3], needs: [],
   short: 'Pro Team steht eine Person. Weiterwürfeln oder hinsetzen und sichern? Bei der 1 ist alles weg.',
   material: () => 'nichts – die App würfelt für alle',
   rules: level => `<ul>
-   <li>Zu Beginn jedes Durchgangs steht aus jedem Team <b>genau eine Person</b> stellvertretend auf (jeden Durchgang jemand anderes).</li>
+   <li>${solo() ? 'Zu Beginn jedes Durchgangs <b>stehen alle auf</b>.' : 'Zu Beginn jedes Durchgangs steht aus jedem Team <b>genau eine Person</b> stellvertretend auf (jeden Durchgang jemand anderes).'}</li>
    <li>Die App würfelt${level === 3 ? ' mit <b>zwei Würfeln</b>' : ''}. Alle stehenden Teams sammeln die Augenzahl in ihrem Topf.</li>
    <li>Vor jedem Wurf darf jedes Team sich <b>hinsetzen</b>${how('', ' (oder auf dem Handy „Sichern“ drücken)')} – dann ist der Topf <b>gesichert</b>.</li>
    <li>Fällt eine <b>1</b>${level === 3 ? ' (auf einem der Würfel)' : ''}, verlieren alle noch stehenden Teams ihren Topf dieses Durchgangs!</li>
@@ -3686,7 +3864,7 @@ regGame({
     const dice = g.dice.map(v => dieHTML(v, g.rolling, g.bust)).join('');
     return `<div class="play"><div class="card center">
       <div>${dice}</div>
-      <div style="font-size:1.4rem;margin:.6rem 0;min-height:2em">${g.bust ? '💥 <b style="color:var(--bad)">EINE 1!</b> Alle Stehenden verlieren ihren Topf.' : g.rolled ? `+${g.dice.reduce((a, b) => a + b, 0)} für alle Stehenden` : 'Aus jedem Team steht eine Person auf!'}</div>
+      <div style="font-size:1.4rem;margin:.6rem 0;min-height:2em">${g.bust ? '💥 <b style="color:var(--bad)">EINE 1!</b> Alle Stehenden verlieren ihren Topf.' : g.rolled ? `+${g.dice.reduce((a, b) => a + b, 0)} für alle Stehenden` : (solo() ? 'Alle stehen auf!' : 'Aus jedem Team steht eine Person auf!')}</div>
       <div class="row center">${!g.roundOver ? `<button class="btn primary big" onclick="act('roll')" ${anyIn && !g.rolling ? '' : 'disabled'}>🎲 Würfeln</button>` : `<button class="btn primary big" onclick="act('nextRound')">${g.round >= g.rounds - 1 ? 'Zur Auswertung ▶' : 'Nächster Durchgang ▶'}</button>`}</div>
       <p class="muted">${!g.roundOver ? 'Tippt ein Team an, das sich hinsetzt (Topf sichern).' : 'Durchgang vorbei.'}</p>
     </div><div class="side"><div class="card"><div style="display:grid;grid-template-columns:1fr auto auto auto;gap:.3rem .6rem;font-size:.8rem;color:var(--muted);padding:0 .6rem"><span>Team</span><span>Status</span><span>Topf</span><span>Gesamt</span></div>
@@ -3716,11 +3894,11 @@ function dieHTML(v, rolling, bust) { const P = { 1: [4], 2: [0, 8], 3: [0, 4, 8]
 /* ---------- Höher oder tiefer ---------- */
 const SUITS = ['♠', '♥', '♦', '♣'], RANKS = { 11: 'B', 12: 'D', 13: 'K', 14: 'A' };
 regGame({
-  id: 'hoeher', name: 'Höher oder tiefer', icon: '🃏', minutes: 8, levels: [1, 2, 3], needs: [],
+  id: 'hoeher', single: true, panel: true, solo: true, name: 'Höher oder tiefer', icon: '🃏', minutes: 8, levels: [1, 2, 3], needs: [],
   short: 'Ist die nächste Karte höher oder tiefer? Weiter riskieren oder sichern?',
   material: () => 'nichts – die App zieht die Karten',
   rules: () => `<ul>
-   <li>Aus jedem Team steht <b>eine Person</b> auf. Die App zeigt eine Karte (2 ist am niedrigsten, Ass am höchsten).</li>
+   <li>${solo() ? 'Alle <b>stehen</b> auf.' : 'Aus jedem Team steht <b>eine Person</b> auf.'} Die App zeigt eine Karte (2 ist am niedrigsten, Ass am höchsten).</li>
    <li>Jedes stehende Team tippt ${how('per Daumen: <b>👍 höher</b> oder <b>👎 tiefer</b>', 'auf dem Handy: <b>höher</b> oder <b>tiefer</b>')}.</li>
    <li>Richtig: Die Serie wächst um 1 Punkt. <b>Falsch: alle Punkte dieses Durchgangs sind weg!</b> Gleich hoch zählt als richtig.</li>
    <li>Vor jeder Karte darf sich ein Team <b>hinsetzen</b> und seine Serie sichern${how('', ' (Handy: „Sichern“)')}.</li>
@@ -3775,7 +3953,7 @@ regGame({
     },
     nextRound(g) { if (g.round >= g.rounds - 1) { g.done = true; g.res = awardByRank(g.tot); beep('win'); unask('Endstand – schaut nach vorne!'); } else { g.round++; this.newRound(g); } }
   },
-  onSub(g, r) { if (g.phase !== 'decide' || g.roundOver) return; g.pick[r.team] = r.v; if (r.v === 'sit' && g.st[r.team] === 'in') { g.st[r.team] = 'safe'; g.tot[r.team] += g.streak[r.team]; if (!g.st.includes('in')) { g.roundOver = true; CUR.actions.askCard(g); } } }
+  onSub(g, r) { if (g.phase !== 'decide' || g.roundOver) return; g.pick[r.team] = r.v; if (single() && r.v !== 'sit' && g.st[r.team] === 'in') { CUR.actions.draw(g); if (g.phase === 'judge') CUR.actions.confirm(g); return; } if (r.v === 'sit' && g.st[r.team] === 'in') { g.st[r.team] = 'safe'; g.tot[r.team] += g.streak[r.team]; if (!g.st.includes('in')) { g.roundOver = true; CUR.actions.askCard(g); } } }
 });
 function cardHTML(c, small) { const red = c.s === '♥' || c.s === '♦'; const r = RANKS[c.r] || c.r; return `<div class="pcard ${red ? 'red' : ''} ${small ? 'small' : ''}"><div class="t">${r}${c.s}</div><div class="c">${c.s}</div><div class="t r">${r}${c.s}</div></div>`; }
 
@@ -3788,7 +3966,7 @@ function qrSVG(text, cell) {
 
 /* ---------- Rätseljagd (QR-Codes am Board, Antworten per Handy oder Zettel) ---------- */
 regGame({
-  id: 'qr', name: 'Rätseljagd', icon: '🧩', minutes: 11, levels: [1, 2, 3], needs: [],
+  id: 'qr', solo: true, single: true, panel: true, name: 'Rätseljagd', icon: '🧩', minutes: 11, levels: [1, 2, 3], needs: [],
   short: '6 Rätsel gleichzeitig – wer eins zuerst löst, schnappt es sich.',
   material: () => how('Zettel & Stift pro Team', 'ein Handy pro Team'),
   rules: () => `<ul>
@@ -3804,7 +3982,7 @@ regGame({
   progress: g => `${g.items.filter(x => x.by !== null).length} von 6 gelöst`,
   start(g) { startTimer(600); this.actions.askAll(g); },
   view(g) {
-    const pm = phoneMode() && studentBase();
+    const pm = phoneMode() && studentBase() && !single();
     const tiles = g.items.map((it, k) => {
       const solved = it.by !== null;
       const inner = pm ? qrSVG(studentURL({ r: it.n })) : `<div class="rtext">${it.kind === 'seq' ? 'Wie geht es weiter?<br><b>' + it.q + ', ?</b>' : esc(it.q)}</div>`;
@@ -3828,7 +4006,7 @@ regGame({
       NET.extra = { solved: Object.fromEntries(g.items.filter(it => it.by !== null).map(it => [it.n, it.by])) }; netPublish();
     },
     open(g, k) {
-      const it = g.items[k]; const pm = phoneMode() && studentBase();
+      const it = g.items[k]; const pm = phoneMode() && studentBase() && !single();
       openModal(`<div class="center"><h2>Rätsel ${it.n}</h2>${pm ? `<div style="background:#fff;border-radius:16px;padding:1rem;max-width:30rem;margin:0 auto">${qrSVG(studentURL({ r: it.n }), 8)}</div>` : `<div class="q" style="font-size:2.2rem">${it.kind === 'seq' ? 'Wie geht es weiter?<br>' + it.q + ', ?' : esc(it.q)}</div>`}
         ${it.by === null ? `<p class="plabel" style="margin-top:1rem">Gelöst von:</p><div class="tgrid" style="justify-content:center">${S.teams.map((t, i) => teamBtn(i, '', `closeModal();act('solve',${k},${i})`)).join('')}</div>` : `<p>Gelöst von ${tname(it.by)} · Antwort: ${esc(it.a)}</p>`}
         <div class="row center"><button class="btn" onclick="closeModal()">Schließen</button></div></div>`);
@@ -3904,7 +4082,7 @@ duelGame({
 
 /* ---------- Auktion ---------- */
 regGame({
-  id: 'auktion', name: 'Die Teufelsauktion', icon: '🔨', minutes: 7, levels: [1, 2, 3], needs: [],
+  id: 'auktion', solo: true, name: 'Die Teufelsauktion', icon: '🔨', minutes: 7, levels: [1, 2, 3], needs: [],
   short: 'Verdeckt Edelsteine bieten – auf Schätze, die mehr (oder weniger) wert sind als gedacht.',
   material: () => how('Zettel & Stift pro Team', 'ein Handy pro Team'),
   rules: () => `<ul>
@@ -3953,14 +4131,14 @@ function auctionBoxes() {
 
 /* ---------- Drillinge ---------- */
 regGame({
-  id: 'drillinge', name: 'Drillinge', icon: '🔺', minutes: 9, levels: [1, 2, 3], needs: [],
+  id: 'drillinge', solo: true, single: true, name: 'Drillinge', icon: '🔺', minutes: 9, levels: [1, 2, 3], needs: [],
   short: 'Findet drei Karten, die in jedem Merkmal alle gleich oder alle verschieden sind.',
   material: () => how('nichts – meldet euch, wenn ihr einen Drilling seht', 'ein Handy pro Team'),
   rules: level => `<ul>
    <li>Jede Karte hat ${level === 1 ? '<b>drei</b>' : '<b>vier</b>'} Merkmale: <b>Farbe</b>, <b>Form</b>, <b>Anzahl</b>${level === 1 ? '' : ' und <b>Füllung</b>'}.</li>
    <li>Ein <b>Drilling</b> sind drei Karten, bei denen <b>jedes Merkmal</b> entweder bei allen drei <b>gleich</b> oder bei allen drei <b>verschieden</b> ist.</li>
    <li>${how('Seht ihr einen Drilling? <b>Meldet euch</b> und nennt die drei Kartennummern.', 'Seht ihr einen Drilling? Tippt die drei <b>Kartennummern</b> ins Handy.')} Richtig: <b>+2 ${GEM}</b>, die Karten werden ersetzt.</li>
-   <li>Falsch: Ihr müsst bis zum nächsten gefundenen Drilling aussetzen.</li></ul>
+   <li>Falsch: Ihr müsst bis zum nächsten gefundenen Drilling aussetzen. Liegen alle falsch, dürfen sofort wieder alle.</li></ul>
    <div class="example"><div class="tricards mini">${[[0, 0, 0, 0], [0, 1, 0, 1], [0, 2, 0, 2]].map(c => `<div class="tric">${triCardSVG(c)}</div>`).join('')}</div><div class="txt"><b>Drilling!</b> Farbe: alle gleich · Form: alle verschieden · Füllung: alle gleich · Anzahl: alle verschieden.</div></div>`,
   init: level => { let deck = triDeck(); if (level === 1) deck = deck.filter(c => c[2] === 0); const n = level === 1 ? 9 : 12; return { deck, board: deck.splice(0, n), sel: [], log: [], found: 0, blocked: [] }; },
   progress: g => `${g.found} Drillinge gefunden · ${g.deck.length} Karten im Stapel`,
@@ -3970,7 +4148,7 @@ regGame({
     return `<div class="play"><div class="card"><div class="tricards">${cards}</div></div>
      <div class="side"><div class="card"><p>${how('Wer einen Drilling sieht, meldet sich. Tippt die drei Karten an und dann das Team:', '📱 Abgabe per Handy. Ohne Handy: drei Karten antippen und das Team wählen.')}</p>
        ${g.sel.length === 3 ? `<div class="tgrid">${S.teams.map((t, i) => teamBtn(i, g.blocked.includes(i) ? 'dim' : '', `act('claim',${i})`)).join('')}</div>` : `<p class="muted">${g.sel.length}/3 Karten gewählt</p>`}
-       ${g.blocked.length ? `<p class="muted">Setzt aus: ${g.blocked.map(tname).join(', ')}</p>` : ''}</div>
+       ${g.blocked.length ? `<p class="muted">Setzt aus: ${g.blocked.map(tname).join(', ')}</p><button class="btn small" onclick="act('unblock')">🔓 Sperren aufheben</button>` : ''}</div>
       ${g.last ? `<div class="card"><h3>Letzter Drilling · ${tname(g.last.team)}</h3><div class="tricards mini">${g.last.cards.map(c => `<div class="tric">${triCardSVG(c)}</div>`).join('')}</div></div>` : ''}
       <div class="card"><h3>Verlauf</h3><div class="log">${g.log.map(l => `<div>${l}</div>`).join('') || '–'}</div></div>
       <div class="row"><button class="btn" onclick="act('hint')">💡 Tipp: eine Karte zeigen</button><button class="btn primary big" onclick="endGame()">Spiel beenden</button></div></div></div>`;
@@ -3989,9 +4167,14 @@ regGame({
         g.flash = ks; const repl = g.board.length > (lv() === 1 ? 9 : 12) ? null : g.deck.splice(0, 3);
         if (repl && repl.length === 3) ks.forEach((k, j) => g.board[k] = repl[j]); else { g.board = g.board.filter((_, k) => !ks.includes(k)); g.flash = null; }
         this.fix(g); feedback(team, '✅ Drilling! +2 💎'); later(1200, () => { g.flash = null; });
-      } else { g.log.unshift(`❌ ${tname(team)}: ${picks.join(', ')} – kein Drilling`); g.blocked.push(team); beep('end'); feedback(team, '❌ Kein Drilling – ihr setzt aus, bis jemand einen findet.'); }
+      } else { g.log.unshift(`❌ ${tname(team)}: ${picks.join(', ')} – kein Drilling`); g.blocked.push(team); beep('end'); feedback(team, '❌ Kein Drilling – ihr setzt aus, bis jemand einen findet.');
+        if (S.teams.every((_, i) => g.blocked.includes(i))) this.unblock(g, true); }
     },
-    hint(g) { const t = triAll(g.board)[0]; if (t) { g.sel = [t[0]]; } }
+    hint(g) { const t = triAll(g.board)[0]; if (t) { g.sel = [t[0]]; } },
+    unblock(g, auto) {
+      g.blocked = []; g.log.unshift(auto ? '🔓 Alle lagen falsch – jetzt dürfen wieder alle!' : '🔓 Sperren aufgehoben – alle dürfen wieder.');
+      S.teams.forEach((_, i) => feedback(i, '🔓 Jetzt dürfen wieder alle – sucht weiter!')); beep('tick');
+    }
   },
   onSub(g, r) { if (g.blocked.includes(r.team)) return; CUR.actions.check(g, r.team, r.v); }
 });
@@ -4071,12 +4254,1119 @@ function finTog(k) { const i = G.pkF.indexOf(k); i < 0 ? G.pkF.push(k) : G.pkF.s
 function finPoints() { G.pkF.forEach(k => G.wins[k]++); if (G.pkF.length) beep('win'); finCheck(); if (G.phase !== 'over') newFinalQ(); render(); }
 function finPoint(k) { G.wins[k]++; finCheck(); if (G.phase !== 'over') newFinalQ(); render(); }
 
+/* ================= Großes Spiel: Teufelsbörse ================= */
+const BX_NAMES = [['Teufel & Söhne', '😈'], ['Schwefel AG', '🧪'], ['Höllenfeuer Energie', '🔥'], ['Dreizack Logistik', '🔱'], ['Mephisto Media', '📺'], ['Feuerkohle Mining', '⛏️'], ['Hornbrill Optik', '👓'], ['Pech & Partner', '🍀']];
+const BX_COLS = ['#ef4444', '#f2c14e', '#f97316', '#3b82f6', '#a855f7', '#22c55e', '#14b8a6', '#ec4899'];
+const isPrime = n => n > 1 && [...Array(Math.floor(Math.sqrt(n)) + 1).keys()].slice(2).every(k => n % k);
+// Regel-Pool. f(p, c) -> neuer Kurs. c: r (neue Runde), d (Würfel), dem (Nachfrage), hold (Besitzer), chg (Änderung dieser Runde), prevChg, np (neue Kurse)
+const BX_RULES = [
+  { id: 'E1', lv: 1, t: 'Der Kurs steigt jede Runde um 15 Taler.', f: p => p + 15 },
+  { id: 'E2', lv: 1, t: 'Der Kurs fällt jede Runde um 10 Taler, aber nie unter 20 Taler.', f: p => Math.max(20, p - 10) },
+  { id: 'E3', lv: 1, t: 'In geraden Runden steigt der Kurs um 40, in ungeraden Runden fällt er um 25.', f: (p, c) => c.r % 2 ? p - 25 : p + 40 },
+  { id: 'E4', lv: 1, t: 'Ist die Augensumme der Teufelswürfel größer als 7, steigt der Kurs um 30, sonst fällt er um 20.', f: (p, c) => c.d[0] + c.d[1] > 7 ? p + 30 : p - 20 },
+  { id: 'E5', lv: 1, t: 'Der Kurs beträgt immer 50 plus 12 mal die Rundenzahl.', f: (p, c) => 50 + 12 * c.r, start: 50 },
+  { id: 'E6', lv: 1, t: 'In jeder dritten Runde verdoppelt sich der Kurs, sonst fällt er um 20.', f: (p, c) => c.r % 3 ? p - 20 : 2 * p },
+  { id: 'E7', lv: 1, t: 'Ist die Augensumme der Teufelswürfel gerade, steigt der Kurs um 25, sonst fällt er um 15.', f: (p, c) => (c.d[0] + c.d[1]) % 2 ? p - 15 : p + 25 },
+  { id: 'M1', lv: 2, dep: 1, t: 'Der Kurs ändert sich immer genau umgekehrt wie der Kurs von {X}.', f: (p, c, x) => p - c.chg[x] },
+  { id: 'M2', lv: 2, t: 'Der Kurs steigt jede Runde um 10 Prozent.', f: p => p * 1.1 },
+  { id: 'M3', lv: 2, t: 'Werden in einer Runde mehr dieser Aktien gekauft als verkauft, steigt der Kurs um 40, sonst fällt er um 30.', f: (p, c, x, i) => c.dem[i] > 0 ? p + 40 : p - 30 },
+  { id: 'M4', lv: 2, t: 'Liegt der Kurs über 150, fällt er um 50, sonst steigt er um 35.', f: p => p > 150 ? p - 50 : p + 35 },
+  { id: 'M5', lv: 2, t: 'Würfelt der Teufel einen Pasch, verdreifacht sich der Kurs, sonst fällt er um 10 Prozent.', f: (p, c) => c.d[0] === c.d[1] ? 3 * p : p * .9 },
+  { id: 'M6', lv: 2, dep: 1, t: 'Der Kurs ist immer halb so hoch wie der Kurs von {X}, plus 40.', f: (p, c, x) => c.np[x] / 2 + 40 },
+  { id: 'H1', lv: 3, t: 'Der Kurs ist immer das Quadrat der Rundenzahl plus 30.', f: (p, c) => c.r * c.r + 30, start: 30 },
+  { id: 'H2', lv: 3, t: 'Pro Spieler, der diese Aktie besitzt, fällt der Kurs um 8. Besitzt sie niemand, steigt er um 60.', f: (p, c, x, i) => c.hold[i] ? p - 8 * c.hold[i] : p + 60 },
+  { id: 'H3', lv: 3, t: 'Liegt der Kurs über 300, halbiert er sich, sonst steigt er um 20 Prozent.', f: p => p > 300 ? p / 2 : p * 1.2 },
+  { id: 'H4', lv: 3, dep: 1, t: 'Der Kurs ändert sich um das Doppelte dessen, was sich {X} in der Vorrunde geändert hat.', f: (p, c, x) => p + 2 * c.prevChg[x] },
+  { id: 'H5', lv: 3, t: 'Der Kurs ist immer das Produkt der beiden Teufelswürfel mal 10.', f: (p, c) => c.d[0] * c.d[1] * 10 },
+  { id: 'H6', lv: 3, t: 'In Runden mit Primzahl steigt der Kurs um 50, sonst fällt er um 15.', f: (p, c) => isPrime(c.r) ? p + 50 : p - 15 }
+];
+const BXR = Object.fromEntries(BX_RULES.map(r => [r.id, r]));
+let BX = null; // Zustand der laufenden Börse (in S.bx gespeichert)
+
+function bxNew(level, duration) {
+  const pick = (lv, n, ex) => shuffle(BX_RULES.filter(r => r.lv === lv && !ex.includes(r.id))).slice(0, n);
+  let chosen;
+  if (level === 1) chosen = pick(1, 5, []);
+  else if (level === 2) chosen = [...pick(1, 3, []), ...pick(2, 3, [])];
+  else chosen = [...pick(1, 2, []), ...pick(2, 2, []), ...pick(3, 2, [])];
+  chosen = shuffle(chosen);
+  const names = shuffle(BX_NAMES).slice(0, chosen.length);
+  const stocks = chosen.map((r, i) => ({ n: names[i][0], e: names[i][1], c: BX_COLS[i], rule: r.id, x: null, h: [r.start ?? rnd(6, 14) * 10] }));
+  // abhängige Regeln zeigen auf eine unabhängige Aktie
+  const indep = stocks.map((s, i) => BXR[s.rule].dep ? -1 : i).filter(i => i >= 0);
+  stocks.forEach(s => { if (BXR[s.rule].dep) s.x = pick2(indep); });
+  stocks.forEach(s => { const words = bxText(s, stocks).split(' '); s.order = shuffle(words.map((_, k) => k)); });
+  const days = 4, per = duration === 90 ? 5 : 3;
+  return { phase: 'lobby', r: 0, R: days * per, per, days, stocks, pl: {}, res: {}, dice: [0, 0], dem: stocks.map(() => 0), sec: {}, tradeSec: duration === 90 ? 75 : 50, deadline: 0, left: 0, paused: false, log: [] };
+}
+function pick2(a) { return a[Math.floor(Math.random() * a.length)]; }
+function bxText(s, stocks) { return BXR[s.rule].t.replace('{X}', stocks[s.x] ? stocks[s.x].n : '?'); }
+function bxDay() { return BX.r === 0 ? 1 : Math.min(BX.days, Math.ceil(BX.r / BX.per)); }
+// sichtbarer Anteil der Regel: Tag 1: 25 %, Tag 2: 50 %, Tag 3: 75 %, Tag 4: alles
+function bxFrac() { if (BX.phase === 'end') return 1; const d = BX.phase === 'pause' || BX.phase === 'lobby' ? Math.min(BX.days, Math.floor(BX.r / BX.per) + 1) : bxDay(); return [0, .25, .5, .75, 1][d] ?? 1; }
+function bxRuleShown(s, frac) {
+  const w = bxText(s, BX.stocks).split(' '); const n = Math.round(w.length * frac); const vis = new Set(s.order.slice(0, n).filter(k => k < w.length));
+  return w.map((x, k) => vis.has(k) ? x : '▢'.repeat(Math.min(6, Math.max(2, x.length)))).join(' ');
+}
+const bxPrice = i => BX.stocks[i].h[BX.stocks[i].h.length - 1];
+function bxValue(p) { return p.c + p.q.reduce((a, q, i) => a + q * bxPrice(i), 0); }
+function bxRanking() { return Object.entries(BX.pl).map(([id, p]) => ({ id, n: p.n, v: Math.round(bxValue(p)) })).sort((a, b) => b.v - a.v); }
+function bxSecretActive(i) { const s = BX.sec[i]; return s && BX.r < s.until ? s : null; }
+function bxPublicHist(i) { const s = BX.stocks[i]; const sc = BX.sec[i]; return s.h.map((v, r) => sc && r >= sc.from && r < sc.until && BX.phase !== 'end' ? null : v); }
+
+/* ---- Ablauf ---- */
+function bxStart() { BX.phase = 'trade'; BX.r = 0; bxOpenRound(); }
+function bxOpenRound() {
+  BX.phase = 'trade'; BX.dem = BX.stocks.map(() => 0); BX.res = {};
+  const first = BX.r % BX.per === 0; const sec = BX.tradeSec + (first ? 30 : 0);
+  BX.deadline = Date.now() + sec * 1000; BX.total = sec; BX.paused = false; bxTick(); bxSave(); bxPub(); render();
+}
+function bxTick() {
+  clearInterval(BX._iv);
+  BX._iv = setInterval(() => {
+    if (!BX || S.screen !== 'boerse') { clearInterval(BX && BX._iv); return; }
+    if (BX.phase === 'trade' && !BX.paused) {
+      const left = Math.max(0, (BX.deadline - Date.now()) / 1000);
+      const el = document.getElementById('bxclock'); if (el) { el.textContent = fmtSec(Math.ceil(left)); el.classList.toggle('low', left <= 10); }
+      const bar = document.getElementById('bxbar'); if (bar) bar.style.width = (100 * left / BX.total) + '%';
+      if (left <= 5 && left > 0 && Math.ceil(left) !== BX._lb) { BX._lb = Math.ceil(left); beep('tick'); }
+      if (left <= 0) bxCloseRound();
+    }
+  }, 250);
+}
+function bxPause() { if (BX.phase !== 'trade') return; if (!BX.paused) { BX.paused = true; BX.left = Math.max(0, (BX.deadline - Date.now()) / 1000); } else { BX.paused = false; BX.deadline = Date.now() + BX.left * 1000; } bxPub(); render(); }
+function bxAddTime(s) { if (BX.phase !== 'trade') return; if (BX.paused) BX.left += s; else BX.deadline += s * 1000; BX.total += s; bxPub(); }
+function bxCloseRound() {
+  if (BX.phase !== 'trade') return;
+  BX.phase = 'calc'; BX.dice = [rnd(1, 6), rnd(1, 6)]; beep('end');
+  const r = BX.r + 1, prev = BX.stocks.map((s, i) => bxPrice(i));
+  const prevChg = BX.stocks.map(s => s.h.length > 1 ? s.h[s.h.length - 1] - s.h[s.h.length - 2] : 0);
+  const hold = BX.stocks.map((s, i) => Object.values(BX.pl).filter(p => p.q[i] > 0).length);
+  const c = { r, d: BX.dice, dem: BX.dem, hold, prevChg, chg: [], np: [] };
+  const clamp = v => Math.max(10, Math.min(99999, Math.round(v)));
+  BX.stocks.forEach((s, i) => { if (!BXR[s.rule].dep) { c.np[i] = clamp(BXR[s.rule].f(prev[i], c, s.x, i)); c.chg[i] = c.np[i] - prev[i]; } });
+  BX.stocks.forEach((s, i) => { if (BXR[s.rule].dep) { c.np[i] = clamp(BXR[s.rule].f(prev[i], c, s.x, i)); c.chg[i] = c.np[i] - prev[i]; } });
+  BX.stocks.forEach((s, i) => s.h.push(c.np[i]));
+  BX.r = r; BX.lastChg = c.chg; bxSave(); bxPub(); render();
+  const tok = BX; setTimeout(() => { if (BX !== tok || BX.phase !== 'calc') return; if (BX.r >= BX.R) bxEnd(); else if (BX.r % BX.per === 0) { BX.phase = 'pause'; bxSave(); bxPub(); render(); beep('win'); } else bxOpenRound(); }, 6500);
+}
+function bxEnd() { BX.phase = 'end'; bxSave(); bxPub(); render(); confetti(); beep('win'); }
+function bxSave() { const { _iv, ...rest } = BX; S.bx = rest; save(); }
+function bxPub() { netPublish(); }
+
+/* ---- Nachrichten der Handys ---- */
+function boerseIn(m) {
+  const pid = String(m.pid || '').slice(0, 16); if (!pid) return;
+  if (m.type === 'bjoin') {
+    const name = String(m.name || '').trim().slice(0, 14) || 'Spieler';
+    if (!BX.pl[pid]) { if (Object.keys(BX.pl).length >= 40) return; BX.pl[pid] = { n: name, c: 1000, q: BX.stocks.map(() => 0), us: false }; }
+    else BX.pl[pid].n = name;
+    bxPub(); if (BX.phase === 'lobby') render(); return;
+  }
+  const p = BX.pl[pid]; if (!p) return;
+  if (m.type === 'border') {
+    const i = Number(m.s), oid = String(m.oid || '').slice(0, 12);
+    const ok = (msg) => { BX.res[pid] = { oid, ok: true, msg }; }; const no = (msg) => { BX.res[pid] = { oid, ok: false, msg }; };
+    if (BX.phase !== 'trade' || BX.paused) no('Handel ist gerade geschlossen.');
+    else if (!(i >= 0 && i < BX.stocks.length)) no('Unbekannte Aktie.');
+    else {
+      const pr = bxPrice(i); let q = m.q === 'max' ? (m.side === 'buy' ? Math.floor(p.c / pr) : p.q[i]) : Math.floor(Number(m.q));
+      if (!(q > 0)) no(m.side === 'buy' ? 'Zu wenig Geld.' : 'Keine Aktien zum Verkaufen.');
+      else if (m.side === 'buy') { if (q * pr > p.c) no('Zu wenig Geld.'); else { p.c -= q * pr; p.q[i] += q; BX.dem[i] += q; ok(`${q}× ${BX.stocks[i].n} gekauft`); } }
+      else if (m.side === 'sell') { if (q > p.q[i]) no('So viele Aktien hast du nicht.'); else { p.c += q * pr; p.q[i] -= q; BX.dem[i] -= q; ok(`${q}× ${BX.stocks[i].n} verkauft`); } }
+    }
+    bxPub(); bxRenderSoon(); return;
+  }
+  if (m.type === 'bsecret') {
+    const i = Number(m.s), oid = String(m.oid || '').slice(0, 12);
+    if (p.us) BX.res[pid] = { oid, ok: false, msg: 'Du hast dein Geheimnis schon benutzt.' };
+    else if (!(i >= 0 && i < BX.stocks.length) || bxSecretActive(i)) BX.res[pid] = { oid, ok: false, msg: 'Diese Aktie ist schon geheim.' };
+    else if (BX.phase !== 'trade') BX.res[pid] = { oid, ok: false, msg: 'Nur während des Handels möglich.' };
+    else { p.us = true; BX.sec[i] = { by: pid, from: BX.r, until: BX.r + 2 }; BX.res[pid] = { oid, ok: true, msg: `🤫 ${BX.stocks[i].n} ist jetzt 2 Runden geheim.` }; }
+    bxPub(); bxRenderSoon();
+  }
+}
+let _bxRT = null; function bxRenderSoon() { clearTimeout(_bxRT); _bxRT = setTimeout(render, 300); }
+
+/* ---- Zustand für die Handys ---- */
+function boerseState() {
+  const frac = bxFrac();
+  const stocks = BX.stocks.map((s, i) => { const sec = bxSecretActive(i) && BX.phase !== 'end'; const ph = bxPublicHist(i); return { n: s.n, e: s.e, c: s.c, p: sec ? null : bxPrice(i), d: sec || s.h.length < 2 ? null : s.h[s.h.length - 1] - s.h[s.h.length - 2], h: ph, rule: bxRuleShown(s, frac) }; });
+  const pl = {};
+  Object.entries(BX.pl).forEach(([id, p]) => {
+    const o = { n: p.n, c: Math.round(p.c), q: p.q, us: p.us };
+    const sp = {}; BX.stocks.forEach((s, i) => { const sc = bxSecretActive(i); if (sc && sc.by === id) sp[i] = bxPrice(i); }); if (Object.keys(sp).length) o.sp = sp;
+    pl[id] = o;
+  });
+  const left = BX.phase === 'trade' ? (BX.paused ? BX.left : Math.max(0, (BX.deadline - Date.now()) / 1000)) : 0;
+  const top = ['pause', 'end'].includes(BX.phase) ? bxRanking().map(x => ({ n: x.n, v: x.v, id: x.id })) : null;
+  return { v: 2, mode: 'boerse', phase: BX.phase, paused: BX.paused, r: BX.r, R: BX.R, day: bxDay(), days: BX.days, left: Math.round(left), stocks, dice: BX.dice, pl, res: BX.res, top, ts: Date.now() };
+}
+
+/* ---- Lehrer-Bildschirm ---- */
+function sparkSVG(h, col, big) {
+  const W = big ? 300 : 120, H = big ? 70 : 34; const pts = h.map((v, k) => [k, v]).filter(x => x[1] !== null);
+  if (pts.length < 2) return `<div class="spark sparkph">Verlauf ab Runde 2</div>`;
+  const vals = h.filter(v => v !== null); const mn = Math.min(...vals), mx = Math.max(...vals); const n = Math.max(h.length - 1, 1);
+  const X = k => 4 + (W - 8) * k / n, Y = v => H - 4 - (H - 8) * (mx === mn ? .5 : (v - mn) / (mx - mn));
+  let d = '', pen = false; h.forEach((v, k) => { if (v === null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(k).toFixed(1) + ' ' + Y(v).toFixed(1) + ' '; pen = true; });
+  const last = pts[pts.length - 1];
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="spark"><path d="${d}" fill="none" stroke="${col}" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+}
+function viewBoerse() {
+  if (!BX) return '<div class="card">Keine Börse aktiv.</div>';
+  const st = boerseState(); const n = Object.keys(BX.pl).length;
+  const head = `<div class="ghead"><div class="gicon">📈</div><div><div class="gname">Teufelsbörse</div><div class="gsub">${BX.phase === 'lobby' ? 'Spieler verbinden sich …' : BX.phase === 'end' ? 'Börsenschluss!' : `Börsentag ${bxDay()} von ${BX.days} · Runde ${Math.min(BX.r + (BX.phase === 'trade' ? 1 : 0), BX.R)} von ${BX.R}`} · ${n} Spieler</div></div><div class="sp"></div>
+    <button class="btn" onclick="openModal(bxRulesHTML()+'<div class=row><button class=&quot;btn primary&quot; onclick=closeModal()>Schließen</button></div>')">📜 Regeln</button>
+    ${BX.phase !== 'lobby' && BX.phase !== 'end' ? `<button class="btn" onclick="confirmBox('Börse jetzt beenden und abrechnen?','bxEnd()','Beenden')">Börse beenden</button>` : ''}</div>`;
+  if (BX.phase === 'lobby') {
+    const url = studentURL();
+    return head + `<div class="grid2"><div class="card">${NET.status === 'on' && url ? `<div class="joinbox"><div class="qrbig">${qrSVG(url, 6)}</div><div><div class="muted">Jede/r scannt mit dem eigenen Handy:</div><div class="joinurl">${esc(url.replace(/^https?:\/\//, ''))}</div><div class="muted" style="margin-top:.8rem">Raum-Code</div><div class="joincode">${NET.code}</div><p class="muted">Handy ohne WLAN, mit mobilen Daten. Zu zweit an einem Handy geht auch.</p></div></div>` : phonesPanelHTML()}</div>
+      <div class="card"><h2>Händler (${n})</h2><div class="res">${Object.values(BX.pl).map(p => `<span class="pill" style="--tc:var(--gold)">${esc(p.n)}</span>`).join('') || '<span class="muted">Noch niemand da.</span>'}</div>
+      <div class="row"><button class="btn" onclick="showBxRules()">📜 Regeln erklären</button><button class="btn primary big" onclick="bxStart()" ${n ? '' : 'disabled'}>🔔 Börse eröffnen</button></div></div></div>`;
+  }
+  const frac = bxFrac();
+  const cards = BX.stocks.map((s, i) => {
+    const pub = st.stocks[i]; const sec = bxSecretActive(i) && BX.phase !== 'end';
+    const chg = BX.phase === 'calc' || BX.phase === 'pause' || BX.phase === 'end' ? (BX.lastChg ? BX.lastChg[i] : null) : pub.d;
+    const showChg = !sec && chg !== null && chg !== undefined;
+    return `<div class="bxc" style="--tc:${s.c}"><div class="bxh"><span class="bxe">${s.e}</span><b>${esc(s.n)}</b><span class="sp"></span>${sec ? '<span class="bxsec">🤫 geheim</span>' : ''}</div>
+      <div class="bxp"><span class="bxv">${sec ? '???' : bxPrice(i)}</span><span class="bxu">Taler</span>${showChg ? `<span class="bxd ${chg > 0 ? 'up' : chg < 0 ? 'down' : ''}">${chg > 0 ? '▲ +' : chg < 0 ? '▼ ' : '● '}${chg}</span>` : ''}</div>
+      ${sparkSVG(BX.phase === 'end' ? s.h : pub.h, s.c, true)}
+      <div class="bxr">${esc(bxRuleShown(s, frac))}</div></div>`;
+  }).join('');
+  let ctrl = '', side = '';
+  if (BX.phase === 'trade') {
+    const left = BX.paused ? BX.left : Math.max(0, (BX.deadline - Date.now()) / 1000);
+    ctrl = `<div class="bxclockbox"><div><div class="muted">${BX.paused ? '⏸ Pausiert' : 'Handel offen'}</div><div id="bxclock" class="bxclock">${fmtSec(Math.ceil(left))}</div><div class="tb" style="width:12rem;height:.5rem;border-radius:9px;background:#ffffff15;overflow:hidden"><i id="bxbar" style="display:block;height:100%;background:var(--ok);width:${100 * left / BX.total}%"></i></div></div>
+      <button class="btn" onclick="bxPause()">${BX.paused ? '▶ Weiter' : '⏸ Pause'}</button><button class="btn" onclick="bxAddTime(30)">+30 s</button><button class="btn primary" onclick="bxCloseRound()">Handel schließen ▶</button></div>`;
+  } else if (BX.phase === 'calc') {
+    ctrl = `<div class="bxclockbox"><div class="muted">Der Teufel würfelt …</div>${dieHTML(BX.dice[0])}${dieHTML(BX.dice[1])}<div style="font-size:1.6rem;font-weight:900">= ${BX.dice[0] + BX.dice[1]}</div><div class="muted">Neue Kurse!</div></div>`;
+  } else if (BX.phase === 'pause') {
+    const rk = bxRanking();
+    ctrl = `<div class="bxclockbox"><div><div style="font-size:1.4rem;font-weight:900">🔔 Ende von Börsentag ${BX.r / BX.per}</div><div class="muted">Mehr Wörter der Regeln werden aufgedeckt. Zeit für Absprachen!</div></div>${timerBtn(120, '2:00 Verhandlungszeit')}<button class="btn primary big" onclick="stopTimer();bxOpenRound()">Börsentag ${BX.r / BX.per + 1} starten ▶</button></div>`;
+    side = `<div class="card"><h3>🏆 Zwischenstand</h3>${bxRankHTML(rk.slice(0, 5))}</div>`;
+  } else if (BX.phase === 'end') {
+    const rk = bxRanking();
+    return head + `<div class="hero" style="padding:.5rem 0"><h1 style="font-size:2.6rem">🏆 ${esc(rk[0] ? rk[0].n : '–')}</h1><p>ist Börsenkönig/in mit ${rk[0] ? rk[0].v : 0} Talern</p></div>
+      <div class="grid2"><div class="card"><h2>Endstand</h2>${bxRankHTML(rk)}</div><div class="card"><h2>Die Regeln</h2>${BX.stocks.map(s => `<div style="border-left:5px solid ${s.c};padding:.3rem .7rem;margin:.5rem 0"><b>${s.e} ${esc(s.n)}</b><br>${esc(bxText(s, BX.stocks))}</div>`).join('')}</div></div>
+      <div class="bxgrid" style="margin-top:1rem">${cards}</div>
+      <div class="row center"><button class="btn" onclick="confetti()">🎉 Konfetti</button><button class="btn gold" onclick="bxRestart()">Neue Börse (neue Regeln)</button><button class="btn primary" onclick="goSetup()">Zum Start</button></div>`;
+  }
+  const dice = BX.r > 0 && BX.phase !== 'calc' ? `<div class="muted" style="font-size:.9rem">Letzter Wurf: 🎲 ${BX.dice[0]} + ${BX.dice[1]} = ${BX.dice[0] + BX.dice[1]}</div>` : '';
+  return head + `<div class="bxtop">${ctrl}${dice}</div><div class="bxwrap"><div class="bxgrid">${cards}</div>${side ? `<div class="side">${side}</div>` : ''}</div>`;
+}
+function bxRankHTML(rk) { const mx = Math.max(1, ...rk.map(x => x.v)); return `<div class="board">${rk.map((x, k) => `<div class="bar" style="--tc:${['#f2c14e', '#c0c0c0', '#cd7f32'][k] || '#6b6385'}"><div class="rk">${k + 1}.</div><div>${esc(x.n)}</div><div class="tr"><i style="width:${Math.max(2, 100 * x.v / mx)}%"></i></div><div class="s">${x.v}</div></div>`).join('')}</div>`; }
+function bxRulesHTML() {
+  return `<h2>📈 Die Teufelsbörse</h2><div class="rules"><ul>
+   <li>Jede/r handelt <b>allein</b> mit dem eigenen Handy und startet mit <b>1000 Talern</b>.</li>
+   <li>Es gibt ${BX ? BX.stocks.length : 6} Aktien. <b>Jede Aktie folgt einer geheimen Regel</b>, nach der sich ihr Kurs am Ende jeder Runde ändert.</li>
+   <li>In jeder Runde ist der Handel kurz geöffnet: Kaufen und verkaufen zum aktuellen Kurs. Dann würfelt der Teufel (manche Regeln brauchen den Wurf) und die Kurse ändern sich.</li>
+   <li>Die Regeln sind zuerst nur zu <b>einem Viertel</b> zu lesen. Nach jedem Börsentag werden mehr Wörter aufgedeckt – am letzten Tag stehen sie ganz da.</li>
+   <li>🤫 <b>Geheimnis:</b> Einmal pro Spiel darfst du eine Aktie für 2 Runden verstecken – dann sieht niemand außer dir ihren Kurs.</li>
+   <li><b>Absprachen sind ausdrücklich erlaubt</b> – aber niemand muss sich daran halten. 😈</li>
+   <li>Am Ende gewinnt, wer am meisten wert ist: Bargeld + Aktien zum Schlusskurs.</li></ul></div>`;
+}
+function showBxRules() { openModal(bxRulesHTML() + `<div class="row"><button class="btn primary" onclick="closeModal()">Schließen</button></div>`); }
+function bxRestart() { const lvl = lv(), d = S.settings.duration === 90 ? 90 : 45; const old = BX.pl; BX = bxNew(lvl, d); Object.entries(old).forEach(([id, p]) => BX.pl[id] = { n: p.n, c: 1000, q: BX.stocks.map(() => 0), us: false }); bxSave(); bxPub(); render(); }
+function startBoerse() {
+  if (BX && BX._iv) clearInterval(BX._iv);
+  BX = bxNew(lv(), S.settings.duration === 90 ? 90 : 45); S.screen = 'boerse'; S.teams = []; bxSave();
+  S.settings.phones = true; netConnect(); bxTick(); render();
+}
+function resumeBoerse() { BX = { ...S.bx }; if (BX.phase === 'trade') { BX.paused = true; BX.left = Math.max(10, BX.left || BX.tradeSec); } if (BX.phase === 'calc') BX.phase = 'pause'; S.screen = 'boerse'; netConnect(); bxTick(); render(); }
+
+/* ---- Handy (Schüler) ---- */
+function stuBoerse(s) {
+  const pid = ST.pid; const me = pid && s.pl[pid];
+  if (!me) {
+    return `<div class="sbig" style="padding:1.5rem 0 .5rem">📈 Teufelsbörse</div><div class="sprompt">Dein Händlername</div>
+      <input id="bxname" class="sinput" maxlength="14" placeholder="z. B. Spitzname" value="${esc(ST.bname || '')}" oninput="ST.bname=this.value" onkeydown="if(event.key==='Enter')stuBxJoin()">
+      <button class="sbtn" onclick="stuBxJoin()">Mitspielen</button>${pid ? '<p class="muted" style="text-align:center">Verbinde …</p>' : ''}`;
+  }
+  const prices = s.stocks.map((x, i) => me.sp && me.sp[i] !== undefined ? me.sp[i] : x.p);
+  const depot = me.q.reduce((a, q, i) => a + q * (prices[i] ?? 0), 0);
+  const hidden = me.q.some((q, i) => q > 0 && prices[i] === null);
+  const res = s.res && s.res[pid]; if (res && ST.bxPend === res.oid) { ST.bxPend = null; ST.bxMsg = res; }
+  let phase;
+  if (s.phase === 'lobby') phase = '⏳ Gleich geht\'s los – warte auf die Eröffnung.';
+  else if (s.phase === 'trade') phase = s.paused ? '⏸ Handel pausiert' : `🟢 Handel offen · <b id="stuclock">${fmtSec(ST.bxLeft ?? s.left)}</b>`;
+  else if (s.phase === 'calc') phase = `🎲 Der Teufel würfelt ${s.dice[0]} + ${s.dice[1]} – neue Kurse!`;
+  else if (s.phase === 'pause') phase = '🔔 Börsentag vorbei – Zeit für Absprachen!';
+  else phase = '🏁 Börsenschluss!';
+  const open = s.phase === 'trade' && !s.paused;
+  const qsel = ST.bxQ || 1;
+  const rows = s.stocks.map((x, i) => {
+    const p = prices[i]; const exp = ST.bxOpen === i;
+    return `<div class="sbx" style="--tc:${x.c}"><div class="sbxh" onclick="ST.bxOpen=ST.bxOpen===${i}?null:${i};stuRender()"><span>${x.e}</span><b>${esc(x.n)}</b><span class="sp"></span><span class="sbxp">${p === null ? '???' : p}</span>${x.d !== null && p !== null ? `<span class="${x.d > 0 ? 'up' : x.d < 0 ? 'down' : ''}">${x.d > 0 ? '▲' : x.d < 0 ? '▼' : '●'}</span>` : ''}</div>
+      <div class="sbxr"><span class="muted">Besitz: <b style="color:#fff">${me.q[i]}</b></span><span class="sp"></span>
+       <button class="sell" onclick="stuBxOrder(${i},'sell')" ${open && me.q[i] ? '' : 'disabled'}>Verkaufen</button><button class="buy" onclick="stuBxOrder(${i},'buy')" ${open && p !== null ? '' : 'disabled'}>Kaufen</button></div>
+      ${exp ? `<div class="sbxx">${sparkSVG(x.h, x.c, true)}<div class="muted" style="font-size:.95rem">Regel: ${esc(x.rule)}</div>${!me.us && open && p !== null ? `<button class="sbtn ghost" onclick="stuBxSecret(${i})">🤫 Geheimnis: diese Aktie 2 Runden verstecken</button>` : ''}</div>` : ''}</div>`;
+  }).join('');
+  const top = s.top ? `<div class="sfb" style="text-align:left">🏆 ${s.phase === 'end' ? 'Endstand' : 'Zwischenstand'}: ${s.top.slice(0, 5).map((t, k) => `${k + 1}. ${esc(t.n)} (${t.v})`).join(' · ')}${(() => { const k = s.top.findIndex(t => t.id === pid); return k >= 5 ? `<br>Du: Platz ${k + 1} (${s.top[k].v})` : ''; })()}</div>` : '';
+  return `<div class="shead" style="--tc:#b5171c"><span>📈 <b>${esc(me.n)}</b></span><span>Runde ${Math.min(s.r + (s.phase === 'trade' ? 1 : 0), s.R)}/${s.R}</span></div>
+    <div class="sbxstat">${phase}</div>
+    <div class="sbxmoney"><div><span class="muted">Bargeld</span><b>${me.c}</b></div><div><span class="muted">Aktien${hidden ? ' (≈)' : ''}</span><b>${Math.round(depot)}</b></div><div><span class="muted">Gesamt</span><b class="gold">${Math.round(me.c + depot)}</b></div></div>
+    ${top}${ST.bxMsg ? `<div class="sfb ${ST.bxMsg.ok ? '' : 'bad'}">${esc(ST.bxMsg.msg)}</div>` : ''}${ST.bxPend ? '<div class="muted" style="text-align:center">⏳ wird ausgeführt …</div>' : ''}
+    <div class="sbxq"><span class="muted">Stückzahl:</span>${[1, 5, 10, 'max'].map(q => `<button class="${qsel === q ? 'on' : ''}" onclick="ST.bxQ=${JSON.stringify(q).replace(/"/g, '&quot;')};stuRender()">${q === 'max' ? 'Max' : q}</button>`).join('')}</div>
+    ${rows}<p class="muted" style="text-align:center;font-size:.85rem">Aktie antippen: Verlauf, Regel${me.us ? '' : ' und 🤫 Geheimnis'}</p>`;
+}
+function stuBxJoin() { const n = (ST.bname || '').trim(); if (!n) { stuToast('Bitte einen Namen eingeben'); return; } if (!ST.pid) { ST.pid = Math.random().toString(36).slice(2, 10); lsSet('tp_pid_' + ST.code, ST.pid); } lsSet('tp_bname', n); if (ST.cl) ST.cl.subscribe(topicOf(ST.code, 'down/p_' + ST.pid), { qos: 1 }); stuSend({ type: 'bjoin', pid: ST.pid, name: n }); stuRender(); }
+function stuBxOrder(i, side) { const oid = Math.random().toString(36).slice(2, 8); ST.bxPend = oid; ST.bxMsg = null; if (!stuSend({ type: 'border', pid: ST.pid, oid, s: i, side, q: ST.bxQ || 1 })) { ST.bxPend = null; stuToast('Keine Verbindung!'); } if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) { } stuRender(); }
+function stuBxSecret(i) { const oid = Math.random().toString(36).slice(2, 8); ST.bxPend = oid; stuSend({ type: 'bsecret', pid: ST.pid, oid, s: i }); stuRender(); }
+function stuBxClock() {
+  clearInterval(ST._bxc);
+  ST._bxc = setInterval(() => {
+    const s = ST.state; if (!s) return;
+    if (s.mode === 'wall') { const el = document.getElementById('wgleft'); if (el && ST.wm && ST.wm.dl !== null) el.textContent = Math.max(0, ST.wm.dl - Math.round((Date.now() - ST.wmRecv) / 1000)); return; }
+    if (s.mode === 'zaun' && s.phase === 'play') { const el = document.getElementById('zleft'); if (el) el.textContent = fmtSec(Math.max(0, Math.ceil(s.left - (Date.now() - ST.recvAt) / 1000))); return; }
+    if (s.mode === 'markt') { const me = s.pl && s.pl[ST.pid]; const el = document.getElementById('mkleft'); if (el && me && s.tables[me.t]) el.textContent = Math.max(0, Math.ceil(s.tables[me.t].left - (Date.now() - ST.recvAt) / 1000)); return; }
+    if (s.mode !== 'boerse' || s.phase !== 'trade' || s.paused) return;
+    ST.bxLeft = Math.max(0, Math.ceil(s.left - (Date.now() - ST.recvAt) / 1000));
+    const el = document.getElementById('stuclock'); if (el) el.textContent = fmtSec(ST.bxLeft);
+  }, 500);
+}
+
+/* ================= Großes Spiel: Edelstein-Schwarzmarkt ================= */
+const MK_KIND = { D: { n: 'Diamant', e: '💎', c: '#38bdf8' }, G: { n: 'Gold', e: '🟡', c: '#f2c14e' }, S: { n: 'Silber', e: '⚪', c: '#cbd5e1' }, B: { n: 'Bronze', e: '🟤', c: '#cd7f32' }, X: { n: 'Bombe', e: '💣', c: '#ef4444' } };
+const MK_GEMS = [['D', 6], ['D', 5], ['G', 5], ['G', 4], ['S', 4], ['S', 3], ['S', 2], ['B', 2], ['B', 1], ['B', 2], ['B', 1]];
+const MK_TCOL = ['#ef4444', '#3b82f6', '#22c55e', '#a855f7', '#f97316'];
+let MX = null;
+
+function mkDeck(k) { const gems = MK_GEMS.slice(0, Math.min(11, k + 2)).map(([t, v]) => ({ k: t, v })); return shuffle([...gems, { k: 'X', v: -6 }, { k: 'X', v: -4 }]).map((c, i) => ({ ...c, id: i })); }
+const mkName = c => c ? `${MK_KIND[c.k].e} ${MK_KIND[c.k].n} ${c.v > 0 ? c.v : c.v}` : '?';
+function mkCardHTML(c, cls) {
+  if (!c) return `<div class="mkc back ${cls || ''}"><span>?</span></div>`;
+  const K = MK_KIND[c.k]; return `<div class="mkc ${cls || ''}" style="--kc:${K.c}"><span class="mke">${K.e}</span><b>${c.v}</b><small>${K.n}</small></div>`;
+}
+function mkNew(level, duration) {
+  return { phase: 'lobby', round: 0, rounds: duration === 90 ? 5 : 3, turnSec: S.settings.mkTurn || 40, manitto: S.settings.mkManitto !== false, tables: [], pl: {}, man: {}, spy: {}, paused: false };
+}
+/* ---- Tische bilden ---- */
+function mkSeat() {
+  const ids = shuffle(Object.keys(MX.pl)); const n = ids.length; const T = Math.max(1, Math.ceil(n / 9));
+  MX.tables = Array.from({ length: T }, (_, t) => ({ id: t, seats: [], first: 0, log: [] }));
+  ids.forEach((id, k) => MX.tables[k % T].seats.push(id));
+  MX.tables.forEach((tb, t) => { tb.seats.forEach((id, s) => { MX.pl[id].t = t; MX.pl[id].seat = s; MX.pl[id].sc = []; MX.pl[id].bonus = 0; });
+    tb.first = rnd(0, tb.seats.length - 1);
+    const ch = shuffle(tb.seats); ch.forEach((id, k) => { MX.man[id] = ch[(k + 1) % ch.length]; }); // id ist geheimer Partner von MX.man[id]
+  });
+}
+function mkStart() {
+  const n = Object.keys(MX.pl).length; if (n < 3) return;
+  mkSeat(); MX.round = 0; mkDeal();
+}
+function mkDeal() {
+  MX.round++; MX.phase = 'deal'; MX.dealUntil = Date.now() + 15000;
+  MX.tables.forEach(tb => {
+    const k = tb.seats.length; const d = mkDeck(k); tb.cards = {};
+    for (let j = 0; j < k; j++) tb.cards[tb.seats[(tb.first + j) % k]] = d[j];
+    tb.buyers = d.slice(k, k + 3); tb.bin = d[k + 3];
+    const lap = Array.from({ length: k }, (_, j) => (tb.first + j) % k); tb.order = [...lap, ...lap.slice().reverse()];
+    tb.step = 0; tb.done = false; tb.log = [`Runde ${MX.round}: Karten verteilt. ${MX.pl[tb.seats[tb.first]].n} beginnt.`]; tb.bonus = {}; tb.res = null;
+  });
+  mkTick(); mkSave(); netPublish(); render();
+}
+function mkBeginPlay() { MX.phase = 'play'; MX.tables.forEach(tb => tb.deadline = Date.now() + MX.turnSec * 1000); mkSave(); netPublish(); render(); }
+const mkCur = tb => tb.done ? null : tb.seats[tb.order[tb.step]];
+function mkTick() {
+  clearInterval(MX._iv);
+  MX._iv = setInterval(() => {
+    if (!MX || S.screen !== 'markt') { clearInterval(MX && MX._iv); return; }
+    if (MX.phase === 'deal') { const l = Math.max(0, (MX.dealUntil - Date.now()) / 1000); const el = document.getElementById('mkdeal'); if (el) el.textContent = Math.ceil(l); if (l <= 0) mkBeginPlay(); return; }
+    if (MX.phase !== 'play' || MX.paused) return;
+    MX.tables.forEach(tb => {
+      if (tb.done) return;
+      const l = Math.max(0, (tb.deadline - Date.now()) / 1000);
+      const el = document.getElementById('mkt' + tb.id); if (el) { el.textContent = Math.ceil(l) + ' s'; el.classList.toggle('low', l <= 10); }
+      if (l <= 0) { const me = mkCur(tb); const opts = mkTargets(tb, me); mkSwap(tb, me, pick(opts), true); }
+    });
+  }, 250);
+}
+function mkTargets(tb, me) { const others = tb.seats.filter(x => x !== me).map(x => 'p:' + x); return tb.cards[me].k === 'X' ? others : [...others, 'b0', 'b1', 'b2', 'bin']; }
+function mkSwap(tb, me, target, auto) {
+  const mine = tb.cards[me]; let other, label;
+  if (target.startsWith('p:')) {
+    const o = target.slice(2); other = tb.cards[o]; tb.cards[o] = mine; tb.cards[me] = other; label = MX.pl[o].n;
+    if (other.k === 'X') { tb.bonus[o] = (tb.bonus[o] || 0) + 3; }
+  } else if (target === 'bin') { other = tb.bin; tb.bin = mine; tb.cards[me] = other; label = 'dem Abfall'; }
+  else { const i = +target[1]; other = tb.buyers[i]; tb.buyers[i] = mine; tb.cards[me] = other; label = `Käufer ${i + 1}`; }
+  tb.log.unshift(`${auto ? '⏱ ' : ''}${MX.pl[me].n} tauscht mit ${label}${auto ? ' (Zeit abgelaufen – zufällig)' : ''}`); if (tb.log.length > 30) tb.log.pop();
+  tb.step++; tb.deadline = Date.now() + MX.turnSec * 1000;
+  if (tb.step >= tb.order.length) mkScoreTable(tb);
+  beep('tick'); mkSave(); netPublish(); mkRenderSoon();
+  if (MX.tables.every(t => t.done)) { MX.phase = 'reveal'; if (MX.round >= MX.rounds) mkFinish(); mkSave(); netPublish(); render(); beep('win'); }
+}
+function mkScoreTable(tb) {
+  tb.done = true; const cnt = { D: 0, G: 0, S: 0, B: 0 }; tb.buyers.forEach(c => { if (c.k !== 'X') cnt[c.k]++; });
+  tb.res = {};
+  tb.seats.forEach(id => { const c = tb.cards[id]; const base = c.k === 'X' ? c.v : c.v * cnt[c.k]; const bonus = tb.bonus[id] || 0; tb.res[id] = { c, base, bonus, pts: base + bonus }; MX.pl[id].sc[MX.round - 1] = base + bonus; });
+  const b6 = tb.seats.find(id => tb.cards[id].k === 'X' && tb.cards[id].v === -6), b4 = tb.seats.find(id => tb.cards[id].k === 'X' && tb.cards[id].v === -4);
+  const nf = b6 || b4; if (nf) tb.first = MX.pl[nf].seat;
+  tb.log.unshift(`Aufgedeckt! Käufer: ${tb.buyers.map(mkName).join(', ')}`);
+}
+const mkRaw = id => (MX.pl[id].sc || []).reduce((a, b) => a + (b || 0), 0);
+function mkFinal(id) { if (!MX.manitto) return mkRaw(id); const partner = Object.keys(MX.man).find(a => MX.man[a] === id); return mkRaw(id) * (partner ? mkRaw(partner) : 1); }
+function mkRanking() { return Object.keys(MX.pl).filter(id => MX.pl[id].t !== undefined).map(id => ({ id, n: MX.pl[id].n, t: MX.pl[id].t, raw: mkRaw(id), fin: mkFinal(id) })).sort((a, b) => b.fin - a.fin || b.raw - a.raw); }
+function mkFinish() { MX.phase = 'end'; confetti(); }
+function mkSave() { const { _iv, ...rest } = MX; S.mx = rest; save(); }
+let _mkRT = null; function mkRenderSoon() { clearTimeout(_mkRT); _mkRT = setTimeout(render, 200); }
+
+/* ---- Nachrichten ---- */
+function marktIn(m) {
+  const pid = String(m.pid || '').slice(0, 16); if (!pid) return;
+  if (m.type === 'bjoin') {
+    const name = String(m.name || '').trim().slice(0, 14) || 'Spieler';
+    if (!MX.pl[pid]) { if (MX.phase !== 'lobby' || Object.keys(MX.pl).length >= 45) { netPublish(); return; } MX.pl[pid] = { n: name }; } else MX.pl[pid].n = name;
+    netPublish(); if (MX.phase === 'lobby') render(); return;
+  }
+  const p = MX.pl[pid]; if (!p || p.t === undefined) return; const tb = MX.tables[p.t];
+  if (m.type === 'mswap') {
+    if (MX.phase !== 'play' || MX.paused || mkCur(tb) !== pid) return;
+    const tg = String(m.target || ''); if (!mkTargets(tb, pid).includes(tg)) return;
+    mkSwap(tb, pid, tg, false);
+  }
+  if (m.type === 'mspy') {
+    if (MX.phase !== 'play' || mkCur(tb) !== pid || MX.spy[pid]) return;
+    const slot = String(m.slot); if (!['b0', 'b1', 'b2', 'bin'].includes(slot)) return;
+    MX.spy[pid] = { slot, c: slot === 'bin' ? tb.bin : tb.buyers[+slot[1]], r: MX.round, step: tb.step };
+    tb.log.unshift(`🔍 ${p.n} späht heimlich in ${slot === 'bin' ? 'den Abfall' : 'Käufer ' + (+slot[1] + 1)}`);
+    mkSave(); netPublish(); mkRenderSoon();
+  }
+}
+function marktState() {
+  const tables = MX.tables.map(tb => ({ id: tb.id, c: MK_TCOL[tb.id % 5], seats: tb.seats.map(id => ({ id, n: MX.pl[id].n })), cur: mkCur(tb), step: tb.step, steps: tb.order ? tb.order.length : 0, left: tb.done || MX.phase !== 'play' ? 0 : Math.round(Math.max(0, (tb.deadline - Date.now()) / 1000)), log: tb.log.slice(0, 5), done: tb.done,
+    res: tb.res && (MX.phase === 'reveal' || MX.phase === 'end') ? { buyers: tb.buyers, bin: tb.bin, r: tb.res } : null }));
+  const pl = {}; Object.entries(MX.pl).forEach(([id, p]) => pl[id] = { n: p.n, t: p.t, sc: p.sc || [] });
+  const top = MX.phase === 'end' ? mkRanking() : null;
+  return { v: 2, mode: 'markt', phase: MX.phase, round: MX.round, rounds: MX.rounds, paused: MX.paused, man: MX.manitto, tables, pl, top, dealLeft: MX.phase === 'deal' ? Math.ceil((MX.dealUntil - Date.now()) / 1000) : 0, ts: Date.now(), chain: MX.phase === 'end' ? MX.man : null };
+}
+// private Nachrichten: nur die eigene Karte, eigene Spionage, wessen geheimer Partner man ist
+const _mkPrivCache = {};
+function marktPrivPub() {
+  if (!NET.cl || NET.status !== 'on') return;
+  Object.entries(MX.pl).forEach(([id, p]) => {
+    if (p.t === undefined) return; const tb = MX.tables[p.t]; if (!tb.cards) return;
+    const mine = mkCur(tb) === id; const sp = MX.spy[id];
+    const see = MX.phase === 'deal' || (MX.phase === 'play' && mine) || MX.phase === 'reveal' || MX.phase === 'end';
+    const o = { r: MX.round, card: see ? tb.cards[id] : null, myturn: MX.phase === 'play' && mine, bomb: tb.cards[id].k === 'X' && mine, spyUsed: !!sp,
+      spy: sp && sp.r === MX.round && sp.step === tb.step && mine ? { slot: sp.slot, c: sp.c } : null, partnerOf: MX.manitto ? MX.pl[MX.man[id]] && MX.pl[MX.man[id]].n : null };
+    const js = JSON.stringify(o); if (_mkPrivCache[id] === js) return; _mkPrivCache[id] = js;
+    try { NET.cl.publish(topicOf(NET.code, 'down/p_' + id), js, { qos: 1, retain: true }); } catch (e) { }
+  });
+}
+
+/* ---- Lehrer-Bildschirm ---- */
+function mkRulesHTML() {
+  return `<h2>💎 Edelstein-Schwarzmarkt</h2><div class="rules"><ul>
+   <li>Ihr spielt an <b>Tischen mit 7–9 Personen</b>. Jede/r bekommt <b>eine geheime Karte</b> aufs Handy. In der Mitte liegen <b>3 Käuferkarten</b> und <b>1 Karte im Abfall</b> – alle verdeckt.</li>
+   <li>Karten: 💎 Diamant 5, 6 · 🟡 Gold 4, 5 · ⚪ Silber 2, 3, 4 · 🟤 Bronze 1, 1, 2, 2 · 💣 Bomben −6 und −4.</li>
+   <li>Eure Karte seht ihr nur am Anfang (15 s) und wenn ihr <b>am Zug</b> seid – merkt sie euch!</li>
+   <li>Zwei Durchgänge pro Runde: erst reihum, dann rückwärts. Wer dran ist, <b>muss tauschen</b>: mit einer anderen Person, einem Käufer oder dem Abfall. <b>Wer eine Bombe hat, muss sie einer Person geben.</b></li>
+   <li>Nimmt dir jemand deine Bombe ab, bekommst du sofort <b>+3</b>.</li>
+   <li><b>Wertung:</b> Ein Edelstein bringt seinen Wert <b>mal die Anzahl der Käufer derselben Sorte</b>. Kein passender Käufer = 0. Eine Bombe zählt minus.</li>
+   <li>🔍 <b>Spion:</b> Einmal pro Spiel darfst du am Zug heimlich eine Käufer- oder Abfallkarte ansehen.</li>
+   ${MX && MX.manitto || (!MX && S.settings.mkManitto !== false) ? '<li>🤝 <b>Geheimer Partner:</b> Du erfährst, wessen geheimer Partner du bist. <b>Endpunkte = deine Punkte × die Punkte deines eigenen geheimen Partners</b> – wer das ist, weißt du nicht!</li>' : ''}
+   <li>Reden, verhandeln, bluffen und lügen ist erlaubt. 😈</li></ul></div>`;
+}
+function viewMarkt() {
+  if (!MX) return '<div class="card">Kein Spiel aktiv.</div>';
+  const n = Object.keys(MX.pl).length;
+  const head = `<div class="ghead"><div class="gicon">💎</div><div><div class="gname">Edelstein-Schwarzmarkt</div><div class="gsub">${MX.phase === 'lobby' ? 'Spieler verbinden sich …' : MX.phase === 'end' ? 'Spielende' : `Runde ${MX.round} von ${MX.rounds}`} · ${n} Spieler${MX.tables.length ? ` · ${MX.tables.length} Tisch${MX.tables.length > 1 ? 'e' : ''}` : ''}</div></div><div class="sp"></div>
+    <button class="btn" onclick="openModal(mkRulesHTML()+'<div class=row><button class=&quot;btn primary&quot; onclick=closeModal()>Schließen</button></div>')">📜 Regeln</button>
+    ${MX.phase === 'play' ? `<button class="btn" onclick="mkPause()">${MX.paused ? '▶ Weiter' : '⏸ Pause'}</button>` : ''}
+    ${!['lobby', 'end'].includes(MX.phase) ? `<button class="btn" onclick="confirmBox('Spiel jetzt beenden und abrechnen?','mkFinish();mkSave();netPublish();render()','Beenden')">Beenden</button>` : ''}</div>`;
+  if (MX.phase === 'lobby') {
+    const url = studentURL(); const T = Math.max(1, Math.ceil(n / 9));
+    return head + `<div class="grid2"><div class="card">${NET.status === 'on' && url ? `<div class="joinbox"><div class="qrbig">${qrSVG(url, 6)}</div><div><div class="muted">Jede/r scannt mit dem eigenen Handy:</div><div class="joinurl">${esc(url.replace(/^https?:\/\//, ''))}</div><div class="muted" style="margin-top:.8rem">Raum-Code</div><div class="joincode">${NET.code}</div><p class="muted">Mobile Daten statt WLAN. Die App verteilt alle auf Tische.</p></div></div>` : phonesPanelHTML()}</div>
+      <div class="card"><h2>Spieler (${n})</h2><div class="res">${Object.values(MX.pl).map(p => `<span class="pill" style="--tc:var(--gold)">${esc(p.n)}</span>`).join('') || '<span class="muted">Noch niemand da.</span>'}</div>
+      ${n >= 3 ? `<p class="muted">→ ${T} Tisch${T > 1 ? 'e' : ''} mit je ${Math.floor(n / T)}${n % T ? '–' + Math.ceil(n / T) : ''} Personen</p>` : '<p class="muted">Mindestens 3 Spieler.</p>'}
+      <div class="row"><button class="btn" onclick="openModal(mkRulesHTML()+'<div class=row><button class=&quot;btn primary&quot; onclick=closeModal()>Schließen</button></div>')">📜 Regeln erklären</button><button class="btn primary big" onclick="mkStart()" ${n >= 3 ? '' : 'disabled'}>💎 Tische bilden & austeilen</button></div></div></div>`;
+  }
+  if (MX.phase === 'end') {
+    const rk = mkRanking(); const mx = Math.max(1, ...rk.map(x => Math.abs(x.fin)));
+    return head + `<div class="hero" style="padding:.5rem 0"><h1 style="font-size:2.6rem">🏆 ${esc(rk[0] ? rk[0].n : '–')}</h1><p>gewinnt den Schwarzmarkt${MX.manitto ? ' (Punkte × Punkte des geheimen Partners)' : ''}</p></div>
+     <div class="grid2"><div class="card"><h2>Endstand</h2><div class="board">${rk.map((x, k) => `<div class="bar" style="--tc:${MK_TCOL[x.t % 5]}"><div class="rk">${k + 1}.</div><div>${esc(x.n)}</div><div class="tr"><i style="width:${Math.max(2, 100 * Math.max(0, x.fin) / mx)}%"></i></div><div class="s">${x.fin}</div></div>`).join('')}</div></div>
+     <div class="card"><h2>${MX.manitto ? '🤝 Die geheimen Partner' : 'Punkte'}</h2>${rk.map(x => { const partner = Object.keys(MX.man).find(a => MX.man[a] === x.id); return `<div class="arow" style="--tc:${MK_TCOL[x.t % 5]}"><b>${esc(x.n)}</b><span class="av">${x.raw} Punkte${MX.manitto && partner ? ` × ${mkRaw(partner)} (Partner: ${esc(MX.pl[partner].n)})` : ''}</span><b class="gold">${x.fin}</b></div>`; }).join('')}</div></div>
+     <div class="row center"><button class="btn" onclick="confetti()">🎉 Konfetti</button><button class="btn gold" onclick="mkRestart()">Neues Spiel (gleiche Spieler)</button><button class="btn primary" onclick="goSetup()">Zum Start</button></div>`;
+  }
+  const tables = MX.tables.map(tb => {
+    const cur = mkCur(tb); const reveal = MX.phase === 'reveal' && tb.res;
+    const seats = tb.seats.map(id => { const r = reveal ? tb.res[id] : null;
+      return `<div class="mks ${id === cur && MX.phase === 'play' ? 'cur' : ''}">${reveal ? mkCardHTML(r.c, 'sm') : mkCardHTML(null, 'sm')}<div class="mkn">${esc(MX.pl[id].n)}</div>${reveal ? `<div class="mkpts ${r.pts < 0 ? 'neg' : ''}">${r.pts > 0 ? '+' : ''}${r.pts}${r.bonus ? ` <small>(+${r.bonus} Bombe)</small>` : ''}</div>` : `<div class="mkpts muted">${mkRaw(id)} P.</div>`}</div>`; }).join('');
+    const mid = `<div class="mkmid"><div><div class="muted">Käufer</div><div class="mkrow">${tb.buyers ? tb.buyers.map(c => mkCardHTML(reveal ? c : null, 'sm')).join('') : ''}</div></div><div><div class="muted">Abfall</div><div class="mkrow">${tb.bin ? mkCardHTML(reveal ? tb.bin : null, 'sm') : ''}</div></div></div>`;
+    const status = MX.phase === 'deal' ? '👀 Karte ansehen …' : tb.done ? '✅ Runde fertig' : `Zug ${tb.step + 1}/${tb.order.length} · <b>${esc(MX.pl[cur].n)}</b> ist dran · <span id="mkt${tb.id}" class="mkclock">${Math.ceil(Math.max(0, (tb.deadline - Date.now()) / 1000))} s</span>`;
+    return `<div class="mkt" style="--tc:${MK_TCOL[tb.id % 5]}"><div class="mkth"><b>Tisch ${tb.id + 1}</b><span class="sp"></span><span>${status}</span></div>${mid}<div class="mkseats">${seats}</div><div class="log" style="max-height:5.5rem;margin-top:.4rem">${tb.log.slice(0, 4).map(l => `<div>${esc(l)}</div>`).join('')}</div></div>`;
+  }).join('');
+  let ctrl = '';
+  if (MX.phase === 'deal') ctrl = `<div class="banner">👀 Alle schauen jetzt auf ihr Handy und merken sich ihre Karte! Noch <b id="mkdeal">${Math.ceil(Math.max(0, (MX.dealUntil - Date.now()) / 1000))}</b> s <span class="sp"></span><button class="btn" onclick="mkBeginPlay()">Los geht's ▶</button></div>`;
+  if (MX.phase === 'reveal') ctrl = `<div class="banner">🎉 Runde ${MX.round} aufgedeckt! ${MX.tables.length > 1 ? 'Alle Tische sind fertig.' : ''}<span class="sp"></span><button class="btn primary big" onclick="mkDeal()">Runde ${MX.round + 1} austeilen ▶</button></div>`;
+  return head + ctrl + `<div class="mkgrid t${Math.min(MX.tables.length, 3)}">${tables}</div>`;
+}
+function mkPause() { if (!MX.paused) { MX.paused = true; MX.tables.forEach(tb => tb.left = Math.max(0, tb.deadline - Date.now())); } else { MX.paused = false; MX.tables.forEach(tb => tb.deadline = Date.now() + (tb.left || MX.turnSec * 1000)); } mkSave(); netPublish(); render(); }
+function mkRestart() { const old = MX.pl; MX = mkNew(lv(), S.settings.duration === 90 ? 90 : 45); Object.entries(old).forEach(([id, p]) => MX.pl[id] = { n: p.n }); MX.spy = {}; mkSave(); netPublish(); render(); }
+function startMarkt() {
+  if (MX && MX._iv) clearInterval(MX._iv);
+  MX = mkNew(lv(), S.settings.duration === 90 ? 90 : 45); S.screen = 'markt'; S.teams = []; mkSave();
+  S.settings.phones = true; netConnect(); mkTick(); render();
+}
+function resumeMarkt() { MX = { ...S.mx }; if (MX.phase === 'play') { MX.paused = true; MX.tables.forEach(tb => tb.left = MX.turnSec * 1000); } if (MX.phase === 'deal') MX.dealUntil = Date.now() + 15000; S.screen = 'markt'; netConnect(); mkTick(); render(); }
+
+/* ---- Handy ---- */
+function stuJoinHTML(title) {
+  return `<div class="sbig" style="padding:1.5rem 0 .5rem">${title}</div><div class="sprompt">Dein Spielername</div>
+    <input id="bxname" class="sinput" maxlength="14" placeholder="z. B. Spitzname" value="${esc(ST.bname || '')}" oninput="ST.bname=this.value" onkeydown="if(event.key==='Enter')stuBxJoin()">
+    <button class="sbtn" onclick="stuBxJoin()">Mitspielen</button>${ST.pid ? '<p class="muted" style="text-align:center">Verbinde …</p>' : ''}`;
+}
+function stuMarkt(s) {
+  const pid = ST.pid; const me = pid && s.pl[pid];
+  if (!me) return s.phase === 'lobby' ? stuJoinHTML('💎 Edelstein-Schwarzmarkt') : `<div class="sbig">Das Spiel läuft schon – du kannst beim nächsten Spiel mitmachen.</div>`;
+  const P = ST.priv && ST.priv.r === s.round ? ST.priv : (ST.priv || {});
+  const head = `<div class="shead" style="--tc:#0e7490"><span>💎 <b>${esc(me.n)}</b></span><span>${s.round ? `Runde ${s.round}/${s.rounds}` : ''}</span></div>`;
+  if (s.phase === 'lobby' || me.t === undefined) return head + `<div class="sbig">⏳ Gleich werden die Tische gebildet …</div>`;
+  const tb = s.tables[me.t]; const tcol = tb.c;
+  const partner = P.partnerOf ? `<div class="sfb" style="text-align:left">🤝 Du bist der geheime Partner von <b>${esc(P.partnerOf)}</b>: Am Ende gilt für ${esc(P.partnerOf)}: eigene Punkte × <b>deine</b> Punkte. Dein eigenes Ergebnis hängt von <i>deinem</i> geheimen Partner ab – wer das ist, weißt du nicht.</div>` : '';
+  const tableInfo = `<div class="smt" style="--tc:${tcol}"><b>Tisch ${tb.id + 1}</b> · ${tb.seats.map(x => x.id === pid ? `<u>${esc(x.n)}</u>` : esc(x.n)).join(', ')}</div>`;
+  const mysc = (me.sc || []).reduce((a, b) => a + (b || 0), 0);
+  const log = `<div class="shist"><div class="muted">Am Tisch</div>${tb.log.map(l => `<div style="--tc:${tcol};grid-template-columns:1fr">${esc(l)}</div>`).join('')}</div>`;
+  if (s.phase === 'end') {
+    const rk = s.top || []; const k = rk.findIndex(x => x.id === pid);
+    return head + `<div class="sbig" style="padding:1.2rem">🏁 Spielende!<br>Platz <b>${k + 1}</b> von ${rk.length}</div><div class="sbxmoney"><div><span class="muted">Deine Punkte</span><b>${rk[k] ? rk[k].raw : mysc}</b></div><div><span class="muted">Endwertung</span><b class="gold">${rk[k] ? rk[k].fin : mysc}</b></div><div><span class="muted">Sieger</span><b>${esc(rk[0] ? rk[0].n : '')}</b></div></div>`;
+  }
+  if (s.phase === 'deal') return head + tableInfo + `<div class="sprompt">👀 Merk dir deine Karte! (${s.dealLeft} s)</div><div class="mkbig">${mkCardHTML(P.card, 'xl')}</div>${partner}`;
+  if (s.phase === 'reveal') {
+    const r = tb.res && tb.res.r[pid];
+    return head + tableInfo + `<div class="sprompt">Aufgedeckt!</div>${r ? `<div class="mkbig">${mkCardHTML(r.c, 'xl')}</div><div class="sdone">Diese Runde: <div class="sval">${r.pts > 0 ? '+' : ''}${r.pts}</div>${r.bonus ? `(davon +${r.bonus} Bombenbonus)` : ''}<div>Gesamt: <b>${mysc}</b></div></div>` : ''}
+      ${tb.res ? `<div class="muted" style="text-align:center">Käufer: ${tb.res.buyers.map(mkName).join(' · ')}<br>Abfall: ${mkName(tb.res.bin)}</div>` : ''}${partner}`;
+  }
+  // Spielphase
+  if (P.myturn && !s.paused) {
+    const ST2 = ST.mkSpyPick;
+    const others = tb.seats.filter(x => x.id !== pid);
+    return head + `<div class="sprompt" style="color:var(--gold)">⭐ Du bist dran! <span id="mkleft">${tb.left}</span> s</div><div class="mkbig">${mkCardHTML(P.card, 'xl')}</div>
+      ${P.spy ? `<div class="sfb">🔍 ${P.spy.slot === 'bin' ? 'Abfall' : 'Käufer ' + (+P.spy.slot[1] + 1)}: <b>${esc(mkName(P.spy.c))}</b></div>` : ''}
+      <div class="sprompt" style="font-size:1.1rem">${P.bomb ? '💣 Du hast eine Bombe – du musst sie einer Person geben!' : 'Tausche deine Karte mit …'}</div>
+      <div class="schoice mkch">${others.map(o => `<button style="--tc:${tcol}" onclick="stuMkSwap('p:${o.id}')">${esc(o.n)}</button>`).join('')}</div>
+      ${!P.bomb ? `<div class="schoice mkch two">${[0, 1, 2].map(i => `<button style="--tc:#f2c14e" onclick="stuMkSwap('b${i}')">Käufer ${i + 1}</button>`).join('')}<button style="--tc:#888" onclick="stuMkSwap('bin')">Abfall</button></div>` : ''}
+      ${!P.spyUsed ? (ST2 ? `<div class="schoice mkch two">${['b0', 'b1', 'b2', 'bin'].map(sl => `<button style="--tc:#a855f7" onclick="stuMkSpy('${sl}')">🔍 ${sl === 'bin' ? 'Abfall' : 'Käufer ' + (+sl[1] + 1)}</button>`).join('')}</div>` : `<button class="sbtn ghost" onclick="ST.mkSpyPick=true;stuRender()">🔍 Spion einsetzen (1× pro Spiel)</button>`) : ''}
+      ${log}`;
+  }
+  const curName = tb.cur ? (tb.seats.find(x => x.id === tb.cur) || {}).n : '';
+  return head + tableInfo + `<div class="sprompt">${s.paused ? '⏸ Pause' : tb.done ? '✅ Euer Tisch ist fertig – warte auf die anderen.' : `${esc(curName || '')} ist dran …`}</div>
+    <div class="mkbig">${mkCardHTML(null, 'xl')}</div><p class="muted" style="text-align:center">Deine Karte ist verdeckt – du siehst sie erst wieder, wenn du dran bist.</p>
+    <div class="sbxmoney"><div><span class="muted">Deine Punkte</span><b>${mysc}</b></div><div><span class="muted">Zug</span><b>${tb.step + 1}/${tb.steps}</b></div><div><span class="muted">Runde</span><b>${s.round}/${s.rounds}</b></div></div>${partner}${log}`;
+}
+function stuMkSwap(t) { if (!stuSend({ type: 'mswap', pid: ST.pid, target: t })) { stuToast('Keine Verbindung!'); return; } ST.mkSpyPick = false; if (navigator.vibrate) try { navigator.vibrate(40); } catch (e) { } stuToast('Getauscht!'); }
+function stuMkSpy(sl) { stuSend({ type: 'mspy', pid: ST.pid, slot: sl }); ST.mkSpyPick = false; stuRender(); }
+
+/* ================= Kleines Spiel: Teufelszaun (Rätsel-Rennen am Handy) ================= */
+let ZX = null;
+/* Kanten: horizontale h[r][c] (r=0..R, c=0..C-1), vertikale v[r][c] (r=0..R-1, c=0..C) */
+function zGen(R, C, clueFrac) {
+  for (let t = 0; t < 4000; t++) {
+    const inside = Array.from({ length: R }, () => Array(C).fill(false));
+    const target = Math.round(R * C * (0.38 + Math.random() * 0.2));
+    let r0 = rnd(0, R - 1), c0 = rnd(0, C - 1); inside[r0][c0] = true; let cnt = 1;
+    const N = (r, c) => [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].filter(([a, b]) => a >= 0 && b >= 0 && a < R && b < C);
+    let guard = 0;
+    while (cnt < target && guard++ < 5000) {
+      const cells = []; for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) if (!inside[r][c] && N(r, c).some(([a, b]) => inside[a][b])) cells.push([r, c]);
+      if (!cells.length) break; const [a, b] = pick(cells); inside[a][b] = true; cnt++;
+    }
+    // Außen muss zusammenhängend mit dem Rand sein (keine Löcher)
+    const seen = Array.from({ length: R }, () => Array(C).fill(false)); const st = [];
+    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) if ((r === 0 || c === 0 || r === R - 1 || c === C - 1) && !inside[r][c]) { seen[r][c] = true; st.push([r, c]); }
+    while (st.length) { const [r, c] = st.pop(); for (const [a, b] of N(r, c)) if (!inside[a][b] && !seen[a][b]) { seen[a][b] = true; st.push([a, b]); } }
+    let hole = false; for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) if (!inside[r][c] && !seen[r][c]) hole = true;
+    if (hole) continue;
+    const In = (r, c) => r >= 0 && c >= 0 && r < R && c < C && inside[r][c];
+    const h = Array.from({ length: R + 1 }, (_, r) => Array.from({ length: C }, (_, c) => In(r - 1, c) !== In(r, c) ? 1 : 0));
+    const v = Array.from({ length: R }, (_, r) => Array.from({ length: C + 1 }, (_, c) => In(r, c - 1) !== In(r, c) ? 1 : 0));
+    if (!zValid(R, C, h, v, null).loop) continue; // Berührungspunkte ausschließen
+    const num = Array.from({ length: R }, (_, r) => Array.from({ length: C }, (_, c) => h[r][c] + h[r + 1][c] + v[r][c] + v[r][c + 1]));
+    // Hinweise auswählen: Nullen und Dreien bevorzugt
+    const clues = num.map(row => row.map(() => null));
+    const all = []; for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) all.push([r, c]);
+    const want = Math.round(R * C * clueFrac);
+    shuffle(all).sort((a, b) => zPrio(num[b[0]][b[1]]) - zPrio(num[a[0]][a[1]]) + (Math.random() - .5) * 1.6).slice(0, want).forEach(([r, c]) => clues[r][c] = num[r][c]);
+    return { R, C, clues, h, v };
+  }
+}
+const zPrio = n => n === 3 ? 1.2 : n === 0 ? 1 : n === 1 ? .6 : .5;
+function zValid(R, C, h, v, clues) {
+  // Knotengrade 0 oder 2, eine einzige geschlossene Schleife, alle Hinweise erfüllt
+  let edges = 0; const deg = (r, c) => (r > 0 ? v[r - 1][c] : 0) + (r < R ? v[r][c] : 0) + (c > 0 ? h[r][c - 1] : 0) + (c < C ? h[r][c] : 0);
+  for (let r = 0; r <= R; r++) for (let c = 0; c <= C; c++) { const d = deg(r, c); if (d !== 0 && d !== 2) return { loop: false, why: 'Der Zaun verzweigt sich oder hat ein offenes Ende.' }; }
+  h.forEach(row => row.forEach(x => edges += x)); v.forEach(row => row.forEach(x => edges += x));
+  if (!edges) return { loop: false, why: 'Noch kein Zaun.' };
+  // zusammenhängend? Starte an einer Kante und laufe die Schleife ab
+  let start = null; for (let r = 0; r <= R && !start; r++) for (let c = 0; c < C; c++) if (h[r][c]) { start = [r, c]; break; }
+  if (!start) for (let r = 0; r < R && !start; r++) for (let c = 0; c <= C; c++) if (v[r][c]) { start = [r, c, 'v']; break; }
+  let len = 0; const vis = new Set(); const stack = [start[2] ? [start[0], start[1]] : [start[0], start[1]]];
+  // Knoten-BFS
+  const nb = (r, c) => { const o = []; if (r > 0 && v[r - 1][c]) o.push([r - 1, c]); if (r < R && v[r][c]) o.push([r + 1, c]); if (c > 0 && h[r][c - 1]) o.push([r, c - 1]); if (c < C && h[r][c]) o.push([r, c + 1]); return o; };
+  vis.add(stack[0].join(',')); while (stack.length) { const [r, c] = stack.pop(); for (const [a, b] of nb(r, c)) { const k = a + ',' + b; if (!vis.has(k)) { vis.add(k); stack.push([a, b]); } } }
+  let nodes = 0; for (let r = 0; r <= R; r++) for (let c = 0; c <= C; c++) if (deg(r, c)) nodes++;
+  if (vis.size !== nodes) return { loop: false, why: 'Es sind mehrere getrennte Zäune – es darf nur einer sein.' };
+  if (clues) for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) if (clues[r][c] !== null) { const n = h[r][c] + h[r + 1][c] + v[r][c] + v[r][c + 1]; if (n !== clues[r][c]) return { loop: true, ok: false, why: 'Mindestens eine Zahl stimmt noch nicht.' }; }
+  return { loop: true, ok: true };
+}
+function zEmpty(R, C) { return { h: Array.from({ length: R + 1 }, () => Array(C).fill(0)), v: Array.from({ length: R }, () => Array(C + 1).fill(0)) }; }
+function zSVG(p, E, opt) {
+  opt = opt || {}; const s = opt.s || 60, m = s * .5, W = p.C * s + 2 * m, H = p.R * s + 2 * m; let out = '';
+  const cnt = (r, c) => E ? E.h[r][c] + E.h[r + 1][c] + E.v[r][c] + E.v[r][c + 1] : 0;
+  for (let r = 0; r < p.R; r++) for (let c = 0; c < p.C; c++) { const k = p.clues[r][c]; if (k === null) continue; const n = cnt(r, c); const col = !E || !opt.color ? '#f4f1f8' : n === k ? '#34d399' : n > k ? '#f87171' : '#f4f1f8'; out += `<text x="${m + c * s + s / 2}" y="${m + r * s + s / 2}" font-size="${s * .5}" font-weight="900" fill="${col}" text-anchor="middle" dominant-baseline="central">${k}</text>`; }
+  if (E) {
+    const col = opt.lineCol || '#f2c14e';
+    E.h.forEach((row, r) => row.forEach((x, c) => { if (x) out += `<line x1="${m + c * s}" y1="${m + r * s}" x2="${m + (c + 1) * s}" y2="${m + r * s}" stroke="${col}" stroke-width="${s * .12}" stroke-linecap="round"/>`; }));
+    E.v.forEach((row, r) => row.forEach((x, c) => { if (x) out += `<line x1="${m + c * s}" y1="${m + r * s}" x2="${m + c * s}" y2="${m + (r + 1) * s}" stroke="${col}" stroke-width="${s * .12}" stroke-linecap="round"/>`; }));
+  }
+  for (let r = 0; r <= p.R; r++) for (let c = 0; c <= p.C; c++) out += `<circle cx="${m + c * s}" cy="${m + r * s}" r="${s * .07}" fill="#a59fb5"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" ${opt.id ? `id="${opt.id}"` : ''} class="zsvg" style="${opt.style || ''}">${out}</svg>`;
+}
+const zEnc = E => E.h.flat().join('') + '|' + E.v.flat().join('');
+function zDec(str, R, C) { const [a, b] = String(str).split('|'); if (!a || !b || a.length !== (R + 1) * C || b.length !== R * (C + 1)) return null; const h = [], v = []; for (let r = 0; r <= R; r++) h.push([...a.slice(r * C, (r + 1) * C)].map(Number)); for (let r = 0; r < R; r++) v.push([...b.slice(r * (C + 1), (r + 1) * (C + 1))].map(Number)); return { h, v }; }
+
+/* ---- Lehrer ---- */
+function zSizes(level) { return { 1: [[3, 3], [4, 4], [4, 4], [5, 5], [5, 5]], 2: [[4, 4], [5, 5], [5, 5], [6, 6], [6, 6]], 3: [[5, 5], [6, 6], [6, 6], [7, 7], [7, 7]] }[level]; }
+function zNew() { return { phase: 'lobby', round: 0, rounds: S.settings.duration === 90 ? 8 : 5, pl: {}, pz: null, solved: [], deadline: 0 }; }
+function zNextPuzzle() {
+  const sizes = zSizes(lv()); const [R, C] = sizes[Math.min(ZX.round, sizes.length - 1)] || sizes[sizes.length - 1];
+  const frac = { 1: .7, 2: .6, 3: .5 }[lv()];
+  ZX.round++; ZX.pz = zGen(R, C, frac); ZX.solved = []; ZX.phase = 'play'; ZX.reveal = false;
+  ZX.time = { 3: 150, 4: 210, 5: 300, 6: 420, 7: 540 }[R]; ZX.start = Date.now(); ZX.deadline = Date.now() + ZX.time * 1000;
+  zTick(); zSave(); netPublish(); render();
+}
+function zTick() {
+  clearInterval(ZX._iv); ZX._iv = setInterval(() => {
+    if (!ZX || S.screen !== 'zaun') { clearInterval(ZX && ZX._iv); return; }
+    if (ZX.phase !== 'play') return; const l = Math.max(0, (ZX.deadline - Date.now()) / 1000);
+    const el = document.getElementById('zclock'); if (el) { el.textContent = fmtSec(Math.ceil(l)); el.classList.toggle('low', l <= 20); }
+    if (l <= 0) zEndRound();
+  }, 250);
+}
+function zEndRound() { if (ZX.phase !== 'play') return; ZX.phase = 'result'; beep('end'); zSave(); netPublish(); render(); }
+const Z_PTS = [5, 4, 3, 2];
+function zaunIn(m) {
+  const pid = String(m.pid || '').slice(0, 16); if (!pid) return;
+  if (m.type === 'bjoin') { const name = String(m.name || '').trim().slice(0, 14) || 'Spieler'; if (!ZX.pl[pid]) ZX.pl[pid] = { n: name, pts: 0, hist: [] }; else ZX.pl[pid].n = name; netPublish(); if (ZX.phase === 'lobby') render(); else renderSoonZ(); return; }
+  const p = ZX.pl[pid]; if (!p || m.type !== 'zsolve' || ZX.phase !== 'play' || Number(m.round) !== ZX.round) return;
+  if (ZX.solved.some(s => s.id === pid)) return;
+  const E = zDec(m.e, ZX.pz.R, ZX.pz.C); if (!E) return;
+  const res = zValid(ZX.pz.R, ZX.pz.C, E.h, E.v, ZX.pz.clues);
+  if (res.ok) { const k = ZX.solved.length; const pts = Z_PTS[k] ?? 1; p.pts += pts; ZX.solved.push({ id: pid, t: Math.round((Date.now() - ZX.start) / 1000), pts }); beep('win'); if (ZX.solved.length >= Object.keys(ZX.pl).length) zEndRound(); }
+  zSave(); netPublish(); renderSoonZ();
+}
+let _zRT = null; function renderSoonZ() { clearTimeout(_zRT); _zRT = setTimeout(render, 200); }
+function zSave() { const { _iv, ...rest } = ZX; S.zx = rest; save(); }
+function zaunState() {
+  return { v: 2, mode: 'zaun', phase: ZX.phase, round: ZX.round, rounds: ZX.rounds, pz: ZX.pz ? { R: ZX.pz.R, C: ZX.pz.C, clues: ZX.pz.clues } : null, left: ZX.phase === 'play' ? Math.round((ZX.deadline - Date.now()) / 1000) : 0,
+    solved: ZX.solved.map(s => ({ id: s.id, n: ZX.pl[s.id].n, t: s.t, pts: s.pts })), sol: ZX.phase !== 'play' && ZX.pz ? zEnc(ZX.pz) : null,
+    top: Object.entries(ZX.pl).map(([id, p]) => ({ id, n: p.n, pts: p.pts })).sort((a, b) => b.pts - a.pts), ts: Date.now() };
+}
+function zRulesHTML() {
+  return `<h2>🔗 Teufelszaun</h2><div class="rules"><ul>
+   <li>Verbinde die Punkte zu <b>einem einzigen geschlossenen Zaun</b> – ohne Abzweigungen und ohne Kreuzungen.</li>
+   <li>Jede Zahl sagt, <b>wie viele Zaunstücke direkt um ihr Kästchen</b> herum liegen (0 bis 3). Kästchen ohne Zahl dürfen beliebig viele haben.</li>
+   <li>Auf dem Handy: <b>Zwischen zwei Punkte tippen</b> setzt ein Zaunstück, nochmal tippen entfernt es. Die Zahlen werden grün, wenn sie stimmen, rot, wenn es zu viele sind.</li>
+   <li>Wer zuerst einen richtigen Zaun abgibt, bekommt <b>5 Punkte</b>, dann 4, 3, 2 – alle anderen, die es in der Zeit schaffen, 1 Punkt.</li></ul></div>
+   <div class="example">${zSVG(zEx(), zEx(), { s: 42, style: 'width:11rem' })}<div class="txt"><b>Beispiel:</b> Die 3 hat drei Zaunstücke um sich, die 0 keins, die 2 zwei, die 1 eins. Der Zaun ist eine geschlossene Runde.</div></div>`;
+}
+function zEx() { // 3×3: Zaun um (0,0),(0,1),(1,0)
+  const hh = [[1, 1, 0], [0, 1, 0], [1, 0, 0], [0, 0, 0]], vv = [[1, 0, 1, 0], [1, 1, 0, 0], [0, 0, 0, 0]];
+  return { R: 3, C: 3, h: hh, v: vv, clues: [[2, 3, null], [3, null, null], [1, null, 0]] };
+}
+function viewZaun() {
+  if (!ZX) return '';
+  const n = Object.keys(ZX.pl).length;
+  const head = `<div class="ghead"><div class="gicon">🔗</div><div><div class="gname">Teufelszaun</div><div class="gsub">${ZX.phase === 'lobby' ? 'Spieler verbinden sich …' : ZX.phase === 'end' ? 'Spielende' : `Rätsel ${ZX.round} von ${ZX.rounds} · ${ZX.pz.R}×${ZX.pz.C}`} · ${n} Spieler</div></div><div class="sp"></div>
+    <button class="btn" onclick="openModal(zRulesHTML()+'<div class=row><button class=&quot;btn primary&quot; onclick=closeModal()>Schließen</button></div>')">📜 Regeln</button>
+    ${!['lobby', 'end'].includes(ZX.phase) ? `<button class="btn" onclick="confirmBox('Spiel beenden?','ZX.phase=&quot;end&quot;;zSave();netPublish();render();confetti()','Beenden')">Beenden</button>` : ''}</div>`;
+  const rank = Object.entries(ZX.pl).map(([id, p]) => ({ id, n: p.n, pts: p.pts })).sort((a, b) => b.pts - a.pts);
+  const rankH = `<div class="board">${rank.slice(0, 10).map((x, k) => `<div class="bar" style="--tc:${['#f2c14e', '#c0c0c0', '#cd7f32'][k] || '#6b6385'}"><div class="rk">${k + 1}.</div><div>${esc(x.n)}</div><div class="tr"><i style="width:${Math.max(2, 100 * x.pts / Math.max(1, rank[0].pts))}%"></i></div><div class="s">${x.pts}</div></div>`).join('')}</div>`;
+  if (ZX.phase === 'lobby') {
+    const url = studentURL();
+    return head + `<div class="grid2"><div class="card">${NET.status === 'on' && url ? `<div class="joinbox"><div class="qrbig">${qrSVG(url, 6)}</div><div><div class="muted">Jede/r scannt mit dem eigenen Handy:</div><div class="joinurl">${esc(url.replace(/^https?:\/\//, ''))}</div><div class="muted" style="margin-top:.8rem">Raum-Code</div><div class="joincode">${NET.code}</div></div></div>` : phonesPanelHTML()}</div>
+      <div class="card">${zRulesHTML()}<h3>Spieler (${n})</h3><div class="res">${Object.values(ZX.pl).map(p => `<span class="pill" style="--tc:var(--gold)">${esc(p.n)}</span>`).join('') || '<span class="muted">Noch niemand da.</span>'}</div>
+      <div class="row"><button class="btn primary big" onclick="zNextPuzzle()" ${n ? '' : 'disabled'}>🔗 Erstes Rätsel starten</button></div></div></div>`;
+  }
+  if (ZX.phase === 'end') return head + `<div class="hero"><h1 style="font-size:2.6rem">🏆 ${esc(rank[0] ? rank[0].n : '')}</h1><p>ist Zaunkönig/in!</p></div><div class="card">${rankH}</div><div class="row center"><button class="btn gold" onclick="ZX=zNew();Object.assign(ZX.pl,Object.fromEntries(Object.entries(S.zx.pl).map(([k,p])=>[k,{n:p.n,pts:0,hist:[]}])));zSave();netPublish();render()">Neue Runde</button><button class="btn primary" onclick="goSetup()">Zum Start</button></div>`;
+  const solvedH = `<div class="card"><h3>✅ Gelöst (${ZX.solved.length}/${n})</h3>${ZX.solved.map((s, k) => `<div class="arow" style="--tc:var(--ok)"><b>${k + 1}. ${esc(ZX.pl[s.id].n)}</b><span class="av muted">${fmtSec(s.t)}</span><span class="gold">+${s.pts}</span></div>`).join('') || '<p class="muted">Noch niemand …</p>'}</div>`;
+  const left = Math.max(0, (ZX.deadline - Date.now()) / 1000);
+  const ctrl = ZX.phase === 'play' ? `<div class="bxclockbox"><div><div class="muted">Restzeit</div><div id="zclock" class="bxclock">${fmtSec(Math.ceil(left))}</div></div><button class="btn" onclick="ZX.deadline+=60000;netPublish()">+1 min</button><button class="btn primary" onclick="zEndRound()">Rätsel beenden</button></div>`
+    : `<div class="bxclockbox"><div style="font-size:1.3rem;font-weight:900">Lösung von Rätsel ${ZX.round}</div>${ZX.round >= ZX.rounds ? `<button class="btn gold big" onclick="ZX.phase='end';zSave();netPublish();render();confetti()">🏆 Siegerehrung</button>` : `<button class="btn primary big" onclick="zNextPuzzle()">Nächstes Rätsel ▶</button>`}</div>`;
+  return head + `<div class="bxtop">${ctrl}</div><div class="play"><div class="card center">${zSVG(ZX.pz, ZX.phase === 'play' ? null : ZX.pz, { s: 70, style: 'width:min(100%,' + (ZX.pz.C * 5 + 5) + 'rem);max-height:68vh' })}${ZX.phase !== 'play' ? '<p class="muted">Eine mögliche Lösung – andere richtige Zäune zählen genauso.</p>' : ''}</div>
+    <div class="side">${solvedH}<div class="card"><h3>🏆 Gesamt</h3>${rankH}</div></div></div>`;
+}
+function startZaun() { if (ZX && ZX._iv) clearInterval(ZX._iv); ZX = zNew(); S.screen = 'zaun'; S.teams = []; zSave(); S.settings.phones = true; netConnect(); render(); }
+function resumeZaun() { ZX = { ...S.zx }; if (ZX.phase === 'play') ZX.deadline = Date.now() + 120000; S.screen = 'zaun'; netConnect(); zTick(); render(); }
+
+/* ---- Handy ---- */
+function stuZaun(s) {
+  const pid = ST.pid; const me = pid && s.top.find(x => x.id === pid);
+  if (!me) return stuJoinHTML('🔗 Teufelszaun');
+  const head = `<div class="shead" style="--tc:#7c3aed"><span>🔗 <b>${esc(me.n)}</b></span><span>${me.pts} Punkte</span></div>`;
+  if (s.phase === 'lobby') return head + `<div class="sbig">⏳ Gleich kommt das erste Rätsel …</div><div class="rules" style="font-size:1rem">${zRulesHTML()}</div>`;
+  if (s.phase === 'end') { const k = s.top.findIndex(x => x.id === pid); return head + `<div class="sbig">🏁 Ende!<br>Platz <b>${k + 1}</b> mit ${me.pts} Punkten</div>`; }
+  const p = s.pz; const key = 'z' + s.round;
+  if (!ST.zE || ST.zKey !== key) { ST.zKey = key; ST.zE = zEmpty(p.R, p.C); ST.zSent = false; ST.zMsg = ''; }
+  const done = s.solved.find(x => x.id === pid);
+  if (s.phase !== 'play') {
+    const sol = s.sol && zDec(s.sol, p.R, p.C);
+    return head + `<div class="sprompt">${done ? `✅ Gelöst als ${s.solved.indexOf(done) + 1}. (+${done.pts})` : '⏰ Zeit ist um'}</div><div class="sprompt" style="font-size:1rem">Eine mögliche Lösung:</div>${sol ? zSVG({ ...p, ...sol }, sol, { s: 60, style: 'width:100%' }) : ''}`;
+  }
+  if (done) return head + `<div class="sdone">✅ Richtig! Platz ${s.solved.indexOf(done) + 1} – <b>+${done.pts}</b> Punkte<br><span class="muted">Warte auf die anderen …</span></div>${zSVG(p, ST.zE, { s: 60, style: 'width:100%', lineCol: '#34d399' })}`;
+  const res = zValid(p.R, p.C, ST.zE.h, ST.zE.v, p.clues);
+  return head + `<div class="sprompt" style="margin:.4rem 0">Rätsel ${s.round}/${s.rounds} · <span id="zleft">${fmtSec(Math.max(0, s.left))}</span></div>
+    <div id="zwrap" style="touch-action:manipulation">${zSVG(p, ST.zE, { s: 60, id: 'zboard', style: 'width:100%', color: true })}</div>
+    ${ST.zMsg ? `<div class="sfb bad">${esc(ST.zMsg)}</div>` : ''}
+    <div class="srow"><button class="sbtn ghost" onclick="ST.zE=zEmpty(${p.R},${p.C});ST.zMsg='';stuRender()">🗑 Alles löschen</button><button class="sbtn" onclick="stuZSubmit()">${res.ok ? '✅ Abgeben' : 'Abgeben'}</button></div>`;
+}
+function stuZTap(ev) {
+  const svg = document.getElementById('zboard'); const s = ST.state; if (!svg || !s) return;
+  const p = s.mode === 'zaun' ? (s.phase === 'play' ? s.pz : null) : (s.ask && s.ask.kind === 'zaun' ? s.ask : null); if (!p) return; const sz = 60, m = 30; const rc = svg.getBoundingClientRect(); const vb = svg.viewBox.baseVal;
+  const x = (ev.clientX - rc.left) * vb.width / rc.width - m, y = (ev.clientY - rc.top) * vb.height / rc.height - m;
+  // nächstgelegene Kante
+  let best = null, bd = 1e9;
+  for (let r = 0; r <= p.R; r++) for (let c = 0; c < p.C; c++) { const d = Math.hypot(x - (c + .5) * sz, y - r * sz); if (d < bd) { bd = d; best = ['h', r, c]; } }
+  for (let r = 0; r < p.R; r++) for (let c = 0; c <= p.C; c++) { const d = Math.hypot(x - c * sz, y - (r + .5) * sz); if (d < bd) { bd = d; best = ['v', r, c]; } }
+  if (!best || bd > sz * .55) return;
+  const E = ST.zE[best[0]]; E[best[1]][best[2]] = E[best[1]][best[2]] ? 0 : 1; ST.zMsg = '';
+  if (navigator.vibrate) try { navigator.vibrate(10); } catch (e) { }
+  stuRender();
+}
+document.addEventListener('pointerdown', ev => { if (ev.target.closest && ev.target.closest('#zboard')) { ev.preventDefault(); stuZTap(ev); } });
+function stuZSubmit() {
+  const s = ST.state; const p = s.mode === 'zaun' ? s.pz : s.ask; if (!p) return; const res = zValid(p.R, p.C, ST.zE.h, ST.zE.v, p.clues);
+  if (!res.ok) { ST.zMsg = res.why || 'Noch nicht richtig.'; stuRender(); return; }
+  if (s.mode !== 'zaun') { ST.zMsg = ''; stuSubmit(zEnc(ST.zE)); return; }
+  stuSend({ type: 'zsolve', pid: ST.pid, round: s.round, e: zEnc(ST.zE) }); ST.zMsg = ''; stuToast('Abgegeben!'); stuRender();
+}
+
+/* ---- Teufelszaun als kurze Quizshow-Runde (Team-Handys) ---- */
+regGame({
+  id: 'zaunq', solo: true, single: true, panel: true, name: 'Teufelszaun', icon: '🔗', minutes: 10, levels: [1, 2, 3], needs: [],
+  short: 'Einen geschlossenen Zaun so ziehen, dass jede Zahl stimmt.',
+  material: () => how('Zettel & Stift (das Punkteraster abzeichnen)', 'ein Handy pro Team'),
+  rules: () => `<ul>
+   <li>Verbindet die Punkte zu <b>einem einzigen geschlossenen Zaun</b> – ohne Abzweigungen und Kreuzungen.</li>
+   <li>Jede Zahl sagt, <b>wie viele Zaunstücke direkt um ihr Kästchen</b> liegen. Kästchen ohne Zahl sind frei.</li>
+   <li>${how('Zeichnet das Raster ab und zeigt eure Lösung vor. Richtig: <b>+2 ' + GEM + '</b>', 'Zeichnet den Zaun auf dem Handy (zwischen zwei Punkte tippen) und gebt ab – die App prüft sofort. Schnellstes richtiges Team: <b>+3 ' + GEM + '</b>, alle weiteren richtigen: <b>+2 ' + GEM + '</b>')}</li>
+   <li>3 Rätsel, sie werden größer.</li></ul>
+   <div class="example">${zSVG(zEx(), zEx(), { s: 42, style: 'width:10rem' })}<div class="txt"><b>Beispiel:</b> Die 3 hat drei Zaunstücke um sich, die 0 keins, die 2 zwei, die 1 eins.</div></div>`,
+  init: () => ({ i: 0, n: 3 }),
+  progress: g => `Rätsel ${g.i + 1} von ${g.n}`,
+  start(g) { this.actions.load(g); },
+  view(g) {
+    const p = g.pz; const pm = phoneMode();
+    const board = zSVG(p, g.reveal ? p : null, { s: 70, style: `width:min(100%,${p.C * 5 + 5}rem);max-height:62vh` });
+    let side;
+    if (!g.reveal) side = `<div class="card"><p>${how('Zeichnet das Raster ab und zieht den Zaun. Fertig? Zeigt es vor!', 'Zieht den Zaun auf dem Handy und gebt ab.')}</p>${subsHTML(g.ask)}${pm ? `<div class="entries">${g.solved.map((x, k) => `<div class="arow" style="--tc:${tcol(x.team)}"><b>${k + 1}. ${tname(x.team)}</b><span class="av muted">${fmtSec(x.t)}</span><span class="gold">+${x.pts}</span></div>`).join('')}</div>` : ''}<div class="row">${timerBtn(zqTime(p), 'Zeit neu')}</div></div>
+      <button class="btn primary big" onclick="act('reveal')">Lösung zeigen</button>`;
+    else side = (pm ? `<div class="card"><h3>✅ Gelöst</h3>${g.solved.map((x, k) => `<div class="arow" style="--tc:${tcol(x.team)}"><b>${k + 1}. ${tname(x.team)}</b><span class="av muted">${fmtSec(x.t)}</span><span class="gold">+${x.pts}</span></div>`).join('') || '<p class="muted">Kein Team.</p>'}</div>` + nextOrEnd(g.i >= g.n - 1, 'next', 'Nächstes Rätsel ▶')
+      : pickerHTML(2, 'Welche Teams haben einen richtigen Zaun?') + (g.pk && g.pk.done ? nextOrEnd(g.i >= g.n - 1, 'next', 'Nächstes Rätsel ▶') : ''));
+    if (single() && !g.reveal) return `<div class="card"><p class="muted">Zieh den Zaun rechts – tippe zwischen zwei Punkte. Jede Zahl muss stimmen.</p><div class="row">${timerBtn(zqTime(p), 'Zeit neu')}<button class="btn" onclick="act('reveal')">Aufgeben – Lösung zeigen</button></div></div>`;
+    if (single() && g.reveal) side = nextOrEnd(g.i >= g.n - 1, 'next', 'Nächstes Rätsel ▶');
+    return `<div class="play"><div class="card center">${board}${g.reveal ? '<p class="muted">Eine mögliche Lösung – andere richtige Zäune zählen genauso.</p>' : ''}</div><div class="side">${side}</div></div>`;
+  },
+  onSub(g, r) {
+    if (g.reveal || g.solved.some(x => x.team === r.team)) return;
+    const E = zDec(r.v, g.pz.R, g.pz.C); const ok = E && zValid(g.pz.R, g.pz.C, E.h, E.v, g.pz.clues).ok;
+    if (ok) { const k = g.solved.length, pts = k === 0 ? 3 : 2; g.solved.push({ team: r.team, t: Math.round((Date.now() - g.t0) / 1000), pts }); award(r.team, pts); beep('win'); feedback(r.team, `✅ Richtig! Platz ${k + 1}: +${pts} 💎`); if (g.solved.length >= NT()) CUR.actions.reveal(g); }
+    else feedback(r.team, '❌ Das passt noch nicht – ändert euren Zaun und gebt nochmal ab!');
+  },
+  actions: {
+    load(g) {
+      const sizes = { 1: [[3, 3], [4, 4], [4, 4]], 2: [[4, 4], [5, 5], [5, 5]], 3: [[5, 5], [6, 6], [6, 6]] }[lv()];
+      const [R, C] = sizes[g.i]; g.pz = zGen(R, C, { 1: .7, 2: .6, 3: .5 }[lv()]); g.reveal = false; g.solved = []; g.pk = null; g.t0 = Date.now();
+      g.ask = ask({ kind: 'zaun', prompt: 'Zieht den Zaun – jede Zahl muss stimmen!', R, C, clues: g.pz.clues }); startTimer(zqTime(g.pz));
+    },
+    reveal(g) { g.reveal = true; stopTimer(); unask('Auflösung – schaut nach vorne!', true); },
+    next(g) { g.i++; this.load(g); }
+  }
+});
+function zqTime(p) { return { 3: 120, 4: 180, 5: 240, 6: 330 }[p.R] || 240; }
+
+/* ================= Großes Spiel: Wall Go & Wall Go II (Gruppen à 2–4, jede/r am eigenen Handy) ================= */
+let WX = null;
+const W_COLS = ['#ef4444', '#3b82f6', '#22c55e', '#eab308'];
+const W_CN = ['Rot', 'Blau', 'Grün', 'Gelb'];
+const WD = [[-1, 0], [0, 1], [1, 0], [0, -1]]; // 0 oben, 1 rechts, 2 unten, 3 links
+const W_SIDE = ['oben', 'rechts', 'unten', 'links'];
+
+/* ---- Spielmechanik (Board und Handy nutzen denselben Code) ----
+   Wände: H[r*7+c] = Wand unter Feld (r,c), r 0..5 · V[r*6+c] = Wand rechts von Feld (r,c), c 0..5
+   Figuren: [besitzer, typ, zeile, spalte]  typ: 'n' (Wall Go), 's' Quadrat, 'r' rund (Wall Go II) */
+function wSideIdx(r, c, s) {
+  if (s === 0) return r > 0 ? ['H', (r - 1) * 7 + c] : null;
+  if (s === 2) return r < 6 ? ['H', r * 7 + c] : null;
+  if (s === 1) return c < 6 ? ['V', r * 6 + c] : null;
+  return c > 0 ? ['V', r * 6 + c - 1] : null;
+}
+function wHas(m, r, c, s) { const k = wSideIdx(r, c, s); return k ? m[k[0]][k[1]] === 1 : true; }
+function wMoves(m, pi) {
+  const pc = m.pcs[pi]; if (!pc) return {};
+  const occ = new Set(m.pcs.filter((_, k) => k !== pi).map(p => p[2] * 7 + p[3]));
+  const canB = !!(m.bk && m.bk[pc[0]]); const out = {};
+  const add = (r, c, path, brk) => { const k = r * 7 + c; const o = out[k]; if (!o || (o.brk && !brk)) out[k] = { r, c, path, brk }; };
+  const step = (r, c, s) => { const nr = r + WD[s][0], nc = c + WD[s][1]; if (nr < 0 || nc < 0 || nr > 6 || nc > 6) return null; const k = wSideIdx(r, c, s); return { r: nr, c: nc, w: m[k[0]][k[1]] ? k : null }; };
+  const t = pc[1], r0 = pc[2], c0 = pc[3];
+  for (let s1 = 0; s1 < 4; s1++) {
+    const a = step(r0, c0, s1); if (!a || occ.has(a.r * 7 + a.c)) continue; if (a.w && !canB) continue;
+    add(a.r, a.c, [[a.r, a.c]], a.w);
+    const s2s = m.v === 1 ? [0, 1, 2, 3] : t === 's' ? [s1] : [(s1 + 1) % 4, (s1 + 3) % 4];
+    for (const s2 of s2s) {
+      const b = step(a.r, a.c, s2); if (!b) continue;
+      if (b.r === r0 && b.c === c0) { if (m.v === 1 && !a.w && !b.w) add(r0, c0, [[a.r, a.c], [r0, c0]], null); continue; }
+      if (occ.has(b.r * 7 + b.c)) continue;
+      if (a.w && b.w) continue; if (b.w && !canB) continue;
+      add(b.r, b.c, [[a.r, a.c], [b.r, b.c]], a.w || b.w);
+    }
+  }
+  return out;
+}
+function wScore(m) {
+  const id = Array(49).fill(-1), regs = [];
+  for (let s = 0; s < 49; s++) if (id[s] < 0) {
+    const reg = { cells: [], own: new Set() }; const st = [s]; id[s] = regs.length;
+    while (st.length) { const x = st.pop(); reg.cells.push(x); const r = x / 7 | 0, c = x % 7; for (let d = 0; d < 4; d++) { if (wHas(m, r, c, d)) continue; const y = (r + WD[d][0]) * 7 + c + WD[d][1]; if (id[y] < 0) { id[y] = regs.length; st.push(y); } } }
+    regs.push(reg);
+  }
+  m.pcs.forEach(p => regs[id[p[2] * 7 + p[3]]].own.add(p[0]));
+  const sc = Array(m.n).fill(0), big = Array(m.n).fill(0), fin = Array(m.n).fill(true);
+  regs.forEach(g => { if (g.own.size === 1) { const p = [...g.own][0]; sc[p] += g.cells.length; big[p] = Math.max(big[p], g.cells.length); } else if (g.own.size > 1) g.own.forEach(p => fin[p] = false); });
+  return { id, regs, sc, big, fin, sep: regs.every(g => g.own.size <= 1) };
+}
+function wSetup(ids, v) {
+  const n = ids.length;
+  const m = { v, n, ids, H: Array(42).fill(0), V: Array(42).fill(0), pcs: [], ph: 'place', turn: 0, seq: 0, bk: Array(n).fill(n >= 3), last: null, order: [], oi: 0, left: null, res: null };
+  if (v === 2 && n === 2) { m.pcs.push([0, 'r', 1, 1], [0, 'r', 5, 5], [1, 'r', 1, 5], [1, 'r', 5, 1]); m.order = [[0, 's'], [1, 's'], [1, 's'], [0, 's']]; }
+  else {
+    const per = n === 2 ? 4 : 2;
+    for (let k = 0; k < per; k++) { const sq = [...Array(n).keys()]; (k % 2 ? sq.reverse() : sq).forEach(p => m.order.push([p, v === 1 ? 'n' : '?'])); }
+    if (v === 2) m.left = Array.from({ length: n }, () => ['s', 'r']);
+  }
+  m.turn = m.order[0][0]; return m;
+}
+function wPlace(m, p, r, c, t) {
+  if (m.ph !== 'place') return 'Die Aufstellung ist vorbei.'; const [op, need] = m.order[m.oi]; if (op !== p) return 'Du bist nicht dran.';
+  if (!(r >= 0 && c >= 0 && r < 7 && c < 7) || m.pcs.some(q => q[2] === r && q[3] === c)) return 'Das Feld ist besetzt.';
+  let tt = need;
+  if (need === '?') { tt = m.left[p].includes(t) ? t : m.left[p][0]; m.left[p].splice(m.left[p].indexOf(tt), 1); }
+  m.pcs.push([p, tt, r, c]); m.last = { to: [r, c] }; m.oi++; m.seq++;
+  if (m.oi >= m.order.length) { m.ph = 'play'; wNext(m, 0); } else m.turn = m.order[m.oi][0];
+}
+function wCanAct(m, p, sc) { if (sc.fin[p]) return false; return m.pcs.some((q, k) => q[0] === p && Object.keys(wMoves(m, k)).length > 0); }
+function wNext(m, from) {
+  const sc = wScore(m); if (sc.sep) return wFinish(m, sc);
+  for (let k = 0; k < m.n; k++) { const j = (from + k) % m.n; if (wCanAct(m, j, sc)) { m.turn = j; return; } }
+  wFinish(m, sc);
+}
+function wMove(m, p, pi, r, c, side) {
+  if (m.ph !== 'play' || m.turn !== p) return 'Du bist nicht dran.';
+  const pc = m.pcs[pi]; if (!pc || pc[0] !== p) return 'Das ist nicht deine Figur.';
+  const mv = wMoves(m, pi)[r * 7 + c]; if (!mv) return 'Dieser Zug geht nicht.';
+  const from = [pc[2], pc[3]];
+  if (mv.brk) { m[mv.brk[0]][mv.brk[1]] = 0; m.bk[p] = false; }
+  pc[2] = r; pc[3] = c;
+  const k = wSideIdx(r, c, side);
+  if (!k || m[k[0]][k[1]]) { if (mv.brk) { m[mv.brk[0]][mv.brk[1]] = 1; m.bk[p] = true; } pc[2] = from[0]; pc[3] = from[1]; return 'Dort kann keine Wand hin.'; }
+  m[k[0]][k[1]] = 1; m.last = { from, to: [r, c], w: k, b: mv.brk || null, path: mv.path }; m.seq++;
+  wNext(m, (p + 1) % m.n);
+}
+function wFinish(m, sc) {
+  m.ph = 'done'; m.turn = -1; m.seq++;
+  const ord = [...Array(m.n).keys()].sort((a, b) => sc.sc[b] - sc.sc[a] || sc.big[b] - sc.big[a]);
+  const rank = Array(m.n).fill(0); ord.forEach((p, k) => { const q = ord[k - 1]; rank[p] = k && sc.sc[q] === sc.sc[p] && sc.big[q] === sc.big[p] ? rank[q] : k + 1; });
+  m.res = { sc: sc.sc, big: sc.big, rank, pts: rank.map(rk => rk === 1 ? 3 : rk === 2 && m.n >= 3 ? 1 : 0) };
+}
+function wAuto(m) {
+  if (m.ph === 'place') {
+    const free = []; for (let x = 0; x < 49; x++) if (!m.pcs.some(q => q[2] * 7 + q[3] === x)) free.push(x);
+    const p = m.order[m.oi][0], x = pick(free); wPlace(m, p, x / 7 | 0, x % 7, m.left ? pick(m.left[p]) : null); return;
+  }
+  if (m.ph !== 'play') return; const p = m.turn; const opts = [];
+  m.pcs.forEach((q, k) => { if (q[0] === p) Object.values(wMoves(m, k)).forEach(mv => opts.push([k, mv])); });
+  let pool = opts.filter(o => !o[1].brk); if (!pool.length) pool = opts;
+  for (const [k, mv] of shuffle(pool)) for (const s of shuffle([0, 1, 2, 3])) if (!wMove(m, p, k, mv.r, mv.c, s)) return;
+  wNext(m, (p + 1) % m.n);
+}
+function wPubState(m) { // kompakt fürs Handy
+  return { r: WX.round, id: m.id, v: m.v, n: m.n, ids: m.ids, nm: m.ids.map(id => WX.pl[id] ? WX.pl[id].n : '?'), ph: m.ph, H: m.H.join(''), V: m.V.join(''), pcs: m.pcs, turn: m.turn, seq: m.seq,
+    oi: m.oi, order: m.order, left: m.left, bk: m.bk, last: m.last, dl: m.dl ? Math.max(0, Math.round((m.dl - Date.now()) / 1000)) : null, res: m.res, ts: Date.now() };
+}
+function wFromPub(o) { return { ...o, H: [...o.H].map(Number), V: [...o.V].map(Number), pcs: o.pcs.map(p => [...p]), bk: [...o.bk] }; }
+
+/* ---- Zeichnen ---- */
+function wSVG(m, o) {
+  o = o || {}; const s = o.s || 60, mg = s * .14, W = 7 * s + 2 * mg; let out = '';
+  const X = c => mg + c * s, Y = r => mg + r * s;
+  const sc = o.shade !== false ? wScore(m) : null;
+  for (let x = 0; x < 49; x++) {
+    const r = x / 7 | 0, c = x % 7; let fill = '#2b2542', op = 1;
+    if (sc) { const g = sc.regs[sc.id[x]]; if (g.own.size === 1) { fill = W_COLS[[...g.own][0]]; op = .28; } else if (!g.own.size && m.ph !== 'place') { fill = '#15121f'; } }
+    out += `<rect x="${X(c) + s * .05}" y="${Y(r) + s * .05}" width="${s * .9}" height="${s * .9}" rx="${s * .1}" fill="${fill}" fill-opacity="${op}"/>`;
+  }
+  if (o.coords) for (let k = 0; k < 7; k++) { out += `<text x="${X(k) + s / 2}" y="${mg * .75}" font-size="${mg * .8}" fill="#6b6385" text-anchor="middle">${'ABCDEFG'[k]}</text>`; }
+  const L = m.last;
+  if (L && L.from && L.path) { let d = `M${X(L.from[1]) + s / 2} ${Y(L.from[0]) + s / 2}`; L.path.forEach(([r, c]) => d += ` L${X(c) + s / 2} ${Y(r) + s / 2}`); out += `<path d="${d}" fill="none" stroke="#f2c14e" stroke-opacity=".45" stroke-width="${s * .07}" stroke-dasharray="${s * .12} ${s * .1}" stroke-linecap="round"/>`; }
+  const wline = (k, col, extra) => { const [t, i] = k; if (t === 'H') { const r = i / 7 | 0, c = i % 7; return `<line x1="${X(c)}" y1="${Y(r + 1)}" x2="${X(c + 1)}" y2="${Y(r + 1)}" stroke="${col}" stroke-width="${s * .13}" stroke-linecap="round" ${extra || ''}/>`; } const r = i / 6 | 0, c = i % 6; return `<line x1="${X(c + 1)}" y1="${Y(r)}" x2="${X(c + 1)}" y2="${Y(r + 1)}" stroke="${col}" stroke-width="${s * .13}" stroke-linecap="round" ${extra || ''}/>`; };
+  if (L && L.b) out += wline(L.b, '#f87171', `stroke-opacity=".35" stroke-dasharray="${s * .08} ${s * .1}"`);
+  m.H.forEach((x, i) => { if (x) out += wline(['H', i], L && L.w && L.w[0] === 'H' && L.w[1] === i ? '#f2c14e' : '#ece8f4'); });
+  m.V.forEach((x, i) => { if (x) out += wline(['V', i], L && L.w && L.w[0] === 'V' && L.w[1] === i ? '#f2c14e' : '#ece8f4'); });
+  out += `<rect x="${mg}" y="${mg}" width="${7 * s}" height="${7 * s}" fill="none" stroke="#a59fb5" stroke-width="${s * .06}" rx="${s * .08}"/>`;
+  if (o.targets) Object.values(o.targets).forEach(t => { const home = o.selPos && t.r === o.selPos[0] && t.c === o.selPos[1]; out += home ? `<rect x="${X(t.c) + s * .02}" y="${Y(t.r) + s * .02}" width="${s * .96}" height="${s * .96}" rx="${s * .14}" fill="none" stroke="#34d399" stroke-width="${s * .06}" stroke-dasharray="${s * .12} ${s * .08}"/>` : `<circle cx="${X(t.c) + s / 2}" cy="${Y(t.r) + s / 2}" r="${s * .13}" fill="${t.brk ? '#f97316' : '#34d399'}"/>`; });
+  const piece = (p, r, c, extra) => {
+    const cx = X(c) + s / 2, cy = Y(r) + s / 2, col = W_COLS[p[0]], sw = o.me === p[0] ? s * .08 : s * .035;
+    return p[1] === 's' ? `<rect x="${cx - s * .29}" y="${cy - s * .29}" width="${s * .58}" height="${s * .58}" rx="${s * .07}" fill="${col}" stroke="#fff" stroke-width="${sw}" ${extra || ''}/>` : `<circle cx="${cx}" cy="${cy}" r="${s * .31}" fill="${col}" stroke="#fff" stroke-width="${sw}" ${extra || ''}/>`;
+  };
+  m.pcs.forEach((p, k) => {
+    const moving = o.dest && o.sel === k;
+    out += piece(p, p[2], p[3], moving ? 'opacity=".3"' : '');
+    if (o.sel === k && !o.dest) out += `<circle cx="${X(p[3]) + s / 2}" cy="${Y(p[2]) + s / 2}" r="${s * .4}" fill="none" stroke="#f2c14e" stroke-width="${s * .07}"/>`;
+  });
+  if (o.ghost) out += piece(o.ghost, o.ghost[2], o.ghost[3], 'opacity=".75"');
+  if (o.dest && o.sel !== undefined && o.sel !== null && m.pcs[o.sel]) { const p = m.pcs[o.sel]; out += piece(p, o.dest[0], o.dest[1], '') + `<circle cx="${X(o.dest[1]) + s / 2}" cy="${Y(o.dest[0]) + s / 2}" r="${s * .4}" fill="none" stroke="#f2c14e" stroke-width="${s * .07}"/>`; }
+  if (o.dest && o.wallStage) {
+    const [r, c] = o.dest;
+    for (let sd = 0; sd < 4; sd++) { const k = wSideIdx(r, c, sd); if (!k) continue; const brk = o.brk && o.brk[0] === k[0] && o.brk[1] === k[1]; if (m[k[0]][k[1]] && !brk) continue; out += wline(k, o.side === sd ? '#f2c14e' : '#f2c14e', o.side === sd ? '' : `stroke-opacity=".35" stroke-dasharray="${s * .1} ${s * .09}"`); }
+  }
+  return `<svg viewBox="0 0 ${W} ${W}" ${o.id ? `id="${o.id}"` : ''} class="wsvg" style="${o.style || ''}">${out}</svg>`;
+}
+
+/* ---- Regeln ---- */
+function wRulesHTML(v) {
+  const both = v === 'mix';
+  const ex1 = (() => { const m = { v: 1, n: 2, H: Array(42).fill(0), V: Array(42).fill(0), pcs: [[0, 'n', 3, 3], [1, 'n', 2, 4]], bk: [false, false], ph: 'play' }; m.V[3 * 6 + 1] = 1; m.H[3 * 7 + 3] = 1; return wSVG(m, { s: 22, targets: wMoves(m, 0), selPos: [3, 3], sel: 0, shade: false, style: 'width:9.5rem' }); })();
+  const ex2 = (() => { const m = { v: 2, n: 2, H: Array(42).fill(0), V: Array(42).fill(0), pcs: [[0, 's', 3, 3]], bk: [false, false], ph: 'play' }; return wSVG(m, { s: 22, targets: wMoves(m, 0), sel: 0, shade: false, style: 'width:7.5rem' }); })();
+  const ex3 = (() => { const m = { v: 2, n: 2, H: Array(42).fill(0), V: Array(42).fill(0), pcs: [[0, 'r', 3, 3]], bk: [false, false], ph: 'play' }; return wSVG(m, { s: 22, targets: wMoves(m, 0), sel: 0, shade: false, style: 'width:7.5rem' }); })();
+  const common = `<li><b>Spielfeld 7×7.</b> Jede/r hat Figuren in einer Farbe. Zuerst setzt ihr reihum eure Figuren auf freie Felder (Reihenfolge 1-2-3-3-2-1 …).</li>
+    <li><b>Dein Zug:</b> Eine eigene Figur ziehen – <b>nie durch Wände oder andere Figuren</b> – und danach <b>eine Wand an eine Seite ihres Feldes</b> bauen. Der Rand zählt schon als Wand.</li>
+    <li><b>Ende:</b> sobald in jedem abgetrennten Bereich nur noch Figuren <b>einer</b> Farbe stehen. Wer schon ganz eingezäunt ist, setzt aus.</li>
+    <li><b>Wertung:</b> Alle Felder deiner Bereiche zählen. Gleichstand: Wer den größten einzelnen Bereich hat.</li>
+    <li><b>🔨 Wandbrecher</b> (nur in 3er- und 4er-Gruppen): einmal pro Spiel darfst du beim Ziehen durch <b>eine</b> Wand gehen – sie verschwindet.</li>
+    <li>Pro Zug gibt es eine Zeitgrenze – wer sie verpasst, für den zieht der Teufel zufällig. 😈</li>
+    <li><b>Punkte pro Runde:</b> Gruppensieg <b>3</b>, 2. Platz <b>1</b> (in 3er-/4er-Gruppen). Danach werden die Gruppen neu gemischt.</li>`;
+  const v1 = `<h3>Wall Go${both ? ' (ungerade Runden)' : ''}</h3><ul><li>Zu zweit je <b>4 Figuren</b>, zu dritt/viert je <b>2</b>.</li><li>Eine Figur zieht <b>0, 1 oder 2 Felder</b> waagrecht/senkrecht – auch um die Ecke oder hin und zurück (= stehen bleiben).</li></ul>
+    <div class="example">${ex1}<div class="txt">Grüne Punkte: wohin die rote Figur ziehen kann. Wände und die blaue Figur blockieren. Der gestrichelte Rahmen heißt: stehen bleiben geht auch.</div></div>`;
+  const v2 = `<h3>Wall Go II${both ? ' (gerade Runden)' : ''}</h3><ul><li>Zwei Sorten Figuren: <b>■ Quadrat</b> zieht 1 oder 2 Felder <b>geradeaus</b>. <b>● Rund</b> zieht 1 Feld und darf dann <b>einmal abbiegen</b> – so kommt sie auch schräg, aber nie 2 geradeaus.</li>
+    <li><b>Stehenbleiben ist verboten.</b></li><li>Zu dritt/viert: je <b>1 ■ + 1 ●</b> (beim Setzen wählst du). Zu zweit: je <b>2 ■ + 2 ●</b>, die runden starten auf festen Feldern, kein Wandbrecher.</li></ul>
+    <div class="example">${ex2}${ex3}<div class="txt">Links: Quadrat (geradeaus 1–2). Rechts: Rund (1 Feld oder 1 Feld + abbiegen).</div></div>`;
+  return `<h2>🧱 ${v === '2' ? 'Wall Go II' : v === '1' ? 'Wall Go' : 'Wall Go & Wall Go II'}</h2><div class="rules"><ul>${common}</ul>${v !== '2' ? v1 : ''}${v !== '1' ? v2 : ''}</div>`;
+}
+
+/* ---- Lehrer: Runden, Gruppen, Wertung ---- */
+function wNew() { return { phase: 'lobby', round: 0, v: 1, pl: {}, ms: [], met: {} }; }
+function wTurnMs() { return (Number(S.settings.wgTurn) || 0) * 1000; }
+function wSizes(n, k) {
+  if (n < 2) return [];
+  const g = k === 2 ? Math.floor(n / 2) : Math.ceil(n / k);
+  return Array.from({ length: g }, (_, i) => Math.floor(n / g) + (i < n % g ? 1 : 0));
+}
+function wStartRound() {
+  const ids = Object.keys(WX.pl); if (ids.length < 2) return;
+  const sizes = wSizes(ids.length, Number(S.settings.wgSize) || 2);
+  let best = null, bc = 1e9;
+  for (let t = 0; t < 400 && bc > 0; t++) {
+    const sh = shuffle(ids); let i = 0, cost = 0; const gs = sizes.map(z => sh.slice(i, i += z));
+    gs.forEach(g => { for (let a = 0; a < g.length; a++) for (let b = a + 1; b < g.length; b++) cost += WX.met[[g[a], g[b]].sort().join('|')] || 0; });
+    if (cost < bc) { bc = cost; best = gs; }
+  }
+  // alte Spielfelder auf dem Server löschen
+  if (NET.cl && NET.status === 'on') WX.ms.forEach(m => { try { NET.cl.publish(topicOf(NET.code, 'down/w' + WX.round + '_' + m.id), '', { qos: 1, retain: true }); } catch (e) { } });
+  WX.round++; const sv = S.settings.wgVar; WX.v = sv === 'mix' ? (WX.round % 2 ? 1 : 2) : Number(sv) || 1;
+  Object.values(WX.pl).forEach(p => p.m = -1);
+  WX.ms = best.map((g, i) => {
+    for (let a = 0; a < g.length; a++) for (let b = a + 1; b < g.length; b++) { const key = [g[a], g[b]].sort().join('|'); WX.met[key] = (WX.met[key] || 0) + 1; }
+    const m = wSetup(g, WX.v); m.id = i; m.dl = wTurnMs() ? Date.now() + wTurnMs() + 15000 : 0; g.forEach(id => WX.pl[id].m = i); return m;
+  });
+  WX.phase = 'play'; beep('win'); wTick(); wSave(); netPublish(); WX.ms.forEach(m => wPub(m)); render();
+}
+const _wPubT = {};
+function wPub(m) {
+  if (!NET.cl || NET.status !== 'on') return; clearTimeout(_wPubT[m.id]);
+  _wPubT[m.id] = setTimeout(() => { try { NET.cl.publish(topicOf(NET.code, 'down/w' + WX.round + '_' + m.id), JSON.stringify(wPubState(m)), { qos: 1, retain: true }); } catch (e) { } }, 60);
+}
+function wAfter(m) {
+  if (m.ph !== 'done') m.dl = wTurnMs() ? Date.now() + wTurnMs() : 0;
+  else if (!m.scored) {
+    m.scored = true; m.dl = 0; m.ids.forEach((id, k) => { const p = WX.pl[id]; if (!p) return; p.pts += m.res.pts[k]; p.fld = (p.fld || 0) + m.res.sc[k]; if (m.res.rank[k] === 1) p.wins = (p.wins || 0) + 1; });
+    beep('tick'); netPublish();
+    if (WX.ms.every(x => x.ph === 'done')) { WX.phase = 'result'; beep('end'); netPublish(); }
+  }
+  wPub(m); wSave(); renderSoonW();
+}
+function wEndRoundNow() { WX.ms.forEach(m => { if (m.ph !== 'done') { wFinish(m, wScore(m)); wAfter(m); } }); WX.phase = 'result'; wSave(); netPublish(); render(); }
+function wTick() {
+  clearInterval(WX._iv); WX._iv = setInterval(() => {
+    if (!WX || S.screen !== 'wall') { clearInterval(WX && WX._iv); return; }
+    if (WX.phase !== 'play') return; const now = Date.now();
+    WX.ms.forEach(m => { if (m.ph !== 'done' && m.dl && now > m.dl) { wAuto(m); wAfter(m); } });
+    document.querySelectorAll('[data-wdl]').forEach(el => { const m = WX.ms[Number(el.dataset.wdl)]; if (!m || !m.dl) { el.textContent = ''; return; } const l = Math.max(0, Math.ceil((m.dl - now) / 1000)); el.textContent = '⏱ ' + l; el.classList.toggle('low', l <= 10); });
+  }, 500);
+}
+let _wRT = null; function renderSoonW() { clearTimeout(_wRT); _wRT = setTimeout(render, 150); }
+function wSave() { const { _iv, ...rest } = WX; S.wx = rest; save(); }
+function wRank() { return Object.entries(WX.pl).map(([id, p]) => ({ id, n: p.n, pts: p.pts, wins: p.wins || 0, fld: p.fld || 0 })).sort((a, b) => b.pts - a.pts || b.wins - a.wins || b.fld - a.fld); }
+function wallIn(msg) {
+  const pid = String(msg.pid || '').slice(0, 16); if (!pid) return;
+  if (msg.type === 'bjoin') {
+    const name = String(msg.name || '').trim().slice(0, 14) || 'Spieler';
+    if (!WX.pl[pid]) WX.pl[pid] = { n: name, pts: 0, wins: 0, fld: 0, m: -1 }; else WX.pl[pid].n = name;
+    wSave(); netPublish(); renderSoonW(); return;
+  }
+  if (msg.type !== 'wact' || WX.phase !== 'play' || Number(msg.r) !== WX.round) return;
+  const m = WX.ms[Number(msg.mid)]; if (!m || m.ph === 'done' || Number(msg.seq) !== m.seq) return;
+  const k = m.ids.indexOf(pid); if (k < 0) return;
+  const err = msg.a === 'place' ? wPlace(m, k, Number(msg.y), Number(msg.x), msg.t === 's' || msg.t === 'r' ? msg.t : null)
+    : wMove(m, k, Number(msg.pi), Number(msg.y), Number(msg.x), Number(msg.s));
+  if (err) { wPub(m); return; }
+  beep('tick'); wAfter(m);
+}
+function wallState() {
+  const pl = {}; Object.entries(WX.pl).forEach(([id, p]) => pl[id] = { n: p.n, pts: p.pts, m: p.m });
+  return { v: 2, mode: 'wall', phase: WX.phase, round: WX.round, wv: WX.v, turn: Number(S.settings.wgTurn) || 0, pl, top: ['result', 'end'].includes(WX.phase) ? wRank().slice(0, 40) : null, ts: Date.now() };
+}
+function startWall() { if (WX && WX._iv) clearInterval(WX._iv); WX = wNew(); S.screen = 'wall'; S.teams = []; wSave(); S.settings.phones = true; netConnect(); render(); }
+function resumeWall() {
+  WX = { ...S.wx }; if (WX.phase === 'play') WX.ms.forEach(m => { if (m.ph !== 'done') m.dl = wTurnMs() ? Date.now() + wTurnMs() + 20000 : 0; });
+  S.screen = 'wall'; netConnect(); wTick(); render();
+  const pubAll = () => { if (NET.status === 'on') { netPublish(); WX.ms.forEach(m => wPub(m)); } else setTimeout(pubAll, 1000); }; pubAll();
+}
+function wSettingsHTML(compact) {
+  return `<div class="field"><label>Variante</label>${seg('wgVar', [['1', 'Wall Go'], ['2', 'Wall Go II'], ['mix', 'abwechselnd']])}</div>
+    <div class="field"><label>Gruppengröße</label>${seg('wgSize', [[2, '2er'], [3, '3er'], [4, '4er']])}<div class="hint">Geht es nicht auf, werden einzelne Gruppen um eine Person größer oder kleiner.</div></div>
+    <div class="field"><label>Zeit pro Zug</label>${seg('wgTurn', [[30, '30 s'], [45, '45 s'], [60, '60 s'], [90, '90 s']])}</div>`;
+}
+function wMatchCard(m, big) {
+  const sc = wScore(m);
+  const chips = m.ids.map((id, k) => {
+    const p = WX.pl[id]; const nm = p ? esc(p.n) : '?'; const turn = m.ph !== 'done' && m.turn === k;
+    const res = m.res ? `<b>${m.res.sc[k]}</b>${m.res.rank[k] === 1 ? ' 👑' : ''}${m.res.pts[k] ? ` <span class="gold">+${m.res.pts[k]}</span>` : ''}` : `${sc.sc[k]}`;
+    return `<div class="wchip ${turn ? 'turn' : ''}" style="--tc:${W_COLS[k]}"><i></i><span class="nm">${nm}</span>${m.bk[k] ? '<span title="Wandbrecher">🔨</span>' : ''}<span class="sc">${res}</span></div>`;
+  }).join('');
+  const st = m.ph === 'done' ? '✅ fertig' : m.ph === 'place' ? '📍 Aufstellen' : '▶ läuft';
+  return `<div class="card wcard"><div class="whd"><b>Gruppe ${m.id + 1}</b><span class="muted">${st}</span><span class="wdl ${m.dl && m.dl - Date.now() < 10500 ? 'low' : ''}" data-wdl="${m.id}">${m.ph !== 'done' && m.dl ? '⏱ ' + Math.max(0, Math.ceil((m.dl - Date.now()) / 1000)) : ''}</span></div>${wSVG(m, { s: 40, style: 'width:100%' })}<div class="wchips">${chips}</div></div>`;
+}
+function viewWall() {
+  if (!WX) return '';
+  const n = Object.keys(WX.pl).length; const vname = v => v === 2 ? 'Wall Go II' : 'Wall Go';
+  const sv = S.settings.wgVar;
+  const head = `<div class="ghead"><div class="gicon">🧱</div><div><div class="gname">${WX.phase === 'lobby' ? (sv === '2' ? 'Wall Go II' : sv === '1' ? 'Wall Go' : 'Wall Go & Wall Go II') : vname(WX.v)}</div><div class="gsub">${WX.phase === 'lobby' ? 'Spieler verbinden sich …' : WX.phase === 'end' ? 'Spielende' : `Runde ${WX.round} · ${WX.ms.length} Gruppen`} · ${n} Spieler</div></div><div class="sp"></div>
+    <button class="btn" onclick="openModal(wRulesHTML(WX.phase==='lobby'?S.settings.wgVar:String(WX.v))+'<div class=row><button class=&quot;btn primary&quot; onclick=closeModal()>Schließen</button></div>')">📜 Regeln</button>
+    ${WX.phase === 'play' ? `<button class="btn" onclick="confirmBox('Alle laufenden Partien jetzt beenden und werten? (Es zählen nur Bereiche, die schon komplett abgetrennt sind.)','wEndRoundNow()','Jetzt werten')">⏹ Runde jetzt werten</button>` : ''}
+    ${['play', 'result'].includes(WX.phase) ? `<button class="btn" onclick="confirmBox('Spiel beenden und Siegerehrung zeigen?','WX.phase=&quot;end&quot;;wSave();netPublish();render();confetti()','Beenden')">Beenden</button>` : ''}</div>`;
+  const rank = wRank();
+  const rankH = `<div class="board">${rank.slice(0, 12).map((x, k) => `<div class="bar" style="--tc:${['#f2c14e', '#c0c0c0', '#cd7f32'][k] || '#6b6385'}"><div class="rk">${k + 1}.</div><div>${esc(x.n)}</div><div class="tr"><i style="width:${Math.max(2, 100 * x.pts / Math.max(1, rank[0].pts))}%"></i></div><div class="s">${x.pts}</div></div>`).join('')}</div><p class="muted" style="font-size:.85rem">Sieg 3 · 2. Platz 1 (ab 3er-Gruppe) · bei Gleichstand zählen Siege, dann Felder.</p>`;
+  if (WX.phase === 'lobby') {
+    const url = studentURL();
+    return head + `<div class="grid2"><div class="card">${NET.status === 'on' && url ? `<div class="joinbox"><div class="qrbig">${qrSVG(url, 6)}</div><div><div class="muted">Jede/r scannt mit dem eigenen Handy:</div><div class="joinurl">${esc(url.replace(/^https?:\/\//, ''))}</div><div class="muted" style="margin-top:.8rem">Raum-Code</div><div class="joincode">${NET.code}</div></div></div>` : phonesPanelHTML()}
+      <h3>Spieler (${n})</h3><div class="res">${Object.values(WX.pl).map(p => `<span class="pill" style="--tc:var(--gold)">${esc(p.n)}</span>`).join('') || '<span class="muted">Noch niemand da.</span>'}</div>
+      ${wSettingsHTML()}${n >= 2 ? `<p class="muted">${n} Spieler → Gruppen: ${wSizes(n, Number(S.settings.wgSize)).join(' + ')}</p>` : ''}
+      <div class="row"><button class="btn primary big" onclick="wStartRound()" ${n >= 2 ? '' : 'disabled'}>🧱 Runde 1 starten</button></div></div>
+      <div class="card">${wRulesHTML(S.settings.wgVar)}</div></div>`;
+  }
+  if (WX.phase === 'end') return head + `<div class="hero"><h1 style="font-size:2.6rem">🏆 ${esc(rank[0] ? rank[0].n : '')}</h1><p>ist Wandmeister/in!</p></div><div class="card"><div class="board">${rank.map((x, k) => `<div class="bar" style="--tc:${['#f2c14e', '#c0c0c0', '#cd7f32'][k] || '#6b6385'}"><div class="rk">${k + 1}.</div><div>${esc(x.n)} <span class="muted" style="font-size:.85rem">${x.wins} Siege · ${x.fld} Felder</span></div><div class="tr"><i style="width:${Math.max(2, 100 * x.pts / Math.max(1, rank[0].pts))}%"></i></div><div class="s">${x.pts}</div></div>`).join('')}</div></div>
+    <div class="row center"><button class="btn gold" onclick="const pl=WX.pl;WX=wNew();Object.entries(pl).forEach(([k,p])=>WX.pl[k]={n:p.n,pts:0,wins:0,fld:0,m:-1});wSave();netPublish();render()">Neues Spiel, gleiche Spieler</button><button class="btn primary" onclick="goSetup()">Zum Start</button></div>`;
+  const done = WX.ms.filter(m => m.ph === 'done').length;
+  const late = Object.values(WX.pl).filter(p => p.m < 0);
+  const ctrl = WX.phase === 'play'
+    ? `<div class="bxclockbox"><div><div class="muted">Runde ${WX.round}</div><div style="font-size:1.6rem;font-weight:900">${done} / ${WX.ms.length} Gruppen fertig</div></div>${late.length ? `<span class="muted">Warten auf die nächste Runde: ${late.map(p => esc(p.n)).join(', ')}</span>` : ''}</div>`
+    : `<div class="bxclockbox" style="flex-wrap:wrap"><div style="font-size:1.3rem;font-weight:900">Runde ${WX.round} ist gewertet.</div><button class="btn primary big" onclick="wStartRound()">Nächste Runde – Gruppen neu mischen ▶</button><button class="btn gold" onclick="WX.phase='end';wSave();netPublish();render();confetti()">🏆 Siegerehrung</button>
+      <details style="width:100%"><summary class="muted" style="cursor:pointer">Einstellungen für die nächste Runde</summary>${wSettingsHTML()}</details></div>`;
+  return head + `<div class="bxtop">${ctrl}</div><div class="play"><div class="wgrid">${WX.ms.map(m => wMatchCard(m)).join('')}</div><div class="side"><div class="card"><h3>🏆 Gesamt</h3>${rankH}</div></div></div>`;
+}
+
+/* ---- Handy ---- */
+function stuWall(s) {
+  const pid = ST.pid; const me = pid && s.pl[pid];
+  if (!me) return stuJoinHTML('🧱 Wall Go');
+  const vn = s.wv === 2 ? 'Wall Go II' : 'Wall Go';
+  const head = `<div class="shead" style="--tc:#475569"><span>🧱 <b>${esc(me.n)}</b></span><span>${me.pts} Punkte</span></div>`;
+  const rulesBtn = `<button class="sbtn ghost" onclick="ST.wRules=!ST.wRules;stuRender()">📜 Regeln ${ST.wRules ? 'zuklappen' : 'zeigen'}</button>${ST.wRules ? `<div class="rules" style="font-size:.95rem">${wRulesHTML(s.phase === 'lobby' ? 'mix' : String(s.wv))}</div>` : ''}`;
+  if (s.phase === 'lobby') return head + `<div class="sbig">⏳ Gleich werden die Gruppen ausgelost …</div>` + rulesBtn;
+  if (s.phase === 'end') { const k = (s.top || []).findIndex(x => x.id === pid); return head + `<div class="sbig">🏁 Ende!<br>Platz <b>${k + 1}</b> mit ${me.pts} Punkten</div>`; }
+  if (me.m < 0) return head + `<div class="sbig">⏳ Diese Runde läuft schon.<br>Du spielst ab der nächsten Runde mit!</div>` + rulesBtn;
+  const topic = topicOf(ST.code, 'down/w' + s.round + '_' + me.m);
+  if (ST.wTopic !== topic) { if (ST.cl && ST.wTopic) try { ST.cl.unsubscribe(ST.wTopic); } catch (e) { } ST.wTopic = topic; ST.wm = null; ST.wg = {}; if (ST.cl) ST.cl.subscribe(topic, { qos: 1 }); }
+  const w = ST.wm; if (!w || w.r !== s.round || w.id !== me.m) return head + `<div class="sbig">⏳ Lade dein Spielfeld …</div>`;
+  const m = wFromPub(w); const k = w.ids.indexOf(pid); if (k < 0) return head + `<div class="sbig">⏳ …</div>`;
+  ST.wmCur = m; ST.wk = k;
+  const g = ST.wg || (ST.wg = {}); if (g.seq !== m.seq) { ST.wg = { seq: m.seq }; }
+  const G2 = ST.wg; const sc = wScore(m);
+  const chips = m.ids.map((id, j) => `<div class="wchip ${m.ph !== 'done' && m.turn === j ? 'turn' : ''}" style="--tc:${W_COLS[j]}"><i></i><span class="nm">${j === k ? '<u>' + esc(w.nm[j]) + '</u>' : esc(w.nm[j])}</span>${m.bk[j] ? '🔨' : ''}<span class="sc">${m.res ? m.res.sc[j] : sc.sc[j]}</span></div>`).join('');
+  const info = `<div class="sprompt" style="font-size:1rem;margin:.3rem 0">${vn} · Runde ${s.round} · Du bist <b style="color:${W_COLS[k]}">${W_CN[k]}</b> ${m.v === 2 ? '' : ''}</div><div class="wchips">${chips}</div>`;
+  if (m.ph === 'done') {
+    const rk = m.res.rank[k];
+    return head + info + `<div class="sdone">${rk === 1 ? '👑 Gruppensieg!' : `Platz ${rk}`} · ${m.res.sc[k]} Felder${m.res.pts[k] ? ` · <b>+${m.res.pts[k]}</b> Punkte` : ''}<br><span class="muted">${s.phase === 'result' ? 'Gleich geht es mit neuen Gruppen weiter …' : 'Warte, bis alle Gruppen fertig sind …'}</span></div>${wSVG(m, { s: 60, me: k, style: 'width:min(100%,52vh)' })}`;
+  }
+  const mine = m.turn === k; const sent = G2.sent && Date.now() - G2.sent < 5000;
+  const clock = w.dl !== null ? ` · <span id="wgleft">${Math.max(0, w.dl - Math.round((Date.now() - (ST.wmRecv || Date.now())) / 1000))}</span> s` : '';
+  if (!mine) return head + info + `<div class="sprompt">⏳ <b style="color:${W_COLS[m.turn]}">${esc(w.nm[m.turn])}</b> ist dran${clock}</div>${wSVG(m, { s: 60, me: k, style: 'width:min(100%,52vh)' })}` + rulesBtn;
+  let ctl = '', o = { s: 60, me: k, id: 'wgboard', style: 'width:min(100%,47vh)' };
+  if (sent) ctl = `<div class="sprompt">📨 Wird gesendet …</div>`;
+  else if (m.ph === 'place') {
+    const need = m.order[m.oi][1]; const types = need === '?' ? m.left[k] : [need];
+    if (!G2.t || !types.includes(G2.t)) G2.t = types[0];
+    const tname = t => t === 's' ? '■ Quadrat' : t === 'r' ? '● Rund' : 'Figur';
+    ctl = `<div class="sprompt">📍 <b>Setz eine Figur</b>: tippe auf ein freies Feld.</div>${types.length > 1 ? `<div class="sbxq">${types.map(t => `<button class="${G2.t === t ? 'on' : ''}" onclick="ST.wg.t='${t}';stuRender()">${tname(t)}</button>`).join('')}</div>` : need !== 'n' ? `<div class="muted" style="text-align:center">Du setzt: ${tname(need)}</div>` : ''}
+      <div class="srow"><button class="sbtn" ${G2.dest ? '' : 'disabled'} onclick="stuWSend()">✅ Hier setzen</button></div>`;
+    if (G2.dest) o.ghost = [k, G2.t, G2.dest[0], G2.dest[1]];
+  } else {
+    if (G2.sel !== undefined && G2.sel !== null) { o.sel = G2.sel; const p = m.pcs[G2.sel]; o.selPos = [p[2], p[3]]; if (!G2.dest) o.targets = wMoves(m, G2.sel); }
+    if (G2.dest) { o.dest = G2.dest; o.wallStage = true; o.side = G2.side; o.brk = G2.brk; }
+    const free = sd => { if (!G2.dest) return false; const kk = wSideIdx(G2.dest[0], G2.dest[1], sd); if (!kk) return false; return !m[kk[0]][kk[1]] || (G2.brk && G2.brk[0] === kk[0] && G2.brk[1] === kk[1]); };
+    if (!o.sel && o.sel !== 0) ctl = `<div class="sprompt">👆 <b>Du bist dran!</b> Tippe eine deiner Figuren an.${m.bk[k] ? '<br><span class="muted" style="font-size:.9rem">🔨 Du hast noch deinen Wandbrecher (orange Punkte).</span>' : ''}</div>`;
+    else if (!G2.dest) ctl = `<div class="sprompt">Wohin? Tippe einen grünen${m.bk[k] ? ' (oder orangen = Wandbrecher)' : ''} Punkt.${m.v === 1 ? '<br><span class="muted" style="font-size:.9rem">Gestrichelter Rahmen = stehen bleiben.</span>' : ''}</div>`;
+    else ctl = `<div class="sprompt">🧱 Wo soll die Wand hin?${G2.brk ? '<br><span class="muted" style="font-size:.9rem">🔨 Dieser Zug benutzt deinen Wandbrecher.</span>' : ''}</div>
+      <div class="warrows"><span></span><button ${free(0) ? '' : 'disabled'} class="${G2.side === 0 ? 'on' : ''}" onclick="ST.wg.side=0;stuRender()">⬆</button><span></span><button ${free(3) ? '' : 'disabled'} class="${G2.side === 3 ? 'on' : ''}" onclick="ST.wg.side=3;stuRender()">⬅</button><span class="wmid">🧱</span><button ${free(1) ? '' : 'disabled'} class="${G2.side === 1 ? 'on' : ''}" onclick="ST.wg.side=1;stuRender()">➡</button><span></span><button ${free(2) ? '' : 'disabled'} class="${G2.side === 2 ? 'on' : ''}" onclick="ST.wg.side=2;stuRender()">⬇</button><span></span></div>
+      <div class="srow"><button class="sbtn ghost" onclick="ST.wg.dest=null;ST.wg.side=null;ST.wg.brk=null;stuRender()">↩ Zurück</button><button class="sbtn" ${G2.side !== undefined && G2.side !== null ? '' : 'disabled'} onclick="stuWSend()">✅ Zug ausführen</button></div>`;
+  }
+  return head + info + `<div class="sprompt" style="margin:.2rem 0;color:var(--gold)">Du bist dran!${clock}</div><div style="touch-action:manipulation">${wSVG(m, o)}</div>` + ctl;
+}
+function stuWTap(ev) {
+  const svg = document.getElementById('wgboard'); const m = ST.wmCur, k = ST.wk; if (!svg || !m || m.turn !== k) return;
+  const G2 = ST.wg; if (G2.sent && Date.now() - G2.sent < 5000) return;
+  const rc = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal, s = 60, mg = s * .14;
+  const fx = ((ev.clientX - rc.left) * vb.width / rc.width - mg) / s, fy = ((ev.clientY - rc.top) * vb.height / rc.height - mg) / s;
+  const c = Math.floor(fx), r = Math.floor(fy); if (r < 0 || c < 0 || r > 6 || c > 6) return;
+  const own = m.pcs.findIndex(p => p[0] === k && p[2] === r && p[3] === c);
+  if (navigator.vibrate) try { navigator.vibrate(8); } catch (e) { }
+  if (m.ph === 'place') { if (!m.pcs.some(p => p[2] === r && p[3] === c)) G2.dest = [r, c]; stuRender(); return; }
+  if (G2.dest) {
+    const [dr, dc] = G2.dest;
+    if (r === dr && c === dc) { const ox = fx - c - .5, oy = fy - r - .5; if (Math.max(Math.abs(ox), Math.abs(oy)) < .12) return; const sd = Math.abs(ox) > Math.abs(oy) ? (ox > 0 ? 1 : 3) : (oy > 0 ? 2 : 0); wTrySide(sd); return; }
+    const d = WD.findIndex(([a, b]) => dr + a === r && dc + b === c); if (d >= 0) { wTrySide(d); return; }
+    if (own >= 0 && own !== G2.sel) { ST.wg = { seq: G2.seq, sel: own }; stuRender(); }
+    return;
+  }
+  if (G2.sel !== undefined && G2.sel !== null) {
+    const t = wMoves(m, G2.sel)[r * 7 + c];
+    if (t) { G2.dest = [r, c]; G2.brk = t.brk; G2.side = null; const fr = WD.map((_, sd) => sd).filter(sd => { const kk = wSideIdx(r, c, sd); return kk && (!m[kk[0]][kk[1]] || (t.brk && t.brk[0] === kk[0] && t.brk[1] === kk[1])); }); if (fr.length === 1) G2.side = fr[0]; stuRender(); return; }
+    if (own >= 0) { G2.sel = own === G2.sel ? null : own; stuRender(); return; }
+    G2.sel = null; stuRender(); return;
+  }
+  if (own >= 0) { if (!Object.keys(wMoves(m, own)).length) { stuToast('Diese Figur kann sich nicht bewegen.'); return; } G2.sel = own; stuRender(); }
+}
+function wTrySide(sd) { const m = ST.wmCur, G2 = ST.wg; const kk = wSideIdx(G2.dest[0], G2.dest[1], sd); if (!kk) { stuToast('Am Rand ist schon eine Wand.'); return; } if (m[kk[0]][kk[1]] && !(G2.brk && G2.brk[0] === kk[0] && G2.brk[1] === kk[1])) { stuToast('Da steht schon eine Wand.'); return; } G2.side = sd; stuRender(); }
+document.addEventListener('pointerdown', ev => { if (ev.target.closest && ev.target.closest('#wgboard')) { ev.preventDefault(); stuWTap(ev); } });
+function stuWSend() {
+  const m = ST.wmCur, k = ST.wk, G2 = ST.wg, s = ST.state; if (!m || !s) return;
+  const base = { type: 'wact', pid: ST.pid, r: s.round, mid: m.id, seq: m.seq };
+  let msg;
+  if (m.ph === 'place') { if (!G2.dest) return; msg = { ...base, a: 'place', y: G2.dest[0], x: G2.dest[1], t: G2.t }; }
+  else { if (!G2.dest || G2.side === null || G2.side === undefined) return; const err = wMove(wFromPub({ ...ST.wm }), k, G2.sel, G2.dest[0], G2.dest[1], G2.side); if (err) { stuToast(err); return; } msg = { ...base, a: 'move', pi: G2.sel, y: G2.dest[0], x: G2.dest[1], s: G2.side }; }
+  if (!stuSend(msg)) { stuToast('Keine Verbindung – nochmal versuchen!'); return; }
+  G2.sent = Date.now(); if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) { }
+  stuRender(); setTimeout(stuRender, 5200);
+}
+
 /* ================= Rendern ================= */
 function renderTop() {
-  const showTeams = S.teams.length && !['setup', 'teams'].includes(S.screen);
+  const showTeams = S.teams.length && !['setup', 'teams', 'boerse', 'markt', 'zaun', 'wall'].includes(S.screen);
   $('#top').innerHTML = `<div class="brand" title="Teufelsplan">😈 TEUFELS<span>PLAN</span></div>
-  <div class="chips">${showTeams ? S.teams.map((t, i) => `<div class="chip" id="chip-${i}" style="--tc:${t.color}"><span class="dot"></span>${esc(t.name)}<span class="sc">${t.score}</span><button onclick="award(${i},-1)" title="−1">−</button><button onclick="award(${i},1)" title="+1">+</button></div>`).join('') : ''}</div>
-  ${showTeams && S.settings.phones ? `<button class="btn small netb ${NET.status}" onclick="openPhonesModal()" title="Handys">📱 ${NET.status === 'on' ? Object.keys(NET.devs).length : NET.status === 'fail' ? '✕' : '…'}</button>` : ''}
+  <div class="chips">${showTeams && solo() ? `<span class="pill" style="--tc:var(--gold)">👤 ${S.teams.length} Spieler</span>${S.teams.map((t, i) => i).sort((a, b) => S.teams[b].score - S.teams[a].score).slice(0, 3).map((i, k) => `<div class="chip" id="chip-${i}" style="--tc:${S.teams[i].color}">${['🥇', '🥈', '🥉'][k]} ${esc(S.teams[i].name)}<span class="sc">${S.teams[i].score}</span></div>`).join('')}` : showTeams ? S.teams.map((t, i) => `<div class="chip" id="chip-${i}" style="--tc:${t.color}"><span class="dot"></span>${esc(t.name)}<span class="sc">${t.score}</span><button onclick="award(${i},-1)" title="−1">−</button><button onclick="award(${i},1)" title="+1">+</button></div>`).join('') : ''}</div>
+  ${showTeams && S.settings.phones && !single() ? `<button class="btn small netb ${NET.status}" onclick="openPhonesModal()" title="Handys">📱 ${NET.status === 'on' ? Object.keys(NET.devs).length : NET.status === 'fail' ? '✕' : '…'}</button>` : ''}
   ${showTeams ? `<button class="btn small" onclick="openPlanModal()">📋 Plan</button>` : ''}
   <button class="btn small" onclick="S.settings.sound=!S.settings.sound;save();renderTop()" title="Ton">${S.settings.sound ? '🔊' : '🔇'}</button>
   <button class="btn small" onclick="toggleFS()" title="Vollbild">⛶</button>
@@ -4098,6 +5388,10 @@ function render() {
     case 'finale': html = viewFinale(); break;
     case 'end': html = viewEnd(); break;
     case 'phones': html = viewPhones(); break;
+    case 'boerse': html = viewBoerse(); break;
+    case 'markt': html = viewMarkt(); break;
+    case 'zaun': html = viewZaun(); break;
+    case 'wall': html = viewWall(); break;
   }
   $('#app').innerHTML = `<div class="wrap">${html}</div>`;
   if (S.screen !== lastScreen) { window.scrollTo(0, 0); lastScreen = S.screen; }
@@ -4114,34 +5408,61 @@ function viewSetup() {
   const st = S.settings; const resumable = S.teams.length && S._resume;
   const pool = GAMES.map(g => {
     const off = !gameOK(g);
-    const why = !g.levels.includes(st.level) ? 'nicht für diese Stufe' : (g.needs.includes('dice') && !st.dice) ? 'braucht Würfel' : (g.needs.includes('cards') && !st.cards) ? 'braucht Karten' : st.excluded.includes(g.id) ? 'abgewählt' : '';
+    const why = single() && !g.single ? 'nicht allein spielbar' : solo() && !g.solo ? 'nur in Teams' : !g.levels.includes(st.level) ? 'nicht für diese Stufe' : (g.needs.includes('dice') && !st.dice) ? 'braucht Würfel' : (g.needs.includes('cards') && !st.cards) ? 'braucht Karten' : st.excluded.includes(g.id) ? 'abgewählt' : '';
     return `<div class="pitem ${off ? 'off' : ''}" onclick="toggleGame('${g.id}')"><div class="ic">${g.icon}</div><div><div class="nm">${g.name}</div><div class="ds">${g.short}</div><span class="tag">≈ ${gameMinutes(g)} min</span>${g.needs.map(n => `<span class="tag">${{ dice: '🎲 Würfel', cards: '🃏 Karten', phones: '📱 Handys' }[n]}</span>`).join('')}${why ? `<span class="tag">${why}</span>` : ''}</div></div>`;
   }).join('');
-  return `${resumable ? `<div class="banner">⏸ Es gibt eine unterbrochene Show (${S.teams.map(t => esc(t.name) + ': ' + t.score).join(' · ')}).<span class="sp"></span><button class="btn gold" onclick="resumeShow()">Fortsetzen</button><button class="btn" onclick="S._resume=false;render()">Verwerfen</button></div>` : ''}
+  const bxRes = S.bx && !['end', 'lobby'].includes(S.bx.phase);
+  const mxRes = S.mx && !['end', 'lobby'].includes(S.mx.phase), zxRes = S.zx && !['end', 'lobby'].includes(S.zx.phase), wxRes = S.wx && !['end', 'lobby'].includes(S.wx.phase);
+  return `${wxRes ? `<div class="banner">🧱 Laufendes Wall Go (Runde ${S.wx.round}, ${Object.keys(S.wx.pl).length} Spieler).<span class="sp"></span><button class="btn gold" onclick="resumeWall()">Fortsetzen</button><button class="btn" onclick="S.wx=null;save();render()">Verwerfen</button></div>` : ''}${mxRes ? `<div class="banner">💎 Laufender Schwarzmarkt (Runde ${S.mx.round} von ${S.mx.rounds}).<span class="sp"></span><button class="btn gold" onclick="resumeMarkt()">Fortsetzen</button><button class="btn" onclick="S.mx=null;save();render()">Verwerfen</button></div>` : ''}${zxRes ? `<div class="banner">🔗 Laufender Teufelszaun (Rätsel ${S.zx.round} von ${S.zx.rounds}).<span class="sp"></span><button class="btn gold" onclick="resumeZaun()">Fortsetzen</button><button class="btn" onclick="S.zx=null;save();render()">Verwerfen</button></div>` : ''}${bxRes ? `<div class="banner">📈 Es gibt eine laufende Teufelsbörse (Runde ${S.bx.r} von ${S.bx.R}, ${Object.keys(S.bx.pl).length} Spieler).<span class="sp"></span><button class="btn gold" onclick="resumeBoerse()">Fortsetzen</button><button class="btn" onclick="S.bx=null;save();render()">Verwerfen</button></div>` : ''}${resumable ? `<div class="banner">⏸ Es gibt eine unterbrochene Show (${S.teams.map(t => esc(t.name) + ': ' + t.score).join(' · ')}).<span class="sp"></span><button class="btn gold" onclick="resumeShow()">Fortsetzen</button><button class="btn" onclick="S._resume=false;render()">Verwerfen</button></div>` : ''}
   <div class="hero"><h1>😈 TEUFELS<span>PLAN</span></h1><p>Die Logik-Gameshow für Vertretungs- und Abschlussstunden</p></div>
   <div class="grid2">
    <div class="card">
     <h2>Einstellungen</h2>
-    <div class="field"><label>Dauer</label>${seg('duration', [[45, '45 Minuten'], [90, '90 Minuten'], ['single', 'Nur ein Spiel']])}</div>
+    <div class="field"><label>Was wird gespielt?</label>${seg('mode', [['show', '🎲 Quizshow'], ['big', '📈 Großes Spiel']])}</div>
+    ${st.mode === 'big' ? viewBigSetup() : `<div class="field"><label>Dauer</label>${seg('duration', [[45, '45 Minuten'], [90, '90 Minuten'], ['single', 'Nur ein Spiel']])}</div>
     <div class="field"><label>Altersstufe</label>${seg('level', [[1, LEVELS[1]], [2, LEVELS[2]], [3, LEVELS[3]]])}<div class="hint">Passt Rätsel, Zahlenbereiche und Spielauswahl an.</div></div>
-    <div class="field"><label>Anzahl Teams</label>${stepper('numTeams', 2, 8)}</div>
+    <div class="field"><label>Wer spielt?</label>${seg('players', [['teams', '👥 Teams'], ['single', '🙋 Einzelspieler'], ['solo', '📱 Jeder für sich']])}${st.players === 'solo' ? '<div class="hint">Die ganze Klasse spielt gegeneinander, jede/r mit dem eigenen Handy (Internet über mobile Daten). Nur Spiele, die einzeln Sinn ergeben.</div>' : st.players === 'single' ? '<div class="hint">Eine Person spielt allein an diesem Gerät – zum Üben und Knobeln. Ohne Handys, ohne Internet. Nur Spiele, die allein Sinn ergeben; Antworten werden sofort geprüft.</div>' : ''}</div>
+    ${st.players === 'single' ? `<div class="field"><label>Dein Name</label><input class="tinput" style="max-width:20rem" value="${esc(st.playerName || '')}" placeholder="Spieler/in" onchange="S.settings.playerName=this.value;save()"></div>` : ''}
+    ${st.players !== 'teams' ? '' : `<div class="field"><label>Anzahl Teams</label>${stepper('numTeams', 2, 8)}</div>
     <div class="field"><label>Teambildung</label>${seg('teamMode', [['numbers', 'Nummern auslosen'], ['fixed', 'Teams stehen schon fest']])}
       ${st.teamMode === 'numbers' ? `<div style="margin-top:.7rem">Schüler/innen: ${stepper('students', Math.max(4, st.numTeams), 35)}</div>` : ''}</div>
-    ${st.teamMode === 'numbers' ? `<div class="field">${toggle('individual', 'Einzelwertung – Teams dürfen zwischen den Spielen neu gemischt werden')}<div class="hint">Jede Nummer sammelt die Punkte ihres jeweiligen Teams. Am Ende gibt es auch eine Einzel-Rangliste.</div></div>` : ''}
+    ${st.teamMode === 'numbers' ? `<div class="field">${toggle('individual', 'Einzelwertung – Teams dürfen zwischen den Spielen neu gemischt werden')}<div class="hint">Jede Nummer sammelt die Punkte ihres jeweiligen Teams. Am Ende gibt es auch eine Einzel-Rangliste.</div></div>` : ''}`}
     <div class="field"><label>Vorhanden</label>${toggle('dice', '🎲 Würfel')}${toggle('cards', '🃏 Kartenspiele')}</div>
-    <div class="field">${toggle('phones', '📱 Antworten per Handy abgeben (ein Handy pro Team, Internet nötig)')}<div class="hint">Ohne Handys schreiben die Teams ihre Antworten auf Zettel – alles funktioniert trotzdem.${S.settings.phones && !studentBase() ? ' Für die Handys muss die Datei im Internet liegen (Adresse wird beim Verbinden abgefragt).' : ''}</div></div>
-    ${st.duration !== 'single' ? `<div class="field">${toggle('finale', '🏆 Finale am Ende (die zwei besten Teams im Duell, die anderen wetten)')}</div>` : ''}
-    <div class="row"><button class="btn primary big" onclick="toTeams()">Weiter zu den Teams ▶</button></div>
+    ${st.players !== 'teams' ? '' : `<div class="field">${toggle('phones', '📱 Antworten per Handy abgeben (ein Handy pro Team, Internet nötig)')}<div class="hint">Ohne Handys schreiben die Teams ihre Antworten auf Zettel – alles funktioniert trotzdem.${S.settings.phones && !studentBase() ? ' Für die Handys muss die Datei im Internet liegen (Adresse wird beim Verbinden abgefragt).' : ''}</div></div>`}
+    ${st.duration !== 'single' && st.players !== 'single' ? `<div class="field">${toggle('finale', '🏆 Finale am Ende (die zwei besten Teams im Duell, die anderen wetten)')}</div>` : ''}
+    <div class="row"><button class="btn primary big" onclick="toTeams()">${st.players === 'solo' ? 'Weiter: Handys verbinden ▶' : st.players === 'single' ? 'Los geht\'s ▶' : 'Weiter zu den Teams ▶'}</button></div>`}
    </div>
    <div class="card">
-    <h2>Spielepool <span class="muted" style="font-size:1rem">(${eligibleGames().length} aktiv – antippen zum An/Abwählen)</span></h2>
-    <div class="pool">${pool}</div>
+    ${st.mode === 'big' ? ({ boerse: bxRulesHTML, markt: mkRulesHTML, zaun: zRulesHTML, wall: () => wRulesHTML(st.wgVar) }[st.bigGame || 'boerse'])() : `<h2>Spielepool <span class="muted" style="font-size:1rem">(${eligibleGames().length} aktiv – antippen zum An/Abwählen)</span></h2>
+    <div class="pool">${pool}</div>`}
    </div>
   </div>`;
 }
+function viewBigSetup() {
+  const st = S.settings; if (st.duration === 'single') st.duration = 45; const g = st.bigGame || 'boerse';
+  const item = (id, ic, nm, ds, tag) => `<div class="pitem ${g === id ? 'sel' : ''}" onclick="setSet('bigGame','${id}')"><div class="ic">${ic}</div><div><div class="nm">${nm}</div><div class="ds">${ds}</div><span class="tag">${tag}</span></div></div>`;
+  const opts = g === 'boerse' ? `<div class="field"><label>Dauer</label>${seg('duration', [[45, '45 Minuten (12 Runden)'], [90, '90 Minuten (20 Runden)']])}</div>`
+    : g === 'markt' ? `<div class="field"><label>Dauer</label>${seg('duration', [[45, '45 Minuten (3 Runden)'], [90, '90 Minuten (5 Runden)']])}</div>
+      <div class="field"><label>Zeit pro Zug</label>${seg('mkTurn', [[30, '30 s'], [40, '40 s'], [60, '60 s']])}</div>
+      <div class="field">${toggle('mkManitto', '🤝 Geheimer Partner (Endpunkte = eigene Punkte × Punkte des geheimen Partners)')}</div>`
+    : g === 'wall' ? wSettingsHTML()
+    : `<div class="field"><label>Anzahl Rätsel</label>${seg('duration', [[45, '5 Rätsel (ca. 25 min)'], [90, '8 Rätsel (ca. 45 min)']])}</div>`;
+  return `<div class="field"><label>Großes Spiel</label><div class="pool">
+     ${item('boerse', '📈', 'Teufelsbörse', 'Allein handeln, geheime Kursregeln knacken, Absprachen erlaubt.', '📱 Handy pro Person')}
+     ${item('markt', '💎', 'Edelstein-Schwarzmarkt', 'Tische à 7–9: Karten tauschen, Käufer erraten, Bomben loswerden, bluffen.', '📱 Handy pro Person')}
+     ${item('wall', '🧱', 'Wall Go & Wall Go II', 'In 2er-, 3er- oder 4er-Gruppen Figuren ziehen und Wände bauen – das größte Gebiet gewinnt. Gruppen werden jede Runde neu gemischt.', '📱 Handy pro Person')}
+     ${item('zaun', '🔗', 'Teufelszaun', 'Rätsel-Rennen: Einen geschlossenen Zaun passend zu den Zahlen ziehen.', '📱 Handy pro Person · auch kurz')}
+     <div class="pitem off" style="cursor:default"><div class="ic">🃏</div><div><div class="nm">Gleichungs-Poker Hi-Lo</div><div class="ds">kommt bald</div></div></div></div></div>
+    ${opts}
+    ${g === 'wall' ? '' : `<div class="field"><label>Altersstufe</label>${seg('level', [[1, LEVELS[1]], [2, LEVELS[2]], [3, LEVELS[3]]])}</div>`}
+    <div class="row"><button class="btn primary big" onclick="${g === 'boerse' ? 'startBoerse()' : g === 'markt' ? 'startMarkt()' : g === 'wall' ? 'startWall()' : 'startZaun()'}">${g === 'boerse' ? '📈 Börse' : g === 'markt' ? '💎 Schwarzmarkt' : g === 'wall' ? '🧱 Wall Go' : '🔗 Teufelszaun'} vorbereiten ▶</button></div>`;
+}
 function resumeShow() { S._resume = false; S.planIdx = Math.min(S.planIdx, S.plan.length); if (S.settings.phones) { S._afterPhones = 'interlude'; S.screen = 'phones'; save(); netConnect(); render(); return; } S.screen = 'interlude'; save(); render(); }
 function phonesContinue() { const t = S._afterPhones; S._afterPhones = null; if (t === 'interlude') { S.screen = 'interlude'; save(); netPublish(); render(); } else toPlanAfterPhones(); }
-function toTeams() { if (NET.cl) netDisconnect(); S.netCode = null; S.teams = []; S.indiv = {}; S.mixed = false; S.history = []; S.used = []; S.finaleDone = false; NET.subs = {}; NET.logs = {}; makeTeams(); S.screen = 'teams'; S.teamsDrawn = S.settings.teamMode === 'fixed'; save(); render(); }
+function toTeams() { if (NET.cl) netDisconnect(); S.netCode = null; S.teams = []; S.indiv = {}; S.mixed = false; S.history = []; S.used = []; S.finaleDone = false; NET.subs = {}; NET.logs = {}; S.pmap = {};
+  if (single()) { S.teams = [{ name: (S.settings.playerName || '').trim() || 'Du', color: '#f2c14e', score: 0, members: [] }]; S.settings.individual = false; S._phonesDone = true; save(); toPlanAfterPhones(); return; }
+  if (solo()) { S.settings.phones = true; S.settings.individual = false; S._afterPhones = 'plan'; S.screen = 'phones'; save(); netConnect(); render(); return; }
+  makeTeams(); S.screen = 'teams'; S.teamsDrawn = S.settings.teamMode === 'fixed'; save(); render(); }
 
 /* ---------- Teams ---------- */
 function viewTeams() {
@@ -4220,9 +5541,10 @@ function viewGame() {
   const prog = CUR.progress && G.phase !== 'rules' ? CUR.progress(G) : (S.settings.duration === 'single' ? 'Einzelspiel' : `Spiel ${S.planIdx + 1} von ${S.plan.length}`);
   const head = `<div class="ghead"><div class="gicon">${CUR.icon}</div><div><div class="gname">${CUR.name}</div><div class="gsub">${prog}</div></div><div class="sp"></div>
    ${G.phase !== 'rules' ? `<button class="btn" onclick="showRules()">📜 Regeln</button>` : ''}<button class="btn" onclick="confirmEnd()">Spiel beenden</button></div>`;
-  if (G.phase === 'rules') return head + `<div class="card rules"><h2>So geht's</h2>${CUR.rules(lv())}<div class="mat">🧰 <b>Material:</b> ${CUR.material(lv())}</div>
+  if (G.phase === 'rules') return head + `<div class="card rules"><h2>So geht's</h2>${soloText(CUR.rules(lv()))}<div class="mat">🧰 <b>Material:</b> ${solo() ? 'jede/r ein Handy' : CUR.material(lv())}</div>
     <div class="row"><button class="btn primary big" onclick="beginGame()">Los geht's ▶</button></div></div>`;
-  return head + CUR.view(G);
+  const pnl = singlePanel();
+  return head + (pnl ? `<div class="singlewrap"><div>${CUR.view(G)}</div>${pnl}</div>` : CUR.view(G));
 }
 
 /* ---------- Zwischenstand ---------- */
@@ -4243,22 +5565,24 @@ function viewInterlude() {
   let next = '';
   if (single) next = `<button class="btn gold big" onclick="playSingle(pick(eligibleGames().filter(g=>!S.history.includes(g.id))) || pick(eligibleGames()))">🎲 Noch ein Zufallsspiel</button><button class="btn big" onclick="S.screen='choose';render()">Spiel auswählen</button><button class="btn primary big" onclick="toEnd()">🏆 Siegerehrung</button>`;
   else if (left > 0) next = `<button class="btn primary big" onclick="startGame(S.plan[S.planIdx])">Nächstes Spiel: ${GBY[S.plan[S.planIdx]].icon} ${GBY[S.plan[S.planIdx]].name} ▶</button><button class="btn" onclick="swapGame(S.planIdx)">🔄 anderes Spiel</button>`;
-  else if (S.settings.finale && !S.finaleDone) next = `<button class="btn gold big" onclick="startFinale()">⚔️ Zum Finale</button><button class="btn" onclick="addGameModal()">＋ noch ein Spiel</button>`;
+  else if (S.settings.finale && !S.finaleDone && S.settings.players !== 'single' && S.teams.length > 1) next = `<button class="btn gold big" onclick="startFinale()">⚔️ Zum Finale</button><button class="btn" onclick="addGameModal()">＋ noch ein Spiel</button>`;
   else next = `<button class="btn gold big" onclick="toEnd()">🏆 Zur Siegerehrung</button><button class="btn" onclick="addGameModal()">＋ noch ein Spiel</button>`;
   return `<div class="ghead"><div class="gicon">📊</div><div><div class="gname">Zwischenstand</div><div class="gsub">${single ? 'Einzelspiel-Modus' : `${S.planIdx} von ${S.plan.length} Spielen gespielt`}</div></div></div>
   <div class="card">${scoreboardHTML()}</div>
-  ${S.settings.individual ? `<div class="card" style="margin-top:1rem"><h3>Beste Einzelspieler/innen</h3>${indivHTML(8)}<div class="row"><button class="btn" onclick="confirmBox('Teams neu mischen? Die Team-Punkte starten dann bei 0, die Einzelpunkte bleiben.','remix()','Neu mischen')">🔀 Teams neu mischen</button></div></div>` : ''}
+  ${S.settings.individual && !solo() ? `<div class="card" style="margin-top:1rem"><h3>Beste Einzelspieler/innen</h3>${indivHTML(8)}<div class="row"><button class="btn" onclick="confirmBox('Teams neu mischen? Die Team-Punkte starten dann bei 0, die Einzelpunkte bleiben.','remix()','Neu mischen')">🔀 Teams neu mischen</button></div></div>` : ''}
   <div class="row">${next}</div>`;
 }
 function remix() { makeTeams(false); S.mixed = true; S.teamsDrawn = true; S.screen = 'teams'; S._afterRemix = true; save(); render(); }
 
 /* ---------- Siegerehrung ---------- */
-function toEnd() { stopTimer(); S.screen = 'end'; save(); render(); confetti(); }
+function toEnd() { stopTimer(); if (single() && S.teams[0]) { const k = 'tp_best_' + lv(); let b = 0; try { b = +localStorage.getItem(k) || 0; } catch (e) { } S._newBest = S.teams[0].score > b; S._best = Math.max(b, S.teams[0].score); try { localStorage.setItem(k, S._best); } catch (e) { } } S.screen = 'end'; save(); render(); confetti(); }
 function viewEnd() {
   const order = S.teams.map((t, i) => i).sort((a, b) => S.teams[b].score - S.teams[a].score);
   const pod = [order[1], order[0], order[2]].filter(i => i !== undefined);
   const h = { 0: 11, 1: 8, 2: 6 };
   const podium = pod.map(i => { const r = order.indexOf(i); const t = S.teams[i]; return `<div class="pod"><div class="nm">${esc(t.name)}</div><div class="pt">${t.score} ${GEM}</div><div class="blk" style="--tc:${t.color};height:${h[r]}rem">${r + 1}</div></div>`; }).join('');
+  if (single()) return `<div class="hero"><h1>🏁 GESCHAFFT<span>!</span></h1><p>${esc(S.teams[0].name)} hat <b class="gold">${S.teams[0].score} ${GEM}</b> gesammelt.</p><p>${S._newBest ? '🎉 Neuer Rekord!' : `Dein Rekord (${LEVELS[lv()]}): ${S._best || S.teams[0].score} ${GEM}`}</p></div>
+   <div class="row center"><button class="btn" onclick="confetti()">🎉 Konfetti</button><button class="btn gold" onclick="newRound()">Nochmal spielen</button><button class="btn primary" onclick="goSetup()">Zum Start</button></div>`;
   return `<div class="hero"><h1>🏆 SIEGER<span>EHRUNG</span></h1><p>${esc(S.teams[order[0]].name)} gewinnt den Teufelsplan!</p></div>
    <div class="podium">${podium}</div>
    <div class="card">${scoreboardHTML()}</div>
@@ -4294,26 +5618,33 @@ function studentBoot() {
   ST.dev = lsGet('tp_dev') || Math.random().toString(36).slice(2, 10); lsSet('tp_dev', ST.dev);
   const t = lsGet('tp_team_' + ST.code); ST.team = t === null ? null : Number(t);
   if (QS.get('r')) ST.open = Number(QS.get('r'));
-  stuRender();
+  ST.pid = lsGet('tp_pid_' + ST.code); ST.bname = lsGet('tp_bname') || ''; stuBxClock();
+  stuRender(); setTimeout(() => { if (!ST.state) { ST.slow = true; stuRender(); } }, 10000);
   if (typeof mqtt === 'undefined') { ST.status = 'fail'; stuRender(); return; }
   const list = brokerList(); const url = list[Math.min(list.length - 1, Math.max(0, Number(QS.get('b')) || 0))];
   const cl = mqtt.connect(url, { clientId: 'tpS' + ST.dev + Math.random().toString(36).slice(2, 5), reconnectPeriod: 2000, connectTimeout: 8000, clean: true, keepalive: 30 });
   ST.cl = cl;
-  cl.on('connect', () => { ST.status = 'on'; cl.subscribe(topicOf(ST.code, 'down'), { qos: 1 }); stuJoin(); stuRender(); });
+  cl.on('connect', () => { ST.status = 'on'; cl.subscribe(topicOf(ST.code, 'down'), { qos: 1 }); if (ST.pid) cl.subscribe(topicOf(ST.code, 'down/p_' + ST.pid), { qos: 1 }); stuJoin(); if (ST.pid && ST.bname) stuSend({ type: 'bjoin', pid: ST.pid, name: ST.bname }); stuRender(); });
   cl.on('close', () => { if (ST.status === 'on') { ST.status = 'reconnecting'; stuRender(); } });
   cl.on('error', () => { });
   cl.on('message', (tp, m) => {
+    if (ST.wTopic && tp === ST.wTopic) { let o; try { o = JSON.parse(m.toString()); } catch (e) { return; } const old = ST.wm; ST.wm = o; ST.wmRecv = Date.now(); const k = o.ids.indexOf(ST.pid); if (o.ph !== 'done' && o.turn === k && (!old || old.turn !== k || old.ph !== o.ph) && navigator.vibrate) try { navigator.vibrate([80, 60, 80]); } catch (e) { } stuRender(); return; }
+    if (String(tp).startsWith(topicOf(ST.code, 'down/w'))) return;
     let ns; try { ns = JSON.parse(m.toString()); } catch (e) { return; }
-    const oldAsk = ST.state && ST.state.ask && ST.state.ask.id; ST.state = ns;
+    if (ST.pid && tp === topicOf(ST.code, 'down/p_' + ST.pid)) { const old = ST.priv; ST.priv = ns; if (old && old.myturn !== ns.myturn) { ST.mkSpyPick = false; if (ns.myturn && navigator.vibrate) try { navigator.vibrate([80, 60, 80]); } catch (e) { } } stuRender(); return; }
+    const oldAsk = ST.state && ST.state.ask && ST.state.ask.id; ST.state = ns; ST.recvAt = Date.now(); ST.bxLeft = undefined;
+    const known = ns.mode === 'zaun' ? (ns.top || []).some(x => x.id === ST.pid) : ns.mode === 'wall' ? !!(ns.pl && ns.pl[ST.pid]) : ns.solo ? ns.pmap && ns.pmap[ST.pid] !== undefined : ns.pl && ns.pl[ST.pid];
+    if (ns.solo && ST.pid && ST.bname && !known && Date.now() - (ST.rejoinAt || 0) > 3000) { ST.rejoinAt = Date.now(); stuSend({ type: 'bjoin', pid: ST.pid, name: ST.bname }); }
+    if (['boerse', 'markt', 'zaun'].includes(ns.mode) && ns.phase === 'lobby' || ns.mode === 'boerse' || ns.mode === 'zaun' || ns.mode === 'wall') if (ST.pid && ST.bname && !known && Date.now() - (ST.rejoinAt || 0) > 3000) { ST.rejoinAt = Date.now(); stuSend({ type: 'bjoin', pid: ST.pid, name: ST.bname }); }
     if (ST.team !== null && ns.teams && ST.team >= ns.teams.length) ST.team = null;
     const ae = document.activeElement; const newAsk = ns.ask && ns.ask.id;
-    if (ae && ae.tagName === 'INPUT' && oldAsk === newAsk) return;
+    if (ae && ae.tagName === 'INPUT' && oldAsk === newAsk && !(['boerse', 'markt', 'zaun', 'wall'].includes(ns.mode) && ae.id === 'bxname' && ST.pid)) return;
     if (oldAsk !== newAsk) { ST.draft = {}; }
     stuRender();
   });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && ST.cl && !ST.cl.connected) ST.cl.reconnect(); });
 }
-function stuSend(obj) { if (!ST.cl || !ST.cl.connected) return false; ST.cl.publish(topicOf(ST.code, 'up'), JSON.stringify({ ...obj, dev: ST.dev, team: ST.team }), { qos: 1 }); return true; }
+function stuSend(obj) { if (single()) { netIn({ ...obj, dev: 'local', team: 0 }); return true; } if (!ST.cl || !ST.cl.connected) return false; ST.cl.publish(topicOf(ST.code, 'up'), JSON.stringify({ ...obj, dev: ST.dev, team: ST.team }), { qos: 1 }); return true; }
 function stuJoin() { if (ST.team !== null) stuSend({ type: 'join' }); }
 function stuTeam(i) { ST.team = i; lsSet('tp_team_' + ST.code, String(i)); stuJoin(); stuRender(); }
 function stuSubmit(v) {
@@ -4325,15 +5656,22 @@ function stuSubmit(v) {
 function stuToast(t) { const d = document.createElement('div'); d.className = 'stoast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2500); }
 
 function stuRender() {
+  if (single()) { render(); return; }
   const s = ST.state; let h = '';
   const st = ST.status === 'on' ? '' : `<div class="sstat">${ST.status === 'fail' ? '🔴 Keine Verbindung' : '⏳ Verbinde …'}</div>`;
   if (!ST.code) h = `<div class="sbig">Kein Raum-Code im Link.</div>`;
-  else if (!s) h = `<div class="sbig">😈<br>Verbinde mit der Show <b>${esc(ST.code)}</b> …</div>`;
+  else if (!s) h = `<div class="sbig">😈<br>Verbinde mit der Show <b>${esc(ST.code)}</b> …</div>${ST.slow ? `<p class="muted" style="text-align:center">Das dauert ungewöhnlich lange. Ist das Gerät am Whiteboard verbunden (🟢)? Tipp: Am Handy WLAN aus- und mobile Daten einschalten, dann neu laden.</p>` : ''}`;
   else if (s.closed) h = `<div class="sbig">Die Show ist beendet. Danke fürs Mitspielen! 😈</div>`;
+  else if (s.mode === 'boerse') h = stuBoerse(s);
+  else if (s.mode === 'markt') h = stuMarkt(s);
+  else if (s.mode === 'zaun') h = stuZaun(s);
+  else if (s.mode === 'wall') h = stuWall(s);
+  else if (s.solo && !(ST.pid && s.pmap && s.pmap[ST.pid] !== undefined)) h = stuJoinHTML('😈 Teufelsplan');
+  else if (s.solo && (ST.team = s.pmap[ST.pid], false)) h = '';
   else if (ST.team === null) h = `<h2>Welches Team seid ihr?</h2><div class="steams">${s.teams.map((t, i) => `<button style="--tc:${t.c}" onclick="stuTeam(${i})">${esc(t.n)}</button>`).join('')}</div>`;
   else {
     const t = s.teams[ST.team];
-    const head = `<div class="shead" style="--tc:${t.c}"><span>Team <b>${esc(t.n)}</b></span><button onclick="ST.team=null;stuRender()">wechseln</button></div>`;
+    const head = s.solo ? `<div class="shead" style="--tc:${t.c}"><span>👤 <b>${esc(t.n)}</b></span></div>` : `<div class="shead" style="--tc:${t.c}"><span>Team <b>${esc(t.n)}</b></span><button onclick="ST.team=null;stuRender()">wechseln</button></div>`;
     const fb = s.fb && s.fb[ST.team];
     h = head + (s.game ? `<div class="sgame">${esc(s.game)}</div>` : '') + (fb ? `<div class="sfb">${esc(fb)}</div>` : '') + stuAsk(s) + stuHist(s);
   }
@@ -4376,6 +5714,11 @@ function stuAsk(s) {
     return prompt + `<div class="skeys four">${Array.from({ length: a.max }, (_, k) => k + 1).map(n => `<button class="${sel.includes(n) ? 'on' : ''}" onclick="stuPick(${n},${a.n})">${n}</button>`).join('')}</div>
       <button class="sbtn" onclick="stuSubmit(ST.draft.sel)" ${sel.length === a.n ? '' : 'disabled'}>Abgeben (${sel.length}/${a.n})</button>`;
   }
+  if (a.kind === 'zaun') {
+    if (ST.zKey !== a.id) { ST.zKey = a.id; ST.zE = zEmpty(a.R, a.C); ST.zMsg = ''; }
+    return prompt + `<div style="touch-action:manipulation">${zSVG(a, ST.zE, { s: 60, id: 'zboard', style: 'width:100%', color: true })}</div>${ST.zMsg ? `<div class="sfb bad">${esc(ST.zMsg)}</div>` : ''}
+      <div class="srow"><button class="sbtn ghost" onclick="ST.zE=zEmpty(${a.R},${a.C});ST.zMsg='';stuRender()">🗑 Alles löschen</button><button class="sbtn" onclick="stuZSubmit()">Abgeben</button></div>`;
+  }
   if (a.kind === 'riddles') {
     const solved = (s.extra && s.extra.solved) || {};
     const mine = ST.sent[a.id + '_list'] || {};
@@ -4392,7 +5735,7 @@ function stuHist(s) {
   const a = s.ask; if (!a || !a.hist || !a.hist.length) return '';
   return `<div class="shist"><div class="muted">Bisherige Tipps</div>${a.hist.slice().reverse().map(h => `<div style="--tc:${h.c}"><span>${esc(h.t)}</span><b>${esc(h.g)}</b><span><span style="color:var(--ok)">${'●'.repeat(h.b)}</span><span style="color:var(--gold)">${'○'.repeat(h.w)}</span>${!h.b && !h.w ? '–' : ''}</span></div>`).join('')}</div>`;
 }
-function stuFmt(v, a) { if (a.kind === 'choice') { const o = a.opts.find(o => o.v === v); return o ? o.l : v; } return fmtV(v); }
+function stuFmt(v, a) { if (a.kind === 'zaun') return '🔗 euer Zaun'; if (a.kind === 'choice') { const o = a.opts.find(o => o.v === v); return o ? o.l : v; } return fmtV(v); }
 function stuKey(k) { let v = ST.draft.v || ''; if (k === 'del') v = v.slice(0, -1); else if (k === '-') v = v.startsWith('-') ? v.slice(1) : '-' + v; else if (v.replace('-', '').length < 6) v += k; ST.draft.v = v; stuRender(); }
 function stuNum() { const a = ST.state.ask; const n = Number(ST.draft.v); if (!isFinite(n)) return; if ((a.min !== undefined && n < a.min) || (a.max !== undefined && n > a.max)) { stuToast(`Bitte eine Zahl von ${a.min} bis ${a.max}`); return; } stuSubmit(n); }
 function stuText() { const v = (ST.draft.v || '').trim(); if (v) stuSubmit(v); }
@@ -4404,7 +5747,7 @@ function stuRid(n) {
   const a = ST.state.ask; const v = ((ST.draft.r || {})[n] || '').trim(); if (!v) return;
   if (!stuSend({ type: 'sub', ask: a.id, v: { n, a: v } })) { stuToast('Keine Verbindung!'); return; }
   const L = ST.sent[a.id + '_list'] = ST.sent[a.id + '_list'] || {}; L[n] = v; if (ST.draft.r) delete ST.draft.r[n];
-  stuToast('Abgegeben! Die Lehrkraft prüft …'); stuRender();
+  stuToast(single() ? 'Abgegeben!' : 'Abgegeben! Die Lehrkraft prüft …'); stuRender();
 }
 
 boot();
