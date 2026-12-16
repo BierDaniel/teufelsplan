@@ -428,6 +428,43 @@ body.stu #top,body.stu #timer{display:none!important}
 .warrows .wmid{display:flex;align-items:center;justify-content:center;font-size:1.5rem}
 body.stu .wchips{gap:.1rem;margin-top:.2rem}body.stu .wchip{padding:.05rem .5rem;font-size:.95rem}
 body.stu .warrows button{font-size:1.3rem}
+.mkdeck{display:flex;flex-wrap:wrap;gap:.25rem;align-items:center;margin:.3rem 0;font-size:.9rem}.mkdeck span[style]{border:1.5px solid var(--kc);border-radius:7px;padding:0 .3rem;font-weight:800;color:#fff}
+
+/* Flaggen */
+.flag{display:block;width:100%;aspect-ratio:3/2;height:auto;border-radius:3px}
+.fgrid{display:grid;gap:.6rem}
+.fcell{position:relative;background:#211c33;border:3px solid transparent;border-radius:10px;padding:.45rem .45rem .35rem;color:#fff;font:inherit}
+.fcell .fn{position:absolute;top:-.45rem;left:-.45rem;background:#111;border:2px solid var(--line);border-radius:999px;min-width:1.7rem;height:1.7rem;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9rem;z-index:1}
+.fcell.hit{border-color:#34d399;background:#123b2c}.fcell.miss{opacity:.35}
+.fcell .fname{display:block;font-size:.75rem;text-align:center;margin-top:.15rem}
+.fcell .fwho{position:absolute;bottom:-.4rem;right:.2rem;display:flex;gap:2px}.fcell .fwho i{width:.75rem;height:.75rem;border-radius:50%;border:1.5px solid #fff}
+.fgrid.sm{gap:.45rem}.fgrid.sm .fcell{padding:.3rem}.fgrid.sm .fcell .fn{min-width:1.35rem;height:1.35rem;font-size:.75rem;top:-.35rem;left:-.35rem}
+.fgrid.sm .fcell.on{border-color:var(--gold);background:#3b3215}
+.flagstage{display:flex;flex-direction:column;align-items:center;gap:1rem;padding:2rem}
+.flagbig{width:min(70vw,34rem);aspect-ratio:3/2;animation:fpop .15s ease-out}
+@keyframes fpop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.flagprog{font-size:1.3rem;text-align:center}.flagprog .dots{display:flex;gap:.35rem;justify-content:center;margin-top:.5rem}.flagprog .dots i{width:.8rem;height:.8rem;border-radius:50%;background:#3a3350}.flagprog .dots i.on{background:var(--gold)}
+.fseq{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.fstep{display:flex;gap:.25rem;flex-wrap:wrap}.fstep button{min-width:2.2rem;padding:.3rem;border-radius:8px;border:2px solid var(--line);background:var(--panel);color:#fff;font-weight:800}.fstep button.on{background:var(--gold);color:#111;border-color:var(--gold)}
+/* Symmetrie */
+.sypieces{display:flex;flex-wrap:wrap;gap:2.5rem;justify-content:center;align-items:center;padding:1.5rem}
+.sytrayrow{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:.4rem 0}
+.sytray{background:#211c33;border:3px solid var(--line);border-radius:12px;padding:.5rem;min-width:4rem;display:flex;align-items:center;justify-content:center}
+.sytray.on{border-color:var(--gold);background:#3b3215}
+.fgrid:not(.sm){max-width:min(100%,92vh);margin:0 auto}
+.fseq{justify-content:center}
+
+/* Schwarzmarkt-Notizblock */
+.mknotes{background:#191527;border:2px solid var(--line);border-radius:14px;padding:.6rem;margin:.6rem 0}
+.mknt{display:flex;gap:.5rem;align-items:baseline;margin-bottom:.3rem}.mknt .muted{font-size:.85rem;flex:1}.mknt button{background:none;border:1px solid var(--line);color:#fff;border-radius:8px;padding:.1rem .5rem}
+.mknsum{display:flex;gap:.8rem;font-weight:800;margin:.2rem 0 .4rem;font-size:.95rem}.mknsum .bad,.mknv.bad{color:#f87171}
+.mknrow{border-top:1px solid #2c2640}
+.mknhead{display:flex;width:100%;align-items:center;gap:.6rem;background:none;border:0;color:#fff;padding:.22rem .2rem;font:inherit;text-align:left}
+.mknc{border:2px solid var(--kc);border-radius:8px;padding:.05rem .45rem;font-weight:900;min-width:4.2rem}
+.mknv{flex:1;text-align:right;font-weight:700}
+.mknopts{display:flex;flex-wrap:wrap;gap:.3rem;padding:.2rem 0 .5rem}
+.mknopts button{border:2px solid var(--line);background:var(--panel);color:#fff;border-radius:9px;padding:.35rem .6rem;font-weight:700;font-size:.95rem}
+.mknopts button.on{background:var(--gold);color:#111;border-color:var(--gold)}
 
 </style>
 </head>
@@ -3033,6 +3070,8 @@ function sanitize(v, a) {
     if (a.kind === 'text' || a.kind === 'expr') { const s = String(v).trim().slice(0, 80); return s || undefined; }
     if (a.kind === 'code') { if (!Array.isArray(v) || v.length !== a.len) return; const d = v.map(Number); if (d.some(x => !(x >= a.lo && x <= a.hi))) return; if (!a.rep && new Set(d).size !== d.length) return; return d; }
     if (a.kind === 'pick') { if (!Array.isArray(v) || v.length !== a.n) return; const d = v.map(Number); if (d.some(x => !(x >= 1 && x <= a.max)) || new Set(d).size !== d.length) return; return d.sort((x, y) => x - y); }
+    if (a.kind === 'flags') { if (!Array.isArray(v) || !v.length || v.length > a.n) return; const d = v.map(Number); if (d.some(x => !(Number.isInteger(x) && x >= 1 && x <= a.items.length)) || new Set(d).size !== d.length) return; return d.sort((x, y) => x - y); }
+    if (a.kind === 'symm') { const s = String(v); return /^[0-7],\d{1,2},\d{1,2}(;[0-7],\d{1,2},\d{1,2})*$/.test(s) && s.length < 120 ? s : undefined; }
     if (a.kind === 'zaun') { const s = String(v); return /^[01]+\|[01]+$/.test(s) && s.length < 300 ? s : undefined; }
     if (a.kind === 'riddles') { const n = Number(v && v.n); if (!a.items.some(it => it.n === n)) return; const s = String(v.a || '').trim().slice(0, 80); return s ? { n, a: s } : undefined; }
   } catch (e) { }
@@ -4534,6 +4573,9 @@ const MK_TCOL = ['#ef4444', '#3b82f6', '#22c55e', '#a855f7', '#f97316'];
 let MX = null;
 
 function mkDeck(k) { const gems = MK_GEMS.slice(0, Math.min(11, k + 2)).map(([t, v]) => ({ k: t, v })); return shuffle([...gems, { k: 'X', v: -6 }, { k: 'X', v: -4 }]).map((c, i) => ({ ...c, id: i })); }
+const MK_ORD = { D: 0, G: 1, S: 2, B: 3, X: 4 };
+function mkDeckList(tb) { if (!tb.cards) return []; return [...Object.values(tb.cards), ...tb.buyers, tb.bin].map(c => ({ k: c.k, v: c.v })).sort((a, b) => MK_ORD[a.k] - MK_ORD[b.k] || b.v - a.v); }
+function mkDeckHTML(list) { return `<div class="mkdeck"><span class="muted">Im Spiel:</span>${list.map(c => `<span style="--kc:${MK_KIND[c.k].c}">${MK_KIND[c.k].e}${c.v}</span>`).join('')}</div>`; }
 const mkName = c => c ? `${MK_KIND[c.k].e} ${MK_KIND[c.k].n} ${c.v > 0 ? c.v : c.v}` : '?';
 function mkCardHTML(c, cls) {
   if (!c) return `<div class="mkc back ${cls || ''}"><span>?</span></div>`;
@@ -4635,7 +4677,7 @@ function marktIn(m) {
   }
 }
 function marktState() {
-  const tables = MX.tables.map(tb => ({ id: tb.id, c: MK_TCOL[tb.id % 5], seats: tb.seats.map(id => ({ id, n: MX.pl[id].n })), cur: mkCur(tb), step: tb.step, steps: tb.order ? tb.order.length : 0, left: tb.done || MX.phase !== 'play' ? 0 : Math.round(Math.max(0, (tb.deadline - Date.now()) / 1000)), log: tb.log.slice(0, 5), done: tb.done,
+  const tables = MX.tables.map(tb => ({ id: tb.id, c: MK_TCOL[tb.id % 5], seats: tb.seats.map(id => ({ id, n: MX.pl[id].n })), deck: mkDeckList(tb), cur: mkCur(tb), step: tb.step, steps: tb.order ? tb.order.length : 0, left: tb.done || MX.phase !== 'play' ? 0 : Math.round(Math.max(0, (tb.deadline - Date.now()) / 1000)), log: tb.log.slice(0, 5), done: tb.done,
     res: tb.res && (MX.phase === 'reveal' || MX.phase === 'end') ? { buyers: tb.buyers, bin: tb.bin, r: tb.res } : null }));
   const pl = {}; Object.entries(MX.pl).forEach(([id, p]) => pl[id] = { n: p.n, t: p.t, sc: p.sc || [] });
   const top = MX.phase === 'end' ? mkRanking() : null;
@@ -4660,7 +4702,7 @@ function marktPrivPub() {
 function mkRulesHTML() {
   return `<h2>💎 Edelstein-Schwarzmarkt</h2><div class="rules"><ul>
    <li>Ihr spielt an <b>Tischen mit 7–9 Personen</b>. Jede/r bekommt <b>eine geheime Karte</b> aufs Handy. In der Mitte liegen <b>3 Käuferkarten</b> und <b>1 Karte im Abfall</b> – alle verdeckt.</li>
-   <li>Karten: 💎 Diamant 5, 6 · 🟡 Gold 4, 5 · ⚪ Silber 2, 3, 4 · 🟤 Bronze 1, 1, 2, 2 · 💣 Bomben −6 und −4.</li>
+   <li>Karten (Tisch mit 9): 💎 Diamant 5, 6 · 🟡 Gold 4, 5 · ⚪ Silber 2, 3, 4 · 🟤 Bronze 1, 1, 2, 2 · 💣 Bomben −6 und −4. Bei 8 fehlt eine Bronze 1, bei 7 fehlen Bronze 1 und 2.</li><li><b>Es sind immer alle Karten im Spiel</b> (jede/r eine, 3 Käufer, 1 Abfall). Welche genau, steht bei jedem Tisch unter „Im Spiel“ – so könnt ihr logisch erschließen, wo was liegt.</li>
    <li>Eure Karte seht ihr nur am Anfang (15 s) und wenn ihr <b>am Zug</b> seid – merkt sie euch!</li>
    <li>Zwei Durchgänge pro Runde: erst reihum, dann rückwärts. Wer dran ist, <b>muss tauschen</b>: mit einer anderen Person, einem Käufer oder dem Abfall. <b>Wer eine Bombe hat, muss sie einer Person geben.</b></li>
    <li>Nimmt dir jemand deine Bombe ab, bekommst du sofort <b>+3</b>.</li>
@@ -4696,7 +4738,7 @@ function viewMarkt() {
       return `<div class="mks ${id === cur && MX.phase === 'play' ? 'cur' : ''}">${reveal ? mkCardHTML(r.c, 'sm') : mkCardHTML(null, 'sm')}<div class="mkn">${esc(MX.pl[id].n)}</div>${reveal ? `<div class="mkpts ${r.pts < 0 ? 'neg' : ''}">${r.pts > 0 ? '+' : ''}${r.pts}${r.bonus ? ` <small>(+${r.bonus} Bombe)</small>` : ''}</div>` : `<div class="mkpts muted">${mkRaw(id)} P.</div>`}</div>`; }).join('');
     const mid = `<div class="mkmid"><div><div class="muted">Käufer</div><div class="mkrow">${tb.buyers ? tb.buyers.map(c => mkCardHTML(reveal ? c : null, 'sm')).join('') : ''}</div></div><div><div class="muted">Abfall</div><div class="mkrow">${tb.bin ? mkCardHTML(reveal ? tb.bin : null, 'sm') : ''}</div></div></div>`;
     const status = MX.phase === 'deal' ? '👀 Karte ansehen …' : tb.done ? '✅ Runde fertig' : `Zug ${tb.step + 1}/${tb.order.length} · <b>${esc(MX.pl[cur].n)}</b> ist dran · <span id="mkt${tb.id}" class="mkclock">${Math.ceil(Math.max(0, (tb.deadline - Date.now()) / 1000))} s</span>`;
-    return `<div class="mkt" style="--tc:${MK_TCOL[tb.id % 5]}"><div class="mkth"><b>Tisch ${tb.id + 1}</b><span class="sp"></span><span>${status}</span></div>${mid}<div class="mkseats">${seats}</div><div class="log" style="max-height:5.5rem;margin-top:.4rem">${tb.log.slice(0, 4).map(l => `<div>${esc(l)}</div>`).join('')}</div></div>`;
+    return `<div class="mkt" style="--tc:${MK_TCOL[tb.id % 5]}"><div class="mkth"><b>Tisch ${tb.id + 1}</b><span class="sp"></span><span>${status}</span></div>${mkDeckHTML(mkDeckList(tb))}${mid}<div class="mkseats">${seats}</div><div class="log" style="max-height:5.5rem;margin-top:.4rem">${tb.log.slice(0, 4).map(l => `<div>${esc(l)}</div>`).join('')}</div></div>`;
   }).join('');
   let ctrl = '';
   if (MX.phase === 'deal') ctrl = `<div class="banner">👀 Alle schauen jetzt auf ihr Handy und merken sich ihre Karte! Noch <b id="mkdeal">${Math.ceil(Math.max(0, (MX.dealUntil - Date.now()) / 1000))}</b> s <span class="sp"></span><button class="btn" onclick="mkBeginPlay()">Los geht's ▶</button></div>`;
@@ -4726,18 +4768,19 @@ function stuMarkt(s) {
   if (s.phase === 'lobby' || me.t === undefined) return head + `<div class="sbig">⏳ Gleich werden die Tische gebildet …</div>`;
   const tb = s.tables[me.t]; const tcol = tb.c;
   const partner = P.partnerOf ? `<div class="sfb" style="text-align:left">🤝 Du bist der geheime Partner von <b>${esc(P.partnerOf)}</b>: Am Ende gilt für ${esc(P.partnerOf)}: eigene Punkte × <b>deine</b> Punkte. Dein eigenes Ergebnis hängt von <i>deinem</i> geheimen Partner ab – wer das ist, weißt du nicht.</div>` : '';
-  const tableInfo = `<div class="smt" style="--tc:${tcol}"><b>Tisch ${tb.id + 1}</b> · ${tb.seats.map(x => x.id === pid ? `<u>${esc(x.n)}</u>` : esc(x.n)).join(', ')}</div>`;
+  const tableInfo = `<div class="smt" style="--tc:${tcol}"><b>Tisch ${tb.id + 1}</b> · ${tb.seats.map(x => x.id === pid ? `<u>${esc(x.n)}</u>` : esc(x.n)).join(', ')}${tb.deck && tb.deck.length ? mkDeckHTML(tb.deck) : ''}</div>`;
   const mysc = (me.sc || []).reduce((a, b) => a + (b || 0), 0);
   const log = `<div class="shist"><div class="muted">Am Tisch</div>${tb.log.map(l => `<div style="--tc:${tcol};grid-template-columns:1fr">${esc(l)}</div>`).join('')}</div>`;
   if (s.phase === 'end') {
     const rk = s.top || []; const k = rk.findIndex(x => x.id === pid);
     return head + `<div class="sbig" style="padding:1.2rem">🏁 Spielende!<br>Platz <b>${k + 1}</b> von ${rk.length}</div><div class="sbxmoney"><div><span class="muted">Deine Punkte</span><b>${rk[k] ? rk[k].raw : mysc}</b></div><div><span class="muted">Endwertung</span><b class="gold">${rk[k] ? rk[k].fin : mysc}</b></div><div><span class="muted">Sieger</span><b>${esc(rk[0] ? rk[0].n : '')}</b></div></div>`;
   }
-  if (s.phase === 'deal') return head + tableInfo + `<div class="sprompt">👀 Merk dir deine Karte! (${s.dealLeft} s)</div><div class="mkbig">${mkCardHTML(P.card, 'xl')}</div>${partner}`;
+  const notes = stuMkNotes(s, tb, P);
+  if (s.phase === 'deal') return head + tableInfo + `<div class="sprompt">👀 Merk dir deine Karte! (${s.dealLeft} s)</div><div class="mkbig">${mkCardHTML(P.card, 'xl')}</div>${partner}${notes}`;
   if (s.phase === 'reveal') {
     const r = tb.res && tb.res.r[pid];
     return head + tableInfo + `<div class="sprompt">Aufgedeckt!</div>${r ? `<div class="mkbig">${mkCardHTML(r.c, 'xl')}</div><div class="sdone">Diese Runde: <div class="sval">${r.pts > 0 ? '+' : ''}${r.pts}</div>${r.bonus ? `(davon +${r.bonus} Bombenbonus)` : ''}<div>Gesamt: <b>${mysc}</b></div></div>` : ''}
-      ${tb.res ? `<div class="muted" style="text-align:center">Käufer: ${tb.res.buyers.map(mkName).join(' · ')}<br>Abfall: ${mkName(tb.res.bin)}</div>` : ''}${partner}`;
+      ${tb.res ? `<div class="muted" style="text-align:center">Käufer: ${tb.res.buyers.map(mkName).join(' · ')}<br>Abfall: ${mkName(tb.res.bin)}</div>` : ''}${partner}${notes}`;
   }
   // Spielphase
   if (P.myturn && !s.paused) {
@@ -4749,14 +4792,53 @@ function stuMarkt(s) {
       <div class="schoice mkch">${others.map(o => `<button style="--tc:${tcol}" onclick="stuMkSwap('p:${o.id}')">${esc(o.n)}</button>`).join('')}</div>
       ${!P.bomb ? `<div class="schoice mkch two">${[0, 1, 2].map(i => `<button style="--tc:#f2c14e" onclick="stuMkSwap('b${i}')">Käufer ${i + 1}</button>`).join('')}<button style="--tc:#888" onclick="stuMkSwap('bin')">Abfall</button></div>` : ''}
       ${!P.spyUsed ? (ST2 ? `<div class="schoice mkch two">${['b0', 'b1', 'b2', 'bin'].map(sl => `<button style="--tc:#a855f7" onclick="stuMkSpy('${sl}')">🔍 ${sl === 'bin' ? 'Abfall' : 'Käufer ' + (+sl[1] + 1)}</button>`).join('')}</div>` : `<button class="sbtn ghost" onclick="ST.mkSpyPick=true;stuRender()">🔍 Spion einsetzen (1× pro Spiel)</button>`) : ''}
-      ${log}`;
+      ${notes}${log}`;
   }
   const curName = tb.cur ? (tb.seats.find(x => x.id === tb.cur) || {}).n : '';
   return head + tableInfo + `<div class="sprompt">${s.paused ? '⏸ Pause' : tb.done ? '✅ Euer Tisch ist fertig – warte auf die anderen.' : `${esc(curName || '')} ist dran …`}</div>
     <div class="mkbig">${mkCardHTML(null, 'xl')}</div><p class="muted" style="text-align:center">Deine Karte ist verdeckt – du siehst sie erst wieder, wenn du dran bist.</p>
-    <div class="sbxmoney"><div><span class="muted">Deine Punkte</span><b>${mysc}</b></div><div><span class="muted">Zug</span><b>${tb.step + 1}/${tb.steps}</b></div><div><span class="muted">Runde</span><b>${s.round}/${s.rounds}</b></div></div>${partner}${log}`;
+    <div class="sbxmoney"><div><span class="muted">Deine Punkte</span><b>${mysc}</b></div><div><span class="muted">Zug</span><b>${tb.step + 1}/${tb.steps}</b></div><div><span class="muted">Runde</span><b>${s.round}/${s.rounds}</b></div></div>${notes}${partner}${log}`;
 }
-function stuMkSwap(t) { if (!stuSend({ type: 'mswap', pid: ST.pid, target: t })) { stuToast('Keine Verbindung!'); return; } ST.mkSpyPick = false; if (navigator.vibrate) try { navigator.vibrate(40); } catch (e) { } stuToast('Getauscht!'); }
+/* ---- Notizblock (nur auf dem eigenen Handy gespeichert) ---- */
+function mkNoteKey(s, tb) { return 'tp_mkn_' + ST.code + '_' + s.round + '_' + tb.id; }
+function mkNotesGet(s, tb) {
+  const key = mkNoteKey(s, tb); if (ST.mkN && ST.mkN.key === key) return ST.mkN;
+  let d = null; try { d = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { }
+  ST.mkN = d && d.key === key ? d : { key, loc: {}, sure: {} }; return ST.mkN;
+}
+function mkNotesSave() { try { localStorage.setItem(ST.mkN.key, JSON.stringify(ST.mkN)); } catch (e) { } }
+function mkNoteMine(N, deck, card) { // eigene Karte eintragen, wenn ich sie sehe
+  if (!card || !deck) return; const cur = Object.keys(N.loc).find(i => N.loc[i] === 'me');
+  if (cur !== undefined && deck[cur] && deck[cur].k === card.k && deck[cur].v === card.v) return;
+  const i = deck.findIndex((c, k) => c.k === card.k && c.v === card.v && N.loc[k] !== 'me'); if (i < 0) return;
+  if (cur !== undefined) { delete N.loc[cur]; delete N.sure[cur]; }
+  N.loc[i] = 'me'; N.sure[i] = true; mkNotesSave();
+}
+function stuMkNotes(s, tb, P) {
+  if (!tb.deck || !tb.deck.length) return '';
+  const N = mkNotesGet(s, tb); if (P && P.card && (s.phase === 'deal' || P.myturn)) mkNoteMine(N, tb.deck, P.card);
+  ST.mkTb = tb;
+  if (!ST.mkNoteShow) return `<button class="sbtn ghost" onclick="ST.mkNoteShow=true;stuRender()">📝 Notizblock öffnen</button>`;
+  const seats = tb.seats; const nm = v => v === 'me' ? '🙋 ich' : v === 'b' ? '🛒 Käufer' : v === 'x' ? '🗑 Abfall' : v ? ((seats.find(x => x.id === v) || {}).n || '?') : '❓';
+  const cnt = {}; Object.values(N.loc).forEach(v => { if (v) cnt[v] = (cnt[v] || 0) + 1; });
+  const over = v => v && (v === 'b' ? cnt[v] > 3 : cnt[v] > 1);
+  const rows = tb.deck.map((c, i) => {
+    const v = N.loc[i] || ''; const K = MK_KIND[c.k]; const open = ST.mkNoteOpen === i;
+    const opts = ['', 'me', ...seats.filter(x => x.id !== ST.pid).map(x => x.id), 'b', 'x'];
+    return `<div class="mknrow ${open ? 'open' : ''}"><button class="mknhead" onclick="ST.mkNoteOpen=ST.mkNoteOpen===${i}?null:${i};stuRender()"><span class="mknc" style="--kc:${K.c}">${K.e} ${c.v}</span><span class="mknv ${v ? '' : 'muted'} ${over(v) ? 'bad' : ''}">${esc(nm(v))}${N.sure[i] ? ' ✓' : v ? ' ?' : ''}</span></button>
+      ${open ? `<div class="mknopts">${opts.map(o => `<button class="${o === v ? 'on' : ''}" onclick="mkNoteSet(${i},'${o}')">${esc(nm(o))}</button>`).join('')}<button class="${N.sure[i] ? 'on' : ''}" onclick="mkNoteSure(${i})">✓ sicher</button></div>` : ''}</div>`;
+  }).join('');
+  const sum = `<div class="mknsum"><span class="${cnt.b > 3 ? 'bad' : ''}">🛒 ${cnt.b || 0}/3</span><span class="${cnt.x > 1 ? 'bad' : ''}">🗑 ${cnt.x || 0}/1</span><span>❓ ${tb.deck.length - Object.values(N.loc).filter(Boolean).length}</span></div>`;
+  return `<div class="mknotes"><div class="mknt"><b>📝 Mein Notizblock</b><span class="muted">wo liegt welche Karte?</span><button onclick="ST.mkNoteShow=false;stuRender()">zu</button></div>${sum}${rows}
+    <div class="muted" style="font-size:.8rem;margin-top:.3rem">Nur du siehst das. ✓ = sicher, ? = vermutet. Deine eigene Karte und wohin du sie gibst, trägt die App selbst ein.</div></div>`;
+}
+function mkNoteSet(i, v) { const N = ST.mkN; if (!N) return; if (v) N.loc[i] = v; else { delete N.loc[i]; delete N.sure[i]; } if (v !== 'me' && N.sure[i] && v === '') delete N.sure[i]; ST.mkNoteOpen = null; mkNotesSave(); stuRender(); }
+function mkNoteSure(i) { const N = ST.mkN; if (!N) return; N.sure[i] = !N.sure[i]; mkNotesSave(); stuRender(); }
+function mkNoteAfterSwap(t) { // meine bisherige Karte ist jetzt beim Tauschpartner
+  const N = ST.mkN; if (!N) return; const i = Object.keys(N.loc).find(k => N.loc[k] === 'me'); if (i === undefined) return;
+  N.loc[i] = t.startsWith('p:') ? t.slice(2) : t === 'bin' ? 'x' : 'b'; N.sure[i] = true; mkNotesSave();
+}
+function stuMkSwap(t) { mkNoteAfterSwap(t); if (!stuSend({ type: 'mswap', pid: ST.pid, target: t })) { stuToast('Keine Verbindung!'); return; } ST.mkSpyPick = false; if (navigator.vibrate) try { navigator.vibrate(40); } catch (e) { } stuToast('Getauscht!'); }
 function stuMkSpy(sl) { stuSend({ type: 'mspy', pid: ST.pid, slot: sl }); ST.mkSpyPick = false; stuRender(); }
 
 /* ================= Kleines Spiel: Teufelszaun (Rätsel-Rennen am Handy) ================= */
@@ -4986,6 +5068,256 @@ regGame({
   }
 });
 function zqTime(p) { return { 3: 120, 4: 180, 5: 240, 6: 330 }[p.R] || 240; }
+
+/* ================= Exil-Spiele aus Staffel 3: Flaggen-Gedächtnis & Symmetrie-Puzzle ================= */
+
+/* ---------- Flaggen ---------- */
+// Typen: v = senkrechte Streifen, h = waagrechte Streifen (optional Gewichte), n = nordisches Kreuz, d = Scheibe, sonst Sonderform
+const FLAGS = {
+  FR: ['Frankreich', 'v', ['#0055A4', '#fff', '#EF4135']], IT: ['Italien', 'v', ['#009246', '#fff', '#CE2B37']], IE: ['Irland', 'v', ['#169B62', '#fff', '#FF883E']],
+  CI: ['Elfenbeinküste', 'v', ['#F77F00', '#fff', '#009E60']], BE: ['Belgien', 'v', ['#111', '#FDDA24', '#EF3340']], RO: ['Rumänien', 'v', ['#002B7F', '#FCD116', '#CE1126']],
+  TD: ['Tschad', 'v', ['#002664', '#FECB00', '#C60C30']], ML: ['Mali', 'v', ['#14B53A', '#FCD116', '#CE1126']], GN: ['Guinea', 'v', ['#CE1126', '#FCD116', '#009460']],
+  NG: ['Nigeria', 'v', ['#008751', '#fff', '#008751']], PE: ['Peru', 'v', ['#D91023', '#fff', '#D91023']],
+  DE: ['Deutschland', 'h', ['#111', '#DD0000', '#FFCE00']], NL: ['Niederlande', 'h', ['#AE1C28', '#fff', '#21468B']], LU: ['Luxemburg', 'h', ['#EA141D', '#fff', '#51ADDA']],
+  RU: ['Russland', 'h', ['#fff', '#0039A6', '#D52B1E']], BG: ['Bulgarien', 'h', ['#fff', '#00966E', '#D62612']], HU: ['Ungarn', 'h', ['#CE2939', '#fff', '#477050']],
+  EE: ['Estland', 'h', ['#0072CE', '#111', '#fff']], LT: ['Litauen', 'h', ['#FDB913', '#006A44', '#C1272D']], AT: ['Österreich', 'h', ['#ED2939', '#fff', '#ED2939']],
+  AM: ['Armenien', 'h', ['#D90012', '#0033A0', '#F2A800']], GA: ['Gabun', 'h', ['#009E60', '#FCD116', '#3A75C4']], SL: ['Sierra Leone', 'h', ['#1EB53A', '#fff', '#0072C6']],
+  YE: ['Jemen', 'h', ['#CE1126', '#fff', '#111']], BO: ['Bolivien', 'h', ['#D52B1E', '#F9E300', '#007934']], LV: ['Lettland', 'h', ['#9E3039', '#fff', '#9E3039'], [2, 1, 2]],
+  CO: ['Kolumbien', 'h', ['#FCD116', '#003893', '#CE1126'], [2, 1, 1]], TH: ['Thailand', 'h', ['#A51931', '#F4F5F8', '#2D2A4A', '#F4F5F8', '#A51931'], [1, 1, 2, 1, 1]],
+  CR: ['Costa Rica', 'h', ['#002B7F', '#fff', '#CE1126', '#fff', '#002B7F'], [1, 1, 2, 1, 1]], PL: ['Polen', 'h', ['#fff', '#DC143C']], ID: ['Indonesien', 'h', ['#CE1126', '#fff']],
+  UA: ['Ukraine', 'h', ['#0057B7', '#FFD700']], DK: ['Dänemark', 'n', ['#C8102E', '#fff']], SE: ['Schweden', 'n', ['#006AA7', '#FECC00']], FI: ['Finnland', 'n', ['#fff', '#002F6C']],
+  NO: ['Norwegen', 'n', ['#BA0C2F', '#fff', '#00205B']], IS: ['Island', 'n', ['#02529C', '#fff', '#DC1E35']], JP: ['Japan', 'd', ['#fff', '#BC002D'], .5],
+  BD: ['Bangladesch', 'd', ['#006A4E', '#F42A41'], .45], PW: ['Palau', 'd', ['#4AADD6', '#FFDE00'], .44], CH: ['Schweiz', 'ch', ['#DA291C', '#fff']],
+  CZ: ['Tschechien', 'cz', ['#fff', '#D7141A', '#11457E']], BJ: ['Benin', 'bj', ['#008751', '#FCD116', '#E8112D']], MG: ['Madagaskar', 'mg', ['#fff', '#FC3D32', '#007E3A']],
+  AE: ['Ver. Arab. Emirate', 'ae', ['#00732F', '#fff', '#111', '#FF0000']], GR: ['Griechenland', 'gr', ['#0D5EAF', '#fff']], JM: ['Jamaika', 'jm', ['#009B3A', '#111', '#FED100']]
+};
+const FLAG_LOOK = [['IE', 'CI', 'IT', 'NG'], ['RO', 'TD', 'BE', 'ML'], ['ML', 'GN', 'BO', 'LT'], ['NL', 'LU', 'RU', 'FR'], ['ID', 'PL', 'AT'], ['DK', 'NO', 'IS', 'FI', 'SE', 'CH'],
+  ['JP', 'BD', 'PW'], ['AT', 'LV', 'PE', 'YE'], ['HU', 'BG', 'IT'], ['DE', 'BE', 'EE', 'YE'], ['TH', 'CR', 'NL'], ['GA', 'SL', 'LT', 'BO'], ['AM', 'CO', 'LT'], ['CZ', 'PL'], ['MG', 'BJ', 'AE', 'HU'], ['UA', 'SE']];
+function flagSVG(code, style) {
+  const f = FLAGS[code]; if (!f) return ''; const [, t, c, x] = f; const W = 30, H = 20; let o = '';
+  const R = (a, b, w, h, col) => `<rect x="${a}" y="${b}" width="${w}" height="${h}" fill="${col}"/>`;
+  if (t === 'v' || t === 'h') { const w = x || c.map(() => 1), tot = w.reduce((a, b) => a + b, 0); let p = 0; c.forEach((col, i) => { const L = (t === 'v' ? W : H) * w[i] / tot; o += t === 'v' ? R(p, 0, L + .05, H, col) : R(0, p, W, L + .05, col); p += L; }); }
+  else if (t === 'n') { o += R(0, 0, W, H, c[0]); if (c[2]) { o += R(8, 0, 5, H, c[1]) + R(0, 7.5, W, 5, c[1]) + R(9.25, 0, 2.5, H, c[2]) + R(0, 8.75, W, 2.5, c[2]); } else o += R(8.5, 0, 3.5, H, c[1]) + R(0, 8.25, W, 3.5, c[1]); }
+  else if (t === 'd') o += R(0, 0, W, H, c[0]) + `<circle cx="${W * x}" cy="10" r="6" fill="${c[1]}"/>`;
+  else if (t === 'ch') o += R(0, 0, W, H, c[0]) + R(13, 4, 4, 12, c[1]) + R(9, 8, 12, 4, c[1]);
+  else if (t === 'cz') o += R(0, 0, W, 10, c[0]) + R(0, 10, W, 10, c[1]) + `<polygon points="0,0 15,10 0,20" fill="${c[2]}"/>`;
+  else if (t === 'bj') o += R(0, 0, W, 10, c[1]) + R(0, 10, W, 10, c[2]) + R(0, 0, 12, H, c[0]);
+  else if (t === 'mg') o += R(0, 0, W, 10, c[1]) + R(0, 10, W, 10, c[2]) + R(0, 0, 10, H, c[0]);
+  else if (t === 'ae') o += R(0, 0, W, 6.7, c[0]) + R(0, 6.65, W, 6.7, c[1]) + R(0, 13.3, W, 6.7, c[2]) + R(0, 0, 7.5, H, c[3]);
+  else if (t === 'gr') { for (let i = 0; i < 9; i++) o += R(0, i * H / 9, W, H / 9 + .05, i % 2 ? c[1] : c[0]); o += R(0, 0, 11.1, 11.1, c[0]) + R(4.45, 0, 2.2, 11.1, c[1]) + R(0, 4.45, 11.1, 2.2, c[1]); }
+  else if (t === 'jm') o += R(0, 0, W, H, c[0]) + `<polygon points="0,0 15,10 0,20" fill="${c[1]}"/><polygon points="30,0 15,10 30,20" fill="${c[1]}"/><line x1="0" y1="0" x2="30" y2="20" stroke="${c[2]}" stroke-width="3"/><line x1="30" y1="0" x2="0" y2="20" stroke="${c[2]}" stroke-width="3"/>`;
+  return `<svg viewBox="0 0 30 20" class="flag" style="${style || ''}" preserveAspectRatio="none">${o}<rect x=".15" y=".15" width="29.7" height="19.7" fill="none" stroke="#0005" stroke-width=".3"/></svg>`;
+}
+function flagCfg() { return { 1: { k: 8, dur: 1500, board: 16, pick: 4, cols: 4 }, 2: { k: 10, dur: 1200, board: 20, pick: 5, cols: 5 }, 3: { k: 10, dur: 1000, board: 25, pick: 5, cols: 5 } }[lv()]; }
+function flagRound(cfg, used) {
+  const all = Object.keys(FLAGS); let pool = all.filter(c => !used.includes(c)); if (pool.length < cfg.k + 4) pool = all;
+  const targets = shuffle(pool).slice(0, cfg.k); const board = new Set(targets);
+  // Verwechslungsgefahr: zu jeder Zielflagge möglichst eine ähnliche dazu
+  shuffle(targets).forEach(t => { if (board.size >= cfg.board) return; const grp = FLAG_LOOK.filter(g => g.includes(t)).flat().filter(x => !board.has(x)); if (grp.length) board.add(pick(grp)); });
+  shuffle(all).forEach(x => { if (board.size < cfg.board) board.add(x); });
+  return { targets, board: shuffle([...board]) };
+}
+function flagGridHTML(g, opts) {
+  opts = opts || {}; const cfg = g.cfg;
+  return `<div class="fgrid" style="grid-template-columns:repeat(${cfg.cols},1fr)">${g.board.map((code, i) => {
+    const hit = opts.reveal && g.targets.includes(code); const cls = opts.reveal ? (hit ? 'hit' : 'miss') : '';
+    const who = opts.who ? opts.who[i + 1] || [] : [];
+    return `<div class="fcell ${cls}"><span class="fn">${i + 1}</span>${flagSVG(code)}${opts.reveal ? `<span class="fname">${FLAGS[code][0]}</span>` : ''}${who.length ? `<span class="fwho">${who.map(t => `<i style="background:${tcol(t)}"></i>`).join('')}</span>` : ''}</div>`;
+  }).join('')}</div>`;
+}
+regGame({
+  id: 'flags', solo: true, single: true, panel: true, name: 'Flaggen-Gedächtnis', icon: '🚩', minutes: 10, levels: [1, 2, 3], needs: [],
+  short: 'Flaggen blitzen auf – welche davon findet ihr auf der Tafel wieder?',
+  material: () => how('Zettel & Stift', 'ein Handy pro Team'),
+  rules: () => { const c = flagCfg(); return `<ul>
+    <li><b>${c.k} Flaggen</b> blitzen nacheinander auf – je ${c.dur / 1000} s, und das Ganze <b>dreimal</b> in derselben Reihenfolge. Nicht mitschreiben, nur merken!</li>
+    <li>Danach erscheinen <b>${c.board} nummerierte Flaggen</b>. Alle ${c.k} gesuchten sind dabei – aber auch viele, die ihnen <b>zum Verwechseln ähnlich</b> sehen.</li>
+    <li>${how(`Schreibt in 60 s <b>bis zu ${c.pick} Nummern</b> auf, die ihr wiedererkennt.`, `Tippt in 60 s <b>bis zu ${c.pick} Flaggen</b> auf dem Handy an und gebt ab.`)}</li>
+    <li>Jede richtige Flagge: <b>+1 ${GEM}</b>. Falsche kosten nichts. 3 Runden.</li></ul>
+    <div class="example">${['IE', 'CI', 'IT'].map(x => flagSVG(x, 'width:4.5rem')).join('')}<div class="txt">Aufgepasst: Irland, Elfenbeinküste und Italien sehen sich sehr ähnlich!</div></div>`; },
+  init: () => ({ i: 0, n: 3, used: [] }),
+  progress: g => `Runde ${g.i + 1} von ${g.n}`,
+  start(g) { this.actions.load(g); },
+  view(g) {
+    const cfg = g.cfg; const pm = phoneMode();
+    if (g.ph === 'ready') return `<div class="card center flagready"><h2>🚩 Runde ${g.i + 1}</h2><p style="font-size:1.4rem">Gleich blitzen <b>${cfg.k} Flaggen</b> auf – je ${cfg.dur / 1000} s, dreimal hintereinander.<br>Nur merken, nichts aufschreiben${pm && !single() ? ', Handys weg' : ''}!</p><button class="btn primary big" onclick="act('go')">▶ Los geht's</button></div>`;
+    if (g.ph === 'flash') {
+      const pass = Math.floor(g.fi / cfg.k) + 1, j = g.fi % cfg.k;
+      return `<div class="card center flagstage">${g.fi >= 0 ? `<div class="flagbig" key="${g.fi}">${flagSVG(g.targets[j])}</div>` : '<div class="flagbig"></div>'}<div class="flagprog">Durchgang <b>${Math.max(1, pass)}/3</b> · Flagge ${j + 1}/${cfg.k}<div class="dots">${g.targets.map((_, k) => `<i class="${k <= j && g.fi >= 0 ? 'on' : ''}"></i>`).join('')}</div></div></div>`;
+    }
+    if (g.ph === 'gap') return `<div class="card center flagstage"><div class="flagbig" style="display:flex;align-items:center;justify-content:center;font-size:4rem">⏳</div><div class="flagprog">Gleich kommt die Tafel …</div></div>`;
+    if (g.ph === 'pick') {
+      if (single()) return `<div class="card"><p>Welche ${cfg.k} Flaggen hast du gesehen? Tippe rechts bis zu ${cfg.pick} an und gib ab.</p><div class="row"><button class="btn" onclick="act('reveal')">Auflösen</button></div></div>`;
+      return `<div class="play"><div class="card">${flagGridHTML(g)}</div><div class="side"><div class="card"><p>${how(`Schreibt bis zu <b>${cfg.pick} Nummern</b> auf!`, `Tippt bis zu <b>${cfg.pick} Flaggen</b> auf dem Handy an.`)}</p>${subsHTML(g.ask)}<div class="row">${timerBtn(60, 'Zeit neu')}</div></div><button class="btn primary big" onclick="act('reveal')">Auflösen</button></div></div>`;
+    }
+    // reveal
+    const s = g.ask ? subs(g.ask) : {}; const who = {};
+    Object.entries(s).forEach(([t, r]) => (r.v || []).forEach(n => (who[n] = who[n] || []).push(Number(t))));
+    const seq = `<div class="fseq">${g.targets.map(c => flagSVG(c, 'width:3.6rem')).join('')}</div>`;
+    let side;
+    if (pm) side = `<div class="card"><h3>Treffer</h3>${S.teams.map((t, i) => { const r = s[i]; const h = r ? r.v.filter(n => g.targets.includes(g.board[n - 1])).length : null; return `<div class="arow" style="--tc:${t.color}"><b>${esc(t.name)}</b><span class="av">${r ? r.v.join(', ') : '<span class="muted">keine Abgabe</span>'}</span><b class="gold">${h === null ? '' : '+' + h}</b></div>`; }).join('')}</div>`;
+    else side = `<div class="card"><h3>Treffer eintragen</h3><p class="muted">Wie viele richtige Nummern hat jedes Team?</p>${S.teams.map((t, i) => `<div class="arow" style="--tc:${t.color}"><b>${esc(t.name)}</b><span class="fstep">${Array.from({ length: cfg.pick + 1 }, (_, k) => `<button class="${g.paper[i] === k ? 'on' : ''}" onclick="act('paperHits',${i},${k})">${k}</button>`).join('')}</span></div>`).join('')}</div>`;
+    return `<div class="play"><div class="card"><h3>So sahen die ${cfg.k} aus:</h3>${seq}${flagGridHTML(g, { reveal: true, who: pm ? who : null })}</div><div class="side">${side}${nextOrEnd(g.i >= g.n - 1, 'next', 'Nächste Runde ▶')}</div></div>`;
+  },
+  onSub(g) { if (g.ph !== 'pick') return; if (single() || S.teams.every((_, i) => subs(g.ask)[i])) CUR.actions.reveal(g); },
+  actions: {
+    load(g) { g.cfg = flagCfg(); const r = flagRound(g.cfg, g.used); g.targets = r.targets; g.board = r.board; g.used.push(...r.targets); g.ph = 'ready'; g.fi = -1; g.ask = null; g.paper = {}; stopTimer(); unask('Schaut nach vorne! 👀 Gleich blitzen Flaggen auf.'); },
+    go(g) {
+      const cfg = g.cfg; g.ph = 'flash'; g.fi = 0; unask('👀 Schaut nach vorne und merkt euch die Flaggen!');
+      for (let j = 1; j < 3 * cfg.k; j++) later(j * cfg.dur, () => { g.fi = j; });
+      later(3 * cfg.k * cfg.dur, () => { g.ph = 'gap'; });
+      later(3 * cfg.k * cfg.dur + 4000, () => CUR.actions.pick(g));
+    },
+    pick(g) { g.ph = 'pick'; g.ask = ask({ kind: 'flags', prompt: `Welche Flaggen waren dabei? Bis zu ${g.cfg.pick} antippen!`, items: g.board, n: g.cfg.pick }); startTimer(60); beep('tick'); },
+    reveal(g) {
+      if (g.ph === 'reveal') return; g.ph = 'reveal'; stopTimer();
+      if (phoneMode()) { const s = subs(g.ask); S.teams.forEach((_, i) => { const r = s[i]; if (!r) return; const h = r.v.filter(n => g.targets.includes(g.board[n - 1])).length; if (h) award(i, h); feedback(i, `${h} von ${r.v.length} richtig: +${h} 💎`); }); beep('win'); }
+      unask('Auflösung – schaut nach vorne!', true);
+    },
+    paperHits(g, i, k) { const old = g.paper[i] || 0; if (k !== old) award(i, k - old); g.paper[i] = k; },
+    next(g) { g.i++; this.load(g); }
+  }
+});
+
+/* ---------- Symmetrie-Puzzle ---------- */
+const SY_COL = ['#f97316', '#38bdf8', '#a3e635', '#e879f9'];
+const SY_D = [[-1, 0], [0, 1], [1, 0], [0, -1]];
+function syNorm(p) { const mr = Math.min(...p.map(x => x[0])), mc = Math.min(...p.map(x => x[1])); return p.map(([r, c]) => [r - mr, c - mc]).sort((a, b) => a[0] - b[0] || a[1] - b[1]); }
+function syOrient(cells, o) { let p = cells.map(([r, c]) => [r, c]); if (o >= 4) p = p.map(([r, c]) => [r, -c]); for (let i = 0; i < o % 4; i++) p = p.map(([r, c]) => [c, -r]); return syNorm(p); }
+function syKey(p) { return syNorm(p).map(x => x.join(',')).join(';'); }
+function syConnected(cells) { if (!cells.length) return false; const S0 = new Set(cells.map(x => x.join(','))); const seen = new Set([cells[0].join(',')]); const st = [cells[0]]; while (st.length) { const [r, c] = st.pop(); SY_D.forEach(([a, b]) => { const k = (r + a) + ',' + (c + b); if (S0.has(k) && !seen.has(k)) { seen.add(k); st.push([r + a, c + b]); } }); } return seen.size === S0.size; }
+function sySym(cells) { // Spiegelachse? 0 senkrecht, 1 waagrecht, 2/3 diagonal, -1 keine
+  const n = syNorm(cells); const S0 = new Set(n.map(x => x.join(','))); const H = Math.max(...n.map(x => x[0])), W = Math.max(...n.map(x => x[1]));
+  const f = [([r, c]) => [r, W - c], ([r, c]) => [H - r, c]]; if (H === W) f.push(([r, c]) => [c, r], ([r, c]) => [W - c, H - r]);
+  for (let i = 0; i < f.length; i++) if (n.every(x => S0.has(f[i](x).join(',')))) return i; return -1;
+}
+function syGen(N, k) {
+  for (let tries = 0; tries < 2000; tries++) {
+    const odd = Math.random() < .5, mir = c => odd ? -c : -1 - c, key = (r, c) => r + ',' + c; const cells = new Set();
+    const add = (r, c) => { cells.add(key(r, c)); cells.add(key(r, mir(c))); }; add(0, 0); let guard = 0;
+    while (cells.size < N && guard++ < 500) { const [r, c] = pick([...cells]).split(',').map(Number); const [a, b] = pick(SY_D); const nr = r + a, nc = c + b; if (Math.abs(nr) > 2 || Math.abs(nc) > 3 || cells.has(key(nr, nc))) continue; if (cells.size + (mir(nc) === nc ? 1 : 2) > N + 1) continue; add(nr, nc); }
+    let shape = [...cells].map(s => s.split(',').map(Number)); if (shape.length < N) continue;
+    if (Math.random() < .5) shape = shape.map(([r, c]) => [c, r]);
+    shape = syNorm(shape);
+    // in k zusammenhängende Teile zerlegen
+    const own = {}; const seeds = shuffle(shape).slice(0, k); seeds.forEach((s, i) => own[s.join(',')] = i);
+    let left = shape.length - k, g2 = 0;
+    while (left > 0 && g2++ < 2000) { const i = rnd(0, k - 1); const mine = shape.filter(x => own[x.join(',')] === i); const fr = []; mine.forEach(([r, c]) => SY_D.forEach(([a, b]) => { const q = [r + a, c + b]; if (own[q.join(',')] === undefined && shape.some(x => x[0] === q[0] && x[1] === q[1])) fr.push(q); })); if (!fr.length) continue; own[pick(fr).join(',')] = i; left--; }
+    if (left > 0) continue;
+    const pcs = Array.from({ length: k }, (_, i) => shape.filter(x => own[x.join(',')] === i));
+    const mx = Math.ceil(N / k) + 2; if (pcs.some(p => p.length < 2 || p.length > mx)) continue;
+    if (pcs.some(p => sySym(p) >= 0 && p.length >= N - 2)) continue;
+    if (k === 2) { const a = syKey(pcs[0]); if ([0, 1, 2, 3, 4, 5, 6, 7].some(o => syKey(syOrient(pcs[1], o)) === a)) continue; } // zwei gleiche Hälften wären zu einfach
+    const keys = pcs.map(p => syKey(p)); if (new Set(keys).size < k && k > 2) continue;
+    return { shape, sol: pcs, pcs: pcs.map(p => syOrient(p, rnd(0, 7))), N: shape.length };
+  }
+  return null;
+}
+function syCells(pcs, pl) { // absolute Zellen aller gelegten Teile, mit Teil-Index
+  const out = []; pl.forEach((q, i) => { if (!q) return; syOrient(pcs[i], q.o).forEach(([r, c]) => out.push([r + q.r, c + q.c, i])); }); return out;
+}
+function syCheck(pcs, G, pl) {
+  if (pl.length !== pcs.length || pl.some(q => !q)) return { ok: false, why: 'Lege zuerst alle Teile ins Feld.' };
+  const cells = syCells(pcs, pl); if (cells.some(([r, c]) => r < 0 || c < 0 || r >= G || c >= G)) return { ok: false, why: 'Ein Teil ragt aus dem Feld.' };
+  const S0 = new Set(cells.map(([r, c]) => r + ',' + c)); if (S0.size !== cells.length) return { ok: false, why: 'Teile liegen übereinander (rot).' };
+  const pts = cells.map(([r, c]) => [r, c]); if (!syConnected(pts)) return { ok: false, why: 'Die Teile müssen zusammen EINE Form bilden (Kante an Kante).' };
+  if (sySym(pts) < 0) return { ok: false, why: 'Noch nicht spiegelsymmetrisch.' };
+  return { ok: true };
+}
+function syEnc(pl) { return pl.map(q => `${q.o},${q.r},${q.c}`).join(';'); }
+function syDec(s, k) { const a = String(s).split(';').map(x => x.split(',').map(Number)); if (a.length !== k || a.some(x => x.length !== 3 || x.some(n => !Number.isInteger(n)))) return null; return a.map(([o, r, c]) => ({ o, r, c })); }
+function syPieceSVG(cells, col, s, style) { const H = Math.max(...cells.map(x => x[0])) + 1, W = Math.max(...cells.map(x => x[1])) + 1; return `<svg viewBox="-2 -2 ${W * s + 4} ${H * s + 4}" style="width:${W * s / 16}rem;${style || ''}">${cells.map(([r, c]) => `<rect x="${c * s + 1}" y="${r * s + 1}" width="${s - 2}" height="${s - 2}" rx="${s * .12}" fill="${col}" stroke="#0006" stroke-width="1.5"/>`).join('')}</svg>`; }
+function sySolSVG(p, s) {
+  const H = Math.max(...p.shape.map(x => x[0])) + 1, W = Math.max(...p.shape.map(x => x[1])) + 1; let o = '';
+  p.sol.forEach((pc, i) => pc.forEach(([r, c]) => o += `<rect x="${c * s + 1}" y="${r * s + 1}" width="${s - 2}" height="${s - 2}" rx="${s * .12}" fill="${SY_COL[i]}" stroke="#0006" stroke-width="1.5"/>`));
+  const ax = sySym(p.shape); const L = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width="3" stroke-dasharray="8 6"/>`;
+  if (ax === 0) o += L(W * s / 2, -8, W * s / 2, H * s + 8); else if (ax === 1) o += L(-8, H * s / 2, W * s + 8, H * s / 2); else if (ax === 2) o += L(-8, -8, W * s + 8, H * s + 8); else if (ax === 3) o += L(W * s + 8, -8, -8, H * s + 8);
+  return `<svg viewBox="-10 -10 ${W * s + 20} ${H * s + 20}" style="width:${(W * s + 20) / 13}rem;max-width:100%">${o}</svg>`;
+}
+function syBoardSVG(a, E, s) {
+  const G = a.G; let o = '';
+  for (let r = 0; r < G; r++) for (let c = 0; c < G; c++) o += `<rect x="${c * s + 1}" y="${r * s + 1}" width="${s - 2}" height="${s - 2}" rx="3" fill="#2b2542"/>`;
+  const cells = syCells(a.pcs, E.pl); const cnt = {}; cells.forEach(([r, c]) => cnt[r + ',' + c] = (cnt[r + ',' + c] || 0) + 1);
+  cells.forEach(([r, c, i]) => { if (r < 0 || c < 0 || r >= G || c >= G) return; const bad = cnt[r + ',' + c] > 1; o += `<rect x="${c * s + 2}" y="${r * s + 2}" width="${s - 4}" height="${s - 4}" rx="${s * .12}" fill="${bad ? '#ef4444' : SY_COL[i]}" fill-opacity="${bad ? .85 : 1}" stroke="${E.sel === i ? '#f2c14e' : '#0006'}" stroke-width="${E.sel === i ? 4 : 1.5}"/>`; });
+  return `<svg viewBox="0 0 ${G * s} ${G * s}" id="syboard" style="width:min(100%,52vh);display:block;margin:0 auto;touch-action:manipulation">${o}</svg>`;
+}
+function stuSymm(a) {
+  if (ST.yKey !== a.id) { ST.yKey = a.id; ST.yE = { pl: a.pcs.map(() => null), sel: null }; ST.yMsg = ''; }
+  const E = ST.yE; const s = 40; const selPlaced = E.sel !== null && E.pl[E.sel];
+  const tray = a.pcs.map((p, i) => E.pl[i] ? '' : `<button class="sytray ${E.sel === i ? 'on' : ''}" onclick="ST.yE.sel=ST.yE.sel===${i}?null:${i};ST.yMsg='';stuRender()">${syPieceSVG(syOrient(p, E.ro && E.ro[i] || 0), SY_COL[i], 30, 'max-width:100%')}</button>`).join('');
+  const hint = E.sel === null ? (tray ? 'Tippe unten ein Teil an und dann ins Feld.' : 'Tippe ein Teil im Feld an, um es zu drehen oder zu verschieben.') : selPlaced ? 'Ins Feld tippen = Teil dorthin schieben.' : 'Jetzt ins Feld tippen, um das Teil abzulegen.';
+  return `<div class="sprompt" style="font-size:1rem">${esc(a.prompt)}</div>${syBoardSVG(a, E, s)}<div class="muted" style="text-align:center;font-size:.9rem;margin:.3rem 0">${hint}</div>
+    ${E.sel !== null ? `<div class="srow"><button class="sbtn ghost" onclick="syRot(1)">⟳ Drehen</button><button class="sbtn ghost" onclick="syRot(4)">⇋ Spiegeln</button>${selPlaced ? `<button class="sbtn ghost" onclick="ST.yE.pl[ST.yE.sel]=null;stuRender()">↩ Zurück</button>` : ''}</div>` : ''}
+    ${tray ? `<div class="sytrayrow">${tray}</div>` : ''}${ST.yMsg ? `<div class="sfb bad">${esc(ST.yMsg)}</div>` : ''}
+    <div class="srow"><button class="sbtn ghost" onclick="ST.yE={pl:ST.yE.pl.map(()=>null),sel:null};ST.yMsg='';stuRender()">🗑 Alles zurück</button><button class="sbtn" onclick="stuSySubmit()">Prüfen & abgeben</button></div>`;
+}
+function syRot(d) { // d=1 drehen, d=4 spiegeln
+  const a = ST.state.ask, E = ST.yE, i = E.sel; if (i === null) return; const comp = (o, x) => { // Orientierung o, dann Transformation x
+    const base = syOrient(a.pcs[i], o); const tgt = syKey(x === 1 ? base.map(([r, c]) => [c, -r]) : base.map(([r, c]) => [r, -c])); for (let k = 0; k < 8; k++) if (syKey(syOrient(a.pcs[i], k)) === tgt) return k; return o; };
+  if (E.pl[i]) { const q = E.pl[i]; const old = syOrient(a.pcs[i], q.o); const no = comp(q.o, d); const nw = syOrient(a.pcs[i], no); const oh = Math.max(...old.map(x => x[0])) + 1, ow = Math.max(...old.map(x => x[1])) + 1, nh = Math.max(...nw.map(x => x[0])) + 1, nwd = Math.max(...nw.map(x => x[1])) + 1;
+    q.o = no; q.r = Math.max(0, Math.min(a.G - nh, q.r + Math.floor(oh / 2) - Math.floor(nh / 2))); q.c = Math.max(0, Math.min(a.G - nwd, q.c + Math.floor(ow / 2) - Math.floor(nwd / 2))); }
+  else { E.ro = E.ro || {}; E.ro[i] = comp(E.ro[i] || 0, d); }
+  ST.yMsg = ''; stuRender();
+}
+function stuSyTap(ev) {
+  const svg = document.getElementById('syboard'); const a = ST.state && ST.state.ask; if (!svg || !a || a.kind !== 'symm') return; const E = ST.yE;
+  const rc = svg.getBoundingClientRect(); const c = Math.floor((ev.clientX - rc.left) / rc.width * a.G), r = Math.floor((ev.clientY - rc.top) / rc.height * a.G); if (r < 0 || c < 0 || r >= a.G || c >= a.G) return;
+  const hit = syCells(a.pcs, E.pl).filter(x => x[0] === r && x[1] === c).map(x => x[2]); const top = hit.length ? hit[hit.length - 1] : null;
+  if (navigator.vibrate) try { navigator.vibrate(8); } catch (e) { }
+  if (E.sel === null) { if (top !== null) E.sel = top; stuRender(); return; }
+  if (E.pl[E.sel] && top !== null && top !== E.sel) { E.sel = top; stuRender(); return; }
+  if (E.pl[E.sel] && top === E.sel) { E.sel = null; stuRender(); return; }
+  const o = E.pl[E.sel] ? E.pl[E.sel].o : (E.ro && E.ro[E.sel]) || 0; const cells = syOrient(a.pcs[E.sel], o); const h = Math.max(...cells.map(x => x[0])) + 1, w = Math.max(...cells.map(x => x[1])) + 1;
+  E.pl[E.sel] = { o, r: Math.max(0, Math.min(a.G - h, r - Math.floor(h / 2))), c: Math.max(0, Math.min(a.G - w, c - Math.floor(w / 2))) };
+  if (!E.pl.every(Boolean) && !hit.length) E.sel = null; // frisch abgelegt → nächstes Teil wählen
+  ST.yMsg = ''; stuRender();
+}
+document.addEventListener('pointerdown', ev => { if (ev.target.closest && ev.target.closest('#syboard')) { ev.preventDefault(); stuSyTap(ev); } });
+function stuSySubmit() { const a = ST.state.ask; const res = syCheck(a.pcs, a.G, ST.yE.pl); if (!res.ok) { ST.yMsg = res.why; stuRender(); return; } ST.yMsg = ''; stuSubmit(syEnc(ST.yE.pl)); }
+function syTime(N) { return N <= 8 ? 120 : N <= 11 ? 180 : 240; }
+regGame({
+  id: 'symm', solo: true, single: true, panel: true, name: 'Symmetrie-Puzzle', icon: '🦋', minutes: 10, levels: [1, 2, 3], needs: [],
+  short: 'Alle Teile zu EINER spiegelsymmetrischen Form zusammenlegen.',
+  material: () => how('Karopapier, Stift, evtl. Schere', 'ein Handy pro Team'),
+  rules: () => `<ul>
+    <li>Ihr bekommt <b>2–4 Puzzleteile</b> aus Kästchen. Legt <b>alle</b> zu <b>einer einzigen Form</b> zusammen (Kante an Kante, nichts übereinander).</li>
+    <li>Die Form muss <b>spiegelsymmetrisch</b> sein – senkrechte, waagrechte oder schräge Spiegelachse, egal welche.</li>
+    <li>Teile dürft ihr <b>drehen und umdrehen</b> (spiegeln).</li>
+    <li>${how('Zeichnet die Teile auf Karopapier ab (oder schneidet sie aus) und zeigt eure Form vor. Richtig: <b>+2 ' + GEM + '</b>', 'Legt die Teile auf dem Handy und gebt ab – die App prüft sofort. Schnellstes richtiges Team: <b>+3 ' + GEM + '</b>, alle weiteren: <b>+2 ' + GEM + '</b>')}</li>
+    <li>3 Puzzles, sie werden schwerer.</li></ul>
+    <div class="example">${syPieceSVG([[0, 0], [1, 0], [1, 1]], SY_COL[0], 20)} ${syPieceSVG([[0, 0], [0, 1], [1, 1]], SY_COL[1], 20)} <span style="font-size:1.5rem">→</span> ${sySolSVG({ shape: [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2]], sol: [[[0, 0], [1, 0], [1, 1]], [[0, 1], [0, 2], [1, 2]]] }, 20)}<div class="txt"><b>Beispiel:</b> Zwei Winkel ergeben zusammen ein Rechteck – symmetrisch (gestrichelt: Spiegelachse).</div></div>`,
+  init: () => ({ i: 0, n: 3 }),
+  progress: g => `Puzzle ${g.i + 1} von ${g.n}`,
+  start(g) { this.actions.load(g); },
+  view(g) {
+    const p = g.pz; const pm = phoneMode();
+    const pieces = `<div class="sypieces">${p.pcs.map((pc, i) => `<div>${syPieceSVG(pc, SY_COL[i], 44)}</div>`).join('')}</div>`;
+    const main = g.reveal ? `<div class="card center"><h3>Eine mögliche Lösung</h3>${sySolSVG(p, 44)}<p class="muted">Andere symmetrische Formen zählen genauso.</p></div>`
+      : `<div class="card center"><h3>Legt diese ${p.pcs.length} Teile zu einer spiegelsymmetrischen Form!</h3>${pieces}<p class="muted">Drehen und Umdrehen erlaubt · ${p.N} Kästchen</p></div>`;
+    let side;
+    if (!g.reveal) side = `<div class="card">${subsHTML(g.ask)}${pm ? `<div class="entries">${g.solved.map((x, k) => `<div class="arow" style="--tc:${tcol(x.team)}"><b>${k + 1}. ${tname(x.team)}</b><span class="av muted">${fmtSec(x.t)}</span><span class="gold">+${x.pts}</span></div>`).join('')}</div>` : ''}<div class="row">${timerBtn(syTime(p.N), 'Zeit neu')}</div></div><button class="btn primary big" onclick="act('reveal')">Lösung zeigen</button>`;
+    else side = (pm ? `<div class="card"><h3>✅ Gelöst</h3>${g.solved.map((x, k) => `<div class="arow" style="--tc:${tcol(x.team)}"><b>${k + 1}. ${tname(x.team)}</b><span class="av muted">${fmtSec(x.t)}</span><span class="gold">+${x.pts}</span></div>`).join('') || '<p class="muted">Kein Team.</p>'}</div>` + nextOrEnd(g.i >= g.n - 1, 'next', 'Nächstes Puzzle ▶')
+      : pickerHTML(2, 'Welche Teams haben eine richtige Form?') + (g.pk && g.pk.done ? nextOrEnd(g.i >= g.n - 1, 'next', 'Nächstes Puzzle ▶') : ''));
+    if (single() && !g.reveal) side = `<div class="card"><p class="muted">Leg die Teile rechts: Teil antippen, ins Feld tippen, mit ⟳/⇋ drehen und spiegeln.</p><div class="row">${timerBtn(syTime(p.N), 'Zeit neu')}<button class="btn" onclick="act('reveal')">Aufgeben – Lösung zeigen</button></div></div>`;
+    if (single() && g.reveal) side = nextOrEnd(g.i >= g.n - 1, 'next', 'Nächstes Puzzle ▶');
+    return `<div class="play">${main}<div class="side">${side}</div></div>`;
+  },
+  onSub(g, r) {
+    if (g.reveal || g.solved.some(x => x.team === r.team)) return;
+    const pl = syDec(r.v, g.pz.pcs.length); const ok = pl && syCheck(g.pz.pcs, g.G, pl).ok;
+    if (ok) { const k = g.solved.length, pts = k === 0 ? 3 : 2; g.solved.push({ team: r.team, t: Math.round((Date.now() - g.t0) / 1000), pts }); award(r.team, pts); beep('win'); feedback(r.team, `✅ Symmetrisch! Platz ${k + 1}: +${pts} 💎`); if (g.solved.length >= NT()) CUR.actions.reveal(g); }
+    else feedback(r.team, '❌ Das passt noch nicht – nochmal versuchen!');
+  },
+  actions: {
+    load(g) {
+      const spec = { 1: [[6, 2], [8, 2], [8, 3]], 2: [[8, 2], [10, 3], [12, 3]], 3: [[10, 3], [12, 3], [14, 4]] }[lv()][g.i];
+      g.pz = syGen(spec[0], spec[1]) || syGen(8, 2); g.G = Math.max(g.pz.N <= 9 ? 8 : 10, ...g.pz.shape.map(x => Math.max(x[0], x[1]) + 3)); g.reveal = false; g.solved = []; g.pk = null; g.t0 = Date.now();
+      g.ask = ask({ kind: 'symm', prompt: 'Legt alle Teile zu EINER spiegelsymmetrischen Form!', pcs: g.pz.pcs, G: g.G }); startTimer(syTime(g.pz.N));
+    },
+    reveal(g) { g.reveal = true; stopTimer(); unask('Auflösung – schaut nach vorne!', true); },
+    next(g) { g.i++; this.load(g); }
+  }
+});
 
 /* ================= Großes Spiel: Wall Go & Wall Go II (Gruppen à 2–4, jede/r am eigenen Handy) ================= */
 let WX = null;
@@ -5609,7 +5941,7 @@ function boot() {
 }
 
 /* ================= Schüler-Ansicht (Handy) ================= */
-const ST = { code: '', team: null, state: null, status: 'connecting', sent: {}, draft: {}, open: null, cl: null, dev: '' };
+const ST = { mkNoteShow: true, code: '', team: null, state: null, status: 'connecting', sent: {}, draft: {}, open: null, cl: null, dev: '' };
 function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
 function studentBoot() {
@@ -5714,6 +6046,12 @@ function stuAsk(s) {
     return prompt + `<div class="skeys four">${Array.from({ length: a.max }, (_, k) => k + 1).map(n => `<button class="${sel.includes(n) ? 'on' : ''}" onclick="stuPick(${n},${a.n})">${n}</button>`).join('')}</div>
       <button class="sbtn" onclick="stuSubmit(ST.draft.sel)" ${sel.length === a.n ? '' : 'disabled'}>Abgeben (${sel.length}/${a.n})</button>`;
   }
+  if (a.kind === 'flags') {
+    const sel = d.sel || [];
+    return prompt + `<div class="fgrid sm" style="grid-template-columns:repeat(${a.items.length > 16 ? 5 : 4},1fr)">${a.items.map((code, k) => `<button class="fcell ${sel.includes(k + 1) ? 'on' : ''}" onclick="stuPick(${k + 1},${a.n})"><span class="fn">${k + 1}</span>${flagSVG(code)}</button>`).join('')}</div>
+      <button class="sbtn" onclick="stuSubmit(ST.draft.sel)" ${sel.length ? '' : 'disabled'}>Abgeben (${sel.length}/${a.n})</button>`;
+  }
+  if (a.kind === 'symm') return stuSymm(a);
   if (a.kind === 'zaun') {
     if (ST.zKey !== a.id) { ST.zKey = a.id; ST.zE = zEmpty(a.R, a.C); ST.zMsg = ''; }
     return prompt + `<div style="touch-action:manipulation">${zSVG(a, ST.zE, { s: 60, id: 'zboard', style: 'width:100%', color: true })}</div>${ST.zMsg ? `<div class="sfb bad">${esc(ST.zMsg)}</div>` : ''}
@@ -5735,7 +6073,7 @@ function stuHist(s) {
   const a = s.ask; if (!a || !a.hist || !a.hist.length) return '';
   return `<div class="shist"><div class="muted">Bisherige Tipps</div>${a.hist.slice().reverse().map(h => `<div style="--tc:${h.c}"><span>${esc(h.t)}</span><b>${esc(h.g)}</b><span><span style="color:var(--ok)">${'●'.repeat(h.b)}</span><span style="color:var(--gold)">${'○'.repeat(h.w)}</span>${!h.b && !h.w ? '–' : ''}</span></div>`).join('')}</div>`;
 }
-function stuFmt(v, a) { if (a.kind === 'zaun') return '🔗 euer Zaun'; if (a.kind === 'choice') { const o = a.opts.find(o => o.v === v); return o ? o.l : v; } return fmtV(v); }
+function stuFmt(v, a) { if (a.kind === 'zaun') return '🔗 euer Zaun'; if (a.kind === 'symm') return '🦋 eure Form'; if (a.kind === 'flags') return 'Nr. ' + v.join(', '); if (a.kind === 'choice') { const o = a.opts.find(o => o.v === v); return o ? o.l : v; } return fmtV(v); }
 function stuKey(k) { let v = ST.draft.v || ''; if (k === 'del') v = v.slice(0, -1); else if (k === '-') v = v.startsWith('-') ? v.slice(1) : '-' + v; else if (v.replace('-', '').length < 6) v += k; ST.draft.v = v; stuRender(); }
 function stuNum() { const a = ST.state.ask; const n = Number(ST.draft.v); if (!isFinite(n)) return; if ((a.min !== undefined && n < a.min) || (a.max !== undefined && n > a.max)) { stuToast(`Bitte eine Zahl von ${a.min} bis ${a.max}`); return; } stuSubmit(n); }
 function stuText() { const v = (ST.draft.v || '').trim(); if (v) stuSubmit(v); }
