@@ -465,7 +465,12 @@ body.stu .warrows button{font-size:1.3rem}
 .mknopts{display:flex;flex-wrap:wrap;gap:.3rem;padding:.2rem 0 .5rem}
 .mknopts button{border:2px solid var(--line);background:var(--panel);color:#fff;border-radius:9px;padding:.35rem .6rem;font-weight:700;font-size:.95rem}
 .mknopts button.on{background:var(--gold);color:#111;border-color:var(--gold)}
+.fseq span.off{opacity:.35}.fseq span.on{outline:3px solid #34d399;border-radius:4px}
 
+
+.inrow{border-left:4px solid var(--tc);background:#ffffff08;border-radius:8px;padding:.4rem .5rem;margin:.4rem 0}.inrow .arow{border:0;background:none;padding:.2rem 0}
+.inq{font-size:.85rem;color:var(--muted)}.insol{font-size:.9rem;color:var(--gold)}
+.inrow .arow{grid-template-columns:auto 1fr auto;gap:.6rem}.inrow .av{word-break:normal}.sstat button{border:1px solid currentColor;background:none;color:inherit;border-radius:8px;padding:.15rem .5rem;font:inherit;margin-left:.3rem}
 </style>
 </head>
 <body>
@@ -2796,8 +2801,7 @@ safe-buffer/index.js:
 */
 
 </script>
-<script>
-'use strict';
+<script>'use strict';
 /* ================= Hilfsfunktionen ================= */
 const $ = s => document.querySelector(s);
 const rnd = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
@@ -2962,13 +2966,12 @@ function showRules() { openModal(`<h2>${CUR.icon} ${CUR.name}</h2><div class="ru
 function nextOrEnd(isLast, nextAction, nextLabel) {
   return isLast ? `<button class="btn primary big" onclick="endGame()">Spiel beenden ✔</button>` : `<button class="btn primary big" onclick="act('${nextAction}')">${nextLabel || 'Weiter ▶'}</button>`;
 }
-
 /* ================= Handy-Modus (Echtzeit über MQTT) ================= */
 // Zuerst ein Server auf Port 443 (wie normale Webseiten) – den lassen Schulnetze am ehesten durch
 const BROKERS = ['wss://mqtt.eclipseprojects.io/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://test.mosquitto.org:8081'];
 const QS = new URLSearchParams(location.search);
-const NET = { cl: null, code: null, b: -1, status: 'off', ask: null, msg: '', subs: {}, logs: {}, devs: {}, seq: 0, extra: null, fb: {} };
-function brokerList() { const o = QS.get('broker'); return o ? [o] : BROKERS; }
+const NET = { cl: null, links: [], seen: {}, ak: {}, code: null, b: -1, status: 'off', ask: null, msg: '', subs: {}, logs: {}, devs: {}, seq: 0, extra: null, fb: {} };
+function brokerList() { const o = QS.get('broker'); return o ? o.split(',') : BROKERS; }
 const topicOf = (code, dir) => `teufelsplan/v2/${code}/${dir}`;
 function genCode() { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; return Array.from({ length: 5 }, () => A[Math.floor(Math.random() * A.length)]).join(''); }
 const phoneMode = () => single() || !!(S && S.settings.phones && NET.code && ['on', 'reconnecting'].includes(NET.status));
@@ -2987,67 +2990,103 @@ function studentURL(extra) {
   return base + '?' + p.toString();
 }
 
+function netLive() { return !!(NET.links && NET.links.some(L => L.cl && L.cl.connected)); }
+function netPub(dir, payload, opts) { (NET.links || []).forEach(L => { if (L.cl && L.cl.connected) try { L.cl.publish(topicOf(NET.code, dir), payload, opts); } catch (e) { } }); }
+function netUpdStatus() {
+  const old = NET.status; const now = Date.now();
+  const alive = (NET.links || []).some(L => L.cl && L.cl.connected && now - L.hbOk < 25000);
+  NET.status = alive ? 'on' : (NET.links && NET.links.length ? 'reconnecting' : NET.status);
+  if (old !== NET.status) { renderTop(); if (S.screen === 'phones') render(); }
+}
+// Eingehende Handy-Nachricht: doppelte (nachgeschickte) aussortieren, Empfang bestätigen
+function netRx(raw) {
+  let m; try { m = JSON.parse(raw); } catch (e) { return; } if (!m || typeof m !== 'object') return;
+  const dev = String(m.dev || '').slice(0, 20), sq = Number(m.sq);
+  if (dev && sq > 0) {
+    const seen = NET.seen[dev] || (NET.seen[dev] = new Set()); const ak = NET.ak[dev] || (NET.ak[dev] = []);
+    const dup = seen.has(sq); seen.add(sq); if (seen.size > 300) seen.delete(seen.values().next().value);
+    const k = ak.indexOf(sq); if (k >= 0) ak.splice(k, 1); ak.push(sq); if (ak.length > 8) ak.shift();
+    netPublish(); if (dup) return;
+  }
+  try { netIn(m); } catch (e) { console.error(e); }
+}
+function netLink(url, bi, onFirst) {
+  const L = { url, bi, cl: null, hbOk: 0, nonce: '', fails: 0, probed: false };
+  const make = () => {
+    let cl; try { cl = mqtt.connect(url, { clientId: 'tpT' + NET.code + Math.random().toString(36).slice(2, 7), connectTimeout: 7000, reconnectPeriod: 2000, clean: true, keepalive: 15 }); } catch (e) { return; }
+    L.cl = cl;
+    cl.on('connect', () => { if (L.cl !== cl) return; cl.subscribe([topicOf(NET.code, 'up'), topicOf(NET.code, 'ping')], { qos: 1 }, () => { L.nonce = Math.random().toString(36).slice(2); try { cl.publish(topicOf(NET.code, 'ping'), L.nonce, { qos: 0 }); } catch (e) { } }); });
+    cl.on('message', (tp, m) => {
+      if (L.cl !== cl) return;
+      if (tp === topicOf(NET.code, 'ping')) {
+        if (m.toString() === L.nonce) { const wasDead = L.probed && Date.now() - L.hbOk > 15000; L.hbOk = Date.now(); L.fails = 0; if (!L.probed) { L.probed = true; onFirst && onFirst(L); } else { netUpdStatus(); if (wasDead) netRepublishAll(); } }
+        return;
+      }
+      netRx(m.toString());
+    });
+    cl.on('close', () => { if (L.cl === cl) netUpdStatus(); });
+    cl.on('error', () => { });
+  };
+  L.restart = () => { const old = L.cl; L.cl = null; try { old && old.removeAllListeners && (old.removeAllListeners(), old.on('error', () => { }));  old && old.end(true); } catch (e) { } make(); };
+  make(); return L;
+}
 function netConnect() {
-  if (NET.status === 'on' || NET.status === 'connecting') return;
+  if (NET.status === 'on' || NET.status === 'connecting' || (NET.links && NET.links.length)) { if (NET.links && NET.links.length) netPublish(true); return; }
   if (typeof mqtt === 'undefined') { NET.status = 'fail'; NET.err = 'Bibliothek fehlt'; render(); return; }
   NET.code = NET.code || S.netCode || genCode(); S.netCode = NET.code; save();
-  NET.status = 'connecting'; NET.err = ''; NET.tried = []; renderTop(); if (S.screen === 'phones') render();
-  const list = brokerList(); let i = 0;
+  NET.status = 'connecting'; NET.err = ''; NET.tried = []; NET.links = []; NET.seen = {}; NET.ak = {}; renderTop(); if (S.screen === 'phones') render();
+  const list = brokerList();
+  // Server, mit dem die Handys schon verbunden sind, zuerst (z. B. nach Neuladen des Boards)
+  const start = S.netCode === NET.code && S.netB >= 0 && S.netB < list.length ? S.netB : 0;
+  const order = list.map((_, k) => (start + k) % list.length);
+  let i = 0;
   const tryNext = () => {
-    if (i >= list.length) {
-      NET.status = 'fail';
+    if (i >= order.length) {
+      NET.status = 'fail'; NET.links = [];
       const half = NET.tried.some(t => t.r === 'nodata');
       NET.err = inClaudeFrame() ? 'In der Claude-Ansicht sind Verbindungen nach außen gesperrt.' :
         half ? 'Das Netzwerk lässt die Live-Verbindung nicht durch (Verbindung wird aufgebaut, aber es kommen keine Daten an). Typisch für Schulnetze mit Filter.' :
           'Kein Live-Server erreichbar – das Netzwerk blockiert die Verbindung.';
       render(); return;
     }
-    const url = list[i], bi = i; i++;
-    let phase = 'connect', cl; const nonce = Math.random().toString(36).slice(2);
-    const fail = (r) => { if (phase === 'done') return; phase = 'done'; clearTimeout(to); NET.tried.push({ url, r }); try { cl.end(true); } catch (e) { } tryNext(); };
-    try { cl = mqtt.connect(url, { clientId: 'tpT' + NET.code + Math.random().toString(36).slice(2, 7), connectTimeout: 6000, reconnectPeriod: 0, clean: true, keepalive: 20 }); }
-    catch (e) { NET.tried.push({ url, r: 'error' }); tryNext(); return; }
-    let to = setTimeout(() => fail('timeout'), 7000);
-    cl.on('connect', () => {
-      if (phase === 'connect') {
-        // Prüfen, ob wirklich Daten durchkommen (Schulfilter lassen oft nur den Verbindungsaufbau zu)
-        phase = 'probe'; clearTimeout(to); to = setTimeout(() => fail('nodata'), 6000);
-        cl.subscribe(topicOf(NET.code, 'ping'), { qos: 0 }, () => cl.publish(topicOf(NET.code, 'ping'), nonce, { qos: 0 }));
-        return;
-      }
-      if (NET.cl !== cl) return;
-      NET.status = 'on'; cl.subscribe([topicOf(NET.code, 'up'), topicOf(NET.code, 'ping')], { qos: 1 }); netPublish(true); render();
+    const bi = order[i]; const url = list[bi]; i++;
+    let done = false, connected = false;
+    const L = netLink(url, bi, (L) => {
+      if (done) return; done = true; clearTimeout(to);
+      NET.links.push(L); NET.cl = L.cl; NET.b = bi; S.netB = bi; save(); NET.url = url;
+      netUpdStatus(); netPublish(true); startHeartbeat(); render();
+      // im Hintergrund zusätzlich alle anderen Server verbinden – die Handys weichen dorthin aus, wenn einer hakt
+      order.filter(x => x !== bi).forEach(x => { let ok = false; const L2 = netLink(list[x], x, (L2) => { ok = true; NET.links.push(L2); netRepublishAll(); });
+        setTimeout(() => { if (!ok) { try { L2.cl.removeAllListeners(); L2.cl.on('error', () => { });  L2.cl.end(true); } catch (e) { } } }, 15000); });
     });
-    cl.on('message', (t, m) => {
-      if (phase === 'probe' && t === topicOf(NET.code, 'ping') && m.toString() === nonce) {
-        phase = 'done'; clearTimeout(to); NET.cl = cl; NET.b = bi; NET.url = url; cl.options.reconnectPeriod = 2000;
-        NET.status = 'on'; cl.subscribe(topicOf(NET.code, 'up'), { qos: 1 }); netPublish(true); startHeartbeat(); render(); return;
-      }
-      if (NET.cl !== cl) return;
-      if (t === topicOf(NET.code, 'ping')) { if (m.toString() === NET.hbNonce) NET.hbOk = Date.now(); return; }
-      try { netIn(JSON.parse(m.toString())); } catch (e) { }
-    });
-    cl.on('error', () => { if (phase !== 'done') fail(phase === 'probe' ? 'nodata' : 'error'); });
-    cl.on('close', () => { if (phase === 'connect' || phase === 'probe') { fail(phase === 'probe' ? 'nodata' : 'closed'); return; } if (NET.cl === cl && NET.status === 'on') { NET.status = 'reconnecting'; renderTop(); } });
+    L.cl.on('connect', () => { connected = true; });
+    const to = setTimeout(() => { if (done) return; done = true; NET.tried.push({ url, r: connected ? 'nodata' : 'timeout' }); try { L.cl.removeAllListeners(); L.cl.on('error', () => { });  L.cl.end(true); } catch (e) { } tryNext(); }, 8000);
   };
   tryNext();
 }
-// Herzschlag: alle 15 s prüfen, ob Nachrichten wirklich ankommen
+// Herzschlag: alle 5 s je Server prüfen, ob Nachrichten wirklich ankommen; Zustand regelmäßig neu senden (für die Handys)
 function startHeartbeat() {
-  clearInterval(NET.hb); NET.hbOk = Date.now(); NET.hbFails = 0;
+  clearInterval(NET.hb); let n = 0;
   NET.hb = setInterval(() => {
-    if (!NET.cl) { clearInterval(NET.hb); return; }
-    if (NET.hbNonce && Date.now() - NET.hbOk > 14000) {
-      NET.hbFails++;
-      if (NET.status === 'on') { NET.status = 'reconnecting'; renderTop(); }
-      if (NET.hbFails >= 3) { clearInterval(NET.hb); const old = NET.cl; NET.cl = null; try { old.end(true); } catch (e) { } NET.status = 'off'; netConnect(); return; }
-      try { NET.cl.reconnect(); } catch (e) { }
-    } else if (NET.hbNonce) { NET.hbFails = 0; if (NET.status === 'reconnecting' && NET.cl.connected) { NET.status = 'on'; renderTop(); } }
-    NET.hbNonce = Math.random().toString(36).slice(2);
-    try { NET.cl.publish(topicOf(NET.code, 'ping'), NET.hbNonce, { qos: 0 }); } catch (e) { }
-  }, 15000);
+    if (!NET.links || !NET.links.length) { clearInterval(NET.hb); return; }
+    const now = Date.now();
+    NET.links.forEach(L => {
+      if (L.cl && L.cl.connected) { L.nonce = Math.random().toString(36).slice(2); try { L.cl.publish(topicOf(NET.code, 'ping'), L.nonce, { qos: 0 }); } catch (e) { } }
+      if (now - L.hbOk > 20000) { L.fails++; if (L.fails % 4 === 0) L.restart(); } // „hängende“ Verbindung hart neu aufbauen
+    });
+    NET.cl = (NET.links.find(L => L.cl && L.cl.connected && now - L.hbOk < 20000) || NET.links[0]).cl;
+    netUpdStatus();
+    if (++n % 6 === 0) netRepublishAll(); else netPublish(true);
+  }, 5000);
 }
-function netDisconnect() { clearInterval(NET.hb); try { if (NET.cl) { NET.cl.publish(topicOf(NET.code, 'down'), JSON.stringify({ v: 2, closed: true }), { qos: 1, retain: true }); NET.cl.end(); } } catch (e) { } NET.cl = null; NET.status = 'off'; NET.code = null; NET.devs = {}; }
+// alles Gespeicherte (Zustand, private Karten, Spielfelder) neu senden – z. B. nach einem Verbindungsabriss
+function netRepublishAll() { netPublish(true); if (S.screen === 'wall' && WX && WX.ms) WX.ms.forEach(m => wPub(m)); }
+function netDisconnect() {
+  clearInterval(NET.hb);
+  netPub('down', JSON.stringify({ v: 2, closed: true }), { qos: 1, retain: true });
+  const ls = NET.links || []; setTimeout(() => ls.forEach(L => { try { L.cl.removeAllListeners(); L.cl.on('error', () => { });  L.cl.end(); } catch (e) { } }), 300);
+  NET.links = []; NET.cl = null; NET.status = 'off'; NET.code = null; NET.devs = {}; S.netB = -1;
+}
 
 function netState() {
   if (S.screen === 'boerse' && BX) return boerseState();
@@ -3058,9 +3097,9 @@ function netState() {
     recv: NET.ask ? Object.keys(NET.subs[NET.ask.id] || {}).map(Number) : [], ts: Date.now() };
 }
 function netPublish(now) {
-  if (!NET.cl || NET.status !== 'on') return;
+  if (!netLive()) return;
   clearTimeout(NET.pubT);
-  const go = () => { try { NET.cl.publish(topicOf(NET.code, 'down'), JSON.stringify(netState()), { qos: 1, retain: true }); } catch (e) { } if (S.screen === 'markt' && MX) marktPrivPub(); };
+  const go = () => { let st; try { st = netState(); st.ak = NET.ak; } catch (e) { console.error(e); return; } netPub('down', JSON.stringify(st), { qos: 1, retain: true }); if (S.screen === 'markt' && MX) marktPrivPub(); };
   if (now) go(); else NET.pubT = setTimeout(go, 150);
 }
 function sanitize(v, a) {
@@ -3136,13 +3175,23 @@ function singlePanel() {
 }
 
 /* ---- Antworten prüfen ---- */
-function normAns(s) { return String(s).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9/]/g, ''); }
+function normAns(s) { return String(s).replace(/[₀-₉]/g, c => String(c.charCodeAt(0) - 8320)).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9/]/g, ''); }
 function firstNum(s) { const m = String(s).replace(/(\d),(\d)/g, '$1.$2').match(/-?\d+(\.\d+)?(\/\d+)?/); if (!m) return null; if (m[2]) { const [a, b] = m[0].split('/'); return +a / +b; } return +m[0]; }
-function ansMatch(given, correct) {
+const ANS_FILL = new Set(['nur', 'allein', 'der', 'die', 'das', 'den', 'dem', 'ist', 'sind', 'ein', 'eine', 'einer', 'am', 'im', 'aus', 'es', 'antwort', 'loesung']);
+function ansTok(s) { return String(s).replace(/[₀-₉]/g, c => String(c.charCodeAt(0) - 8320)).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').split(/[^a-z0-9]+/).filter(w => w && !ANS_FILL.has(w)).join(' '); }
+function ansMatch(given, correct, alts) {
   const cn = firstNum(correct), gn = firstNum(given);
   if (cn !== null) return gn === null ? 'maybe' : Math.abs(cn - gn) < 1e-9 ? 'yes' : 'no';
-  const a = normAns(given), b = normAns(String(correct).replace(/\(.*$/, '')); if (!a) return 'no';
-  if (a === b || (a.length >= 4 && (b.includes(a) || a.includes(b)))) return 'yes';
+  const a = normAns(given); if (!a) return 'no';
+  const list = [String(correct).replace(/\s*\(.*$/, ''), ...(alts || [])];
+  const ta = ansTok(given);
+  for (const c of list) {
+    const b = normAns(c);
+    if (a === b || (ta && ta === ansTok(c))) return 'yes';
+    if (b.length >= 4 && a.length >= 4 && (a.includes(b) || b.includes(a)) && a.length <= b.length + 14) return 'yes';
+  }
+  // kurze Antworten wie „B“ oder „Max“: eine andere kurze Antwort ist sicher falsch
+  if (list.every(c => normAns(c).length <= 4) && a.length <= 4) return 'no';
   return 'maybe';
 }
 function evalExpr(s) {
@@ -3184,7 +3233,7 @@ function viewPhones() {
     const url = studentURL();
     return `<div class="ghead"><div class="gicon">👤</div><div><div class="gname">Jeder für sich</div><div class="gsub">Alle verbinden ihr eigenes Handy und geben einen Namen ein.</div></div><div class="sp"></div>
      <button class="btn primary big" onclick="phonesContinue()" ${S.teams.length >= 2 ? '' : 'disabled'}>Weiter ▶</button></div>
-     <div class="grid2"><div class="card">${NET.status === 'on' && url ? `<div class="joinbox"><div class="qrbig">${qrSVG(url, 6)}</div><div><div class="muted">Jede/r scannt mit dem eigenen Handy:</div><div class="joinurl">${esc(url.replace(/^https?:\/\//, ''))}</div><div class="muted" style="margin-top:.8rem">Raum-Code</div><div class="joincode">${NET.code}</div><p class="muted">Mobile Daten statt WLAN. Wer später kommt, kann jederzeit noch einsteigen.</p></div></div>` : phonesPanelHTML()}</div>
+     <div class="grid2"><div class="card">${NET.links && NET.links.length && url ? `<div class="joinbox"><div class="qrbig">${qrSVG(url, 6)}</div><div><div class="muted">Jede/r scannt mit dem eigenen Handy:</div><div class="joinurl">${esc(url.replace(/^https?:\/\//, ''))}</div><div class="muted" style="margin-top:.8rem">Raum-Code</div><div class="joincode">${NET.code}</div><p class="muted">Mobile Daten statt WLAN. Wer später kommt, kann jederzeit noch einsteigen.</p></div></div>` : phonesPanelHTML()}</div>
      <div class="card"><h2>Spieler (${S.teams.length})</h2><div class="res">${S.teams.map(t => `<span class="pill" style="--tc:${t.color}">${esc(t.name)}</span>`).join('') || '<span class="muted">Noch niemand da.</span>'}</div>${S.teams.length < 2 ? '<p class="muted">Mindestens 2 Spieler.</p>' : ''}</div></div>`;
   }
   return `<div class="ghead"><div class="gicon">📱</div><div><div class="gname">Handys verbinden</div><div class="gsub">Jedes Team verbindet ein Handy – darüber werden die Antworten abgegeben.</div></div><div class="sp"></div>
@@ -3197,7 +3246,6 @@ function itText() {
   const t = 'Hallo, für eine Unterrichts-App (Teufelsplan, läuft im Browser über GitHub Pages) brauche ich im Schulnetz eine verschlüsselte WebSocket-Verbindung (wss, Port 443) zu mqtt.eclipseprojects.io (Pfad /mqtt). Die Verbindung wird aktuell zwar aufgebaut, aber die Daten kommen nicht durch – vermutlich durch den Webfilter/die SSL-Prüfung. Könnten Sie mqtt.eclipseprojects.io (alternativ broker.hivemq.com Port 8884, broker.emqx.io Port 8084) von der Filterung/SSL-Inspektion ausnehmen? Übertragen werden nur Teamnamen und Spielantworten, keine personenbezogenen Daten. Vielen Dank!';
   openModal(`<h2>✉️ Text für die Schul-IT</h2><textarea id="ittxt" style="width:100%;min-height:12rem;font:inherit;padding:.8rem;border-radius:12px;background:#0006;color:#fff;border:2px solid var(--line)">${esc(t)}</textarea><div class="row"><button class="btn gold" onclick="try{navigator.clipboard.writeText($('#ittxt').value).then(()=>{this.textContent='✓ Kopiert'}).catch(()=>{$('#ittxt').select()})}catch(e){$('#ittxt').select()}">📋 Kopieren</button><button class="btn" onclick="closeModal()">Schließen</button></div>`);
 }
-
 /* ================= Generatoren ================= */
 
 /* --- Rechtecke zählen --- */
@@ -3302,7 +3350,7 @@ const RIDDLES = {
     ['Ich denke mir eine Zahl, verdopple sie und addiere 4. Heraus kommt 20. Welche Zahl?', '8'],
     ['Tim ist größer als Lena. Lena ist größer als Max. Max ist größer als Ida. Wer ist der Zweitkleinste?', 'Max'],
     ['Eine Schnecke kriecht an einer 10 m hohen Mauer tagsüber 3 m hoch und rutscht nachts 2 m ab. An welchem Tag ist sie oben?', 'Am 8. Tag'],
-    ['Was ist schwerer: 1 kg Federn oder 1 kg Steine?', 'Gleich schwer'],
+    ['Was ist schwerer: 1 kg Federn oder 1 kg Steine?', 'Gleich schwer', ['gleich', 'beide gleich', 'beides gleich', 'gleich schwer', 'keins', 'keines']],
     ['Wie viele Ecken haben 3 Würfel zusammen?', '24'],
     ['Auf einem Spielwürfel ergeben gegenüberliegende Seiten zusammen immer 7. Was liegt gegenüber der 2?', '5'],
     ['Ein Ziegelstein wiegt 1 kg plus einen halben Ziegelstein. Wie schwer ist ein ganzer Ziegelstein?', '2 kg'],
@@ -3317,7 +3365,7 @@ const RIDDLES = {
     ['Welche Zahl ist die kleinste zweistellige Zahl, deren Ziffern zusammen 10 ergeben?', '19'],
     ['Lisa ist 8 Jahre alt, ihr Bruder ist halb so alt. Wie alt ist der Bruder, wenn Lisa 20 ist?', '16'],
     ['Wie viele Seiten hat ein Sechseck plus ein Dreieck zusammen?', '9'],
-    ['Ein Hahn legt auf der Spitze eines Daches ein Ei. Auf welche Seite rollt es?', 'Gar nicht – Hähne legen keine Eier'],
+    ['Ein Hahn legt auf der Spitze eines Daches ein Ei. Auf welche Seite rollt es?', 'Gar nicht – Hähne legen keine Eier', ['gar nicht', 'keine', 'keine seite', 'nirgends', 'hähne legen keine eier', 'ein hahn legt keine eier', 'hahn legt keine eier']],
     ['Welche Zahl ist größer: die Hälfte von 30 oder ein Drittel von 48?', '16 (ein Drittel von 48)']],
   2: [
     ['Ein Schläger und ein Ball kosten zusammen 1,10 €. Der Schläger kostet 1 € mehr als der Ball. Was kostet der Ball?', '5 Cent'],
@@ -3338,15 +3386,15 @@ const RIDDLES = {
     ['Wie viele Kanten hat ein Würfel?', '12'],
     ['Wie heißt das Edelgas mit dem Symbol Ne?', 'Neon'],
     ['Ein Vater ist 4-mal so alt wie sein Sohn. In 20 Jahren ist er doppelt so alt. Wie alt ist der Sohn jetzt?', '10 Jahre'],
-    ['Auf einer Insel lügen Lügner immer, Ehrliche sagen immer die Wahrheit. A sagt: „Wir sind beide Lügner.“ Was ist A?', 'Lügner (und B ist ehrlich)'],
+    ['Auf einer Insel lügen Lügner immer, Ehrliche sagen immer die Wahrheit. A sagt: „Wir sind beide Lügner.“ Was ist A?', 'Lügner (und B ist ehrlich)', ['Lügner', 'A ist Lügner', 'A ist ein Lügner', 'A lügt']],
     ['Drei Lichtschalter unten, eine Lampe oben. Du darfst nur EINMAL nach oben gehen. Wie findest du den richtigen Schalter?', 'Einen Schalter lange an, dann aus; zweiten an – warm & aus = erster'],
     ['Wie viele Elektronen hat ein Sauerstoffatom?', '8'],
-    ['Wie heißt die Summenformel von Methan?', 'CH₄'],
+    ['Wie heißt die Summenformel von Methan?', 'CH₄', ['CH4']],
     ['Wie viel Prozent sind 3 von 12?', '25 %']],
   3: [
     ['Wie viele Strukturisomere gibt es zu Butan (C₄H₁₀)?', '2 (n-Butan und Isobutan/2-Methylpropan)'],
     ['Wie viele H-Atome hat ein Alkan mit 7 C-Atomen?', '16 (Heptan, CₙH₂ₙ₊₂)'],
-    ['Welche funktionelle Gruppe kennzeichnet Alkohole?', 'Hydroxygruppe (–OH)'],
+    ['Welche funktionelle Gruppe kennzeichnet Alkohole?', 'Hydroxygruppe (–OH)', ['Hydroxygruppe', 'Hydroxylgruppe', 'OH', 'OH-Gruppe', 'Hydroxy']],
     ['Wie heißt das unverzweigte Alkan mit 5 C-Atomen?', 'Pentan'],
     ['Molare Masse von Wasser (gerundet)?', '18 g/mol'],
     ['Zwei Würfel werden geworfen. Wie groß ist die Wahrscheinlichkeit für die Augensumme 7?', '1/6'],
@@ -3354,19 +3402,19 @@ const RIDDLES = {
     ['Welche Steigung hat f(x) = x³ an der Stelle x = 2?', '12'],
     ['Wie groß ist die Summe aller Zahlen von 1 bis 100?', '5050'],
     ['Wie viele Rechtecke (Quadrate mitgezählt) gibt es in einem 2×2-Gitter?', '9'],
-    ['Drei Kisten sind mit „Äpfel“, „Birnen“ und „Gemischt“ beschriftet – alle Schilder sind falsch. Aus welcher Kiste musst du EINE Frucht ziehen, um alle richtig zu beschriften?', 'Aus der Kiste „Gemischt“'],
+    ['Drei Kisten sind mit „Äpfel“, „Birnen“ und „Gemischt“ beschriftet – alle Schilder sind falsch. Aus welcher Kiste musst du EINE Frucht ziehen, um alle richtig zu beschriften?', 'Aus der Kiste „Gemischt“', ['Gemischt', 'aus gemischt', 'die gemischte', 'gemischte kiste']],
     ['Auf wie viele Arten kann man 5 Personen in eine Reihe stellen?', '120'],
     ['Wie groß ist log₂(1024)?', '10'],
     ['Welches Element hat die Ordnungszahl 11?', 'Natrium'],
     ['Wie viele Doppelbindungen hat ein Ethen-Molekül?', '1 (C=C)'],
     ['3 Katzen fangen 3 Mäuse in 3 Minuten. Wie viele Katzen fangen 100 Mäuse in 100 Minuten?', '3'],
-    ['Welche Summenformel hat Ethanol?', 'C₂H₅OH (C₂H₆O)'],
+    ['Welche Summenformel hat Ethanol?', 'C₂H₅OH (C₂H₆O)', ['C2H5OH', 'C2H6O', 'CH3CH2OH']],
     ['Ein Kapital verdoppelt sich bei 7 % Zinsen ungefähr nach wie vielen Jahren?', 'ca. 10 Jahre (Faustregel 72/7)'],
-    ['A sagt: „B lügt.“ B sagt: „C lügt.“ C sagt: „A und B lügen.“ Jeder lügt immer oder sagt immer die Wahrheit. Wer sagt die Wahrheit?', 'Nur B'],
-    ['Welche Stoffklasse entsteht, wenn ein primärer Alkohol mild oxidiert wird?', 'Aldehyd (Alkanal)'],
+    ['A sagt: „B lügt.“ B sagt: „C lügt.“ C sagt: „A und B lügen.“ Jeder lügt immer oder sagt immer die Wahrheit. Wer sagt die Wahrheit?', 'Nur B', ['B', 'nur B', 'B sagt die Wahrheit', 'nur B sagt die Wahrheit', 'B ist ehrlich', 'B ehrlich']],
+    ['Welche Stoffklasse entsteht, wenn ein primärer Alkohol mild oxidiert wird?', 'Aldehyd (Alkanal)', ['Aldehyd', 'Aldehyde', 'Alkanal', 'Alkanale']],
     ['Wie viele Stereoisomere hat ein Molekül mit 2 verschiedenen Stereozentren höchstens?', '4'],
     ['Welche Wahrscheinlichkeit hat man, bei 3 Münzwürfen genau 2-mal Kopf zu werfen?', '3/8'],
-    ['Wie heißt das Produkt aus Ethanol und Essigsäure?', 'Essigsäureethylester (Ethylacetat)'],
+    ['Wie heißt das Produkt aus Ethanol und Essigsäure?', 'Essigsäureethylester (Ethylacetat)', ['Essigsäureethylester', 'Ethylacetat', 'Ethylethanoat', 'Ethansäureethylester', 'Ester']],
     ['Wie viele Kanten hat ein Oktaeder?', '12']]
 };
 function usedSet() { if (!S.used) S.used = []; return S.used; }
@@ -3378,7 +3426,7 @@ function sequence(level) {
 function riddles(level, n) {
   let pool = RIDDLES[level].filter(([q]) => !usedSet().includes('R' + q));
   if (pool.length < n) { S.used = usedSet().filter(k => !RIDDLES[level].some(([q]) => 'R' + q === k)); pool = RIDDLES[level]; }
-  const out = shuffle(pool).slice(0, n).map(([q, a]) => ({ kind: 'riddle', q, a }));
+  const out = shuffle(pool).slice(0, n).map(([q, a, alt]) => ({ kind: 'riddle', q, a, alt }));
   out.forEach(r => markUsed('R' + r.q)); return out;
 }
 
@@ -3430,7 +3478,6 @@ const triKey = c => c.join('');
 function isTriple(a, b, c) { for (let k = 0; k < 4; k++) { if ((a[k] + b[k] + c[k]) % 3) return false; } return true; }
 function triAll(cards) { const out = []; for (let i = 0; i < cards.length; i++) for (let j = i + 1; j < cards.length; j++) for (let k = j + 1; k < cards.length; k++) if (isTriple(cards[i], cards[j], cards[k])) out.push([i, j, k]); return out; }
 function triDeck() { const d = []; for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) for (let c = 0; c < 3; c++) for (let e = 0; e < 3; e++) d.push([a, b, c, e]); return shuffle(d); }
-
 /* ================= Spiele: Denken & Rechnen ================= */
 
 /* ---------- Baukasten für Frage-Spiele (Zettel oder Handy) ---------- */
@@ -3554,7 +3601,7 @@ qGame({
   paper: 'Schreibt eure <b>Antwort</b> auf – Zettel hoch!', phone: 'Gebt eure <b>Antwort</b> auf dem Handy ab.',
   prepare: level => shuffle([sequence(level), sequence(level), sequence(level), ...riddles(level, 3)]),
   ask: q => q.kind === 'seq' ? { kind: 'num', prompt: `Wie geht es weiter? ${q.q}, ?`, min: -1e7, max: 1e7 } : { kind: 'text', prompt: q.q },
-  judge: (q, v) => q.kind === 'seq' ? (Number(v) === Number(q.a) ? 'yes' : 'no') : ansMatch(v, q.a),
+  judge: (q, v) => q.kind === 'seq' ? (Number(v) === Number(q.a) ? 'yes' : 'no') : ansMatch(v, q.a, q.alt),
   body: q => q.kind === 'seq' ? `<div class="muted">Wie geht die Folge weiter?</div><div class="qseq">${q.q}, <span class="qm">?</span></div>` : `<div class="q">${q.q}</div>`,
   answer: q => `Antwort: <b>${q.a}</b>${q.h ? `<div class="muted" style="font-size:1rem">Regel: ${q.h}</div>` : ''}`
 });
@@ -3698,7 +3745,6 @@ regGame({
     next(g) { g.round++; this.newRound(g); }
   }
 });
-
 /* ================= Spiele: Strategie, Risiko, Verrat ================= */
 
 /* ---------- Der letzte Stein (gegen den Teufel) ---------- */
@@ -3995,7 +4041,6 @@ regGame({
   onSub(g, r) { if (g.phase !== 'decide' || g.roundOver) return; g.pick[r.team] = r.v; if (single() && r.v !== 'sit' && g.st[r.team] === 'in') { CUR.actions.draw(g); if (g.phase === 'judge') CUR.actions.confirm(g); return; } if (r.v === 'sit' && g.st[r.team] === 'in') { g.st[r.team] = 'safe'; g.tot[r.team] += g.streak[r.team]; if (!g.st.includes('in')) { g.roundOver = true; CUR.actions.askCard(g); } } }
 });
 function cardHTML(c, small) { const red = c.s === '♥' || c.s === '♦'; const r = RANKS[c.r] || c.r; return `<div class="pcard ${red ? 'red' : ''} ${small ? 'small' : ''}"><div class="t">${r}${c.s}</div><div class="c">${c.s}</div><div class="t r">${r}${c.s}</div></div>`; }
-
 /* ================= QR-Rätsel, Material-Duelle, Finale ================= */
 
 function qrSVG(text, cell) {
@@ -4030,7 +4075,7 @@ regGame({
     }).join('');
     const all = g.items.every(x => x.by !== null);
     const pend = g.inbox.filter(x => x.st === 'pending');
-    const inbox = phoneMode() ? `<div class="card"><h3>📥 Eingänge</h3>${pend.length ? pend.slice(-6).reverse().map(x => `<div class="arow" style="--tc:${tcol(x.team)}"><b>${tname(x.team)}</b><span class="av">R${x.n}: ${esc(x.a)}</span><span><button class="btn small" onclick="act('judge',${x.id},1)">✅</button> <button class="btn small" onclick="act('judge',${x.id},0)">❌</button></span></div>`).join('') : '<p class="muted">Klare Antworten prüft die App selbst. Unklare landen hier.</p>'}
+    const inbox = phoneMode() ? `<div class="card"><h3>📥 Eingänge</h3>${pend.length ? pend.slice(-6).reverse().map(x => (() => { const it = g.items.find(y => y.n === x.n) || {}; return `<div class="inrow" style="--tc:${tcol(x.team)}"><div class="inq">Rätsel ${x.n}: ${esc(it.kind === 'seq' ? 'Wie geht es weiter? ' + it.q + ', ?' : it.q || '')}</div><div class="arow" style="--tc:${tcol(x.team)}"><b>${tname(x.team)}</b><span class="av">„${esc(x.a)}“</span><span><button class="btn small" onclick="act('judge',${x.id},1)">✅</button> <button class="btn small" onclick="act('judge',${x.id},0)">❌</button></span></div><div class="insol">🔑 Lösung: <b>${esc(it.a || '')}</b></div></div>`; })()).join('') : '<p class="muted">Klare Antworten prüft die App selbst. Unklare landen hier – mit Rätsel und Lösung, damit du entscheiden kannst.</p>'}
       <div class="muted" style="font-size:.85rem">${g.inbox.filter(x => x.st === 'no').length} falsche Antworten bisher</div></div>` : '';
     return `<div class="play"><div class="qrgrid">${tiles}</div>
      <div class="side">${inbox}<div class="card"><h3>Für die Lehrkraft</h3><p class="muted">Rätsel antippen: groß anzeigen${phoneMode() ? '' : ' oder „gelöst von …“ eintragen'}.</p>
@@ -4060,7 +4105,7 @@ regGame({
   },
   onSub(g, r) {
     const it = g.items.find(x => x.n === r.v.n); if (!it || it.by !== null) return;
-    const m = ansMatch(r.v.a, it.a); const rec = { id: (g.inbox.length + 1), team: r.team, n: it.n, a: r.v.a, st: m === 'yes' ? 'yes' : m === 'no' ? 'no' : 'pending' };
+    const m = ansMatch(r.v.a, it.a, it.alt); const rec = { id: (g.inbox.length + 1), team: r.team, n: it.n, a: r.v.a, st: m === 'yes' ? 'yes' : m === 'no' ? 'no' : 'pending' };
     g.inbox.push(rec); if (m === 'yes') CUR.actions.solve(g, g.items.indexOf(it), r.team);
     feedback(r.team, m === 'yes' ? `✅ Rätsel ${it.n} richtig! +2 💎` : m === 'no' ? `❌ Rätsel ${it.n}: leider falsch.` : `❓ Rätsel ${it.n}: Die Lehrkraft prüft …`);
   }
@@ -4292,7 +4337,6 @@ function finBet(i, k, v) { const b = G.bets[i] || (G.bets[i] = { on: null, s: 0 
 function finTog(k) { const i = G.pkF.indexOf(k); i < 0 ? G.pkF.push(k) : G.pkF.splice(i, 1); render(); }
 function finPoints() { G.pkF.forEach(k => G.wins[k]++); if (G.pkF.length) beep('win'); finCheck(); if (G.phase !== 'over') newFinalQ(); render(); }
 function finPoint(k) { G.wins[k]++; finCheck(); if (G.phase !== 'over') newFinalQ(); render(); }
-
 /* ================= Großes Spiel: Teufelsbörse ================= */
 const BX_NAMES = [['Teufel & Söhne', '😈'], ['Schwefel AG', '🧪'], ['Höllenfeuer Energie', '🔥'], ['Dreizack Logistik', '🔱'], ['Mephisto Media', '📺'], ['Feuerkohle Mining', '⛏️'], ['Hornbrill Optik', '👓'], ['Pech & Partner', '🍀']];
 const BX_COLS = ['#ef4444', '#f2c14e', '#f97316', '#3b82f6', '#a855f7', '#22c55e', '#14b8a6', '#ec4899'];
@@ -4341,6 +4385,8 @@ function bxNew(level, duration) {
 function pick2(a) { return a[Math.floor(Math.random() * a.length)]; }
 function bxText(s, stocks) { return BXR[s.rule].t.replace('{X}', stocks[s.x] ? stocks[s.x].n : '?'); }
 function bxDay() { return BX.r === 0 ? 1 : Math.min(BX.days, Math.ceil(BX.r / BX.per)); }
+// laufende bzw. zuletzt gespielte Runde und ihre Nummer innerhalb des Börsentags
+function bxRoundInfo(r, R, per, phase) { const cur = Math.max(1, Math.min(phase === 'trade' ? r + 1 : r, R)); return { cur, day: Math.ceil(cur / per), inDay: (cur - 1) % per + 1 }; }
 // sichtbarer Anteil der Regel: Tag 1: 25 %, Tag 2: 50 %, Tag 3: 75 %, Tag 4: alles
 function bxFrac() { if (BX.phase === 'end') return 1; const d = BX.phase === 'pause' || BX.phase === 'lobby' ? Math.min(BX.days, Math.floor(BX.r / BX.per) + 1) : bxDay(); return [0, .25, .5, .75, 1][d] ?? 1; }
 function bxRuleShown(s, frac) {
@@ -4387,8 +4433,9 @@ function bxCloseRound() {
   BX.stocks.forEach((s, i) => { if (BXR[s.rule].dep) { c.np[i] = clamp(BXR[s.rule].f(prev[i], c, s.x, i)); c.chg[i] = c.np[i] - prev[i]; } });
   BX.stocks.forEach((s, i) => s.h.push(c.np[i]));
   BX.r = r; BX.lastChg = c.chg; bxSave(); bxPub(); render();
-  const tok = BX; setTimeout(() => { if (BX !== tok || BX.phase !== 'calc') return; if (BX.r >= BX.R) bxEnd(); else if (BX.r % BX.per === 0) { BX.phase = 'pause'; bxSave(); bxPub(); render(); beep('win'); } else bxOpenRound(); }, 6500);
+  const tok = BX; setTimeout(() => { if (BX !== tok || BX.phase !== 'calc') return; bxAfterCalc(); }, 6500);
 }
+function bxAfterCalc() { if (BX.r >= BX.R) bxEnd(); else if (BX.r % BX.per === 0) { BX.phase = 'pause'; bxSave(); bxPub(); render(); beep('win'); } else bxOpenRound(); }
 function bxEnd() { BX.phase = 'end'; bxSave(); bxPub(); render(); confetti(); beep('win'); }
 function bxSave() { const { _iv, ...rest } = BX; S.bx = rest; save(); }
 function bxPub() { netPublish(); }
@@ -4411,8 +4458,8 @@ function boerseIn(m) {
     else {
       const pr = bxPrice(i); let q = m.q === 'max' ? (m.side === 'buy' ? Math.floor(p.c / pr) : p.q[i]) : Math.floor(Number(m.q));
       if (!(q > 0)) no(m.side === 'buy' ? 'Zu wenig Geld.' : 'Keine Aktien zum Verkaufen.');
-      else if (m.side === 'buy') { if (q * pr > p.c) no('Zu wenig Geld.'); else { p.c -= q * pr; p.q[i] += q; BX.dem[i] += q; ok(`${q}× ${BX.stocks[i].n} gekauft`); } }
-      else if (m.side === 'sell') { if (q > p.q[i]) no('So viele Aktien hast du nicht.'); else { p.c += q * pr; p.q[i] -= q; BX.dem[i] -= q; ok(`${q}× ${BX.stocks[i].n} verkauft`); } }
+      else if (m.side === 'buy') { if (q * pr > p.c) no('Zu wenig Geld.'); else { p.c -= q * pr; p.q[i] += q; BX.dem[i] += q; ok(`${q}× ${BX.stocks[i].n} ${bxSecretActive(i) && bxSecretActive(i).by !== pid ? 'blind ' : ''}gekauft`); } }
+      else if (m.side === 'sell') { if (q > p.q[i]) no('So viele Aktien hast du nicht.'); else { p.c += q * pr; p.q[i] -= q; BX.dem[i] -= q; ok(`${q}× ${BX.stocks[i].n} ${bxSecretActive(i) && bxSecretActive(i).by !== pid ? 'blind ' : ''}verkauft`); } }
     }
     bxPub(); bxRenderSoon(); return;
   }
@@ -4439,7 +4486,7 @@ function boerseState() {
   });
   const left = BX.phase === 'trade' ? (BX.paused ? BX.left : Math.max(0, (BX.deadline - Date.now()) / 1000)) : 0;
   const top = ['pause', 'end'].includes(BX.phase) ? bxRanking().map(x => ({ n: x.n, v: x.v, id: x.id })) : null;
-  return { v: 2, mode: 'boerse', phase: BX.phase, paused: BX.paused, r: BX.r, R: BX.R, day: bxDay(), days: BX.days, left: Math.round(left), stocks, dice: BX.dice, pl, res: BX.res, top, ts: Date.now() };
+  return { v: 2, mode: 'boerse', phase: BX.phase, paused: BX.paused, r: BX.r, R: BX.R, per: BX.per, day: bxDay(), days: BX.days, left: Math.round(left), stocks, dice: BX.dice, pl, res: BX.res, top, ts: Date.now() };
 }
 
 /* ---- Lehrer-Bildschirm ---- */
@@ -4455,12 +4502,12 @@ function sparkSVG(h, col, big) {
 function viewBoerse() {
   if (!BX) return '<div class="card">Keine Börse aktiv.</div>';
   const st = boerseState(); const n = Object.keys(BX.pl).length;
-  const head = `<div class="ghead"><div class="gicon">📈</div><div><div class="gname">Teufelsbörse</div><div class="gsub">${BX.phase === 'lobby' ? 'Spieler verbinden sich …' : BX.phase === 'end' ? 'Börsenschluss!' : `Börsentag ${bxDay()} von ${BX.days} · Runde ${Math.min(BX.r + (BX.phase === 'trade' ? 1 : 0), BX.R)} von ${BX.R}`} · ${n} Spieler</div></div><div class="sp"></div>
+  const head = `<div class="ghead"><div class="gicon">📈</div><div><div class="gname">Teufelsbörse</div><div class="gsub">${BX.phase === 'lobby' ? 'Spieler verbinden sich …' : BX.phase === 'end' ? 'Börsenschluss!' : (() => { const ri = bxRoundInfo(BX.r, BX.R, BX.per, BX.phase); return `Börsentag ${ri.day} von ${BX.days} · Runde ${ri.inDay} von ${BX.per} (insgesamt ${ri.cur}/${BX.R})`; })()} · ${n} Spieler</div></div><div class="sp"></div>
     <button class="btn" onclick="openModal(bxRulesHTML()+'<div class=row><button class=&quot;btn primary&quot; onclick=closeModal()>Schließen</button></div>')">📜 Regeln</button>
     ${BX.phase !== 'lobby' && BX.phase !== 'end' ? `<button class="btn" onclick="confirmBox('Börse jetzt beenden und abrechnen?','bxEnd()','Beenden')">Börse beenden</button>` : ''}</div>`;
   if (BX.phase === 'lobby') {
     const url = studentURL();
-    return head + `<div class="grid2"><div class="card">${NET.status === 'on' && url ? `<div class="joinbox"><div class="qrbig">${qrSVG(url, 6)}</div><div><div class="muted">Jede/r scannt mit dem eigenen Handy:</div><div class="joinurl">${esc(url.replace(/^https?:\/\//, ''))}</div><div class="muted" style="margin-top:.8rem">Raum-Code</div><div class="joincode">${NET.code}</div><p class="muted">Handy ohne WLAN, mit mobilen Daten. Zu zweit an einem Handy geht auch.</p></div></div>` : phonesPanelHTML()}</div>
+    return head + `<div class="grid2"><div class="card">${NET.links && NET.links.length && url ? `<div class="joinbox"><div class="qrbig">${qrSVG(url, 6)}</div><div><div class="muted">Jede/r scannt mit dem eigenen Handy:</div><div class="joinurl">${esc(url.replace(/^https?:\/\//, ''))}</div><div class="muted" style="margin-top:.8rem">Raum-Code</div><div class="joincode">${NET.code}</div><p class="muted">Handy ohne WLAN, mit mobilen Daten. Zu zweit an einem Handy geht auch.</p></div></div>` : phonesPanelHTML()}</div>
       <div class="card"><h2>Händler (${n})</h2><div class="res">${Object.values(BX.pl).map(p => `<span class="pill" style="--tc:var(--gold)">${esc(p.n)}</span>`).join('') || '<span class="muted">Noch niemand da.</span>'}</div>
       <div class="row"><button class="btn" onclick="showBxRules()">📜 Regeln erklären</button><button class="btn primary big" onclick="bxStart()" ${n ? '' : 'disabled'}>🔔 Börse eröffnen</button></div></div></div>`;
   }
@@ -4483,7 +4530,7 @@ function viewBoerse() {
     ctrl = `<div class="bxclockbox"><div class="muted">Der Teufel würfelt …</div>${dieHTML(BX.dice[0])}${dieHTML(BX.dice[1])}<div style="font-size:1.6rem;font-weight:900">= ${BX.dice[0] + BX.dice[1]}</div><div class="muted">Neue Kurse!</div></div>`;
   } else if (BX.phase === 'pause') {
     const rk = bxRanking();
-    ctrl = `<div class="bxclockbox"><div><div style="font-size:1.4rem;font-weight:900">🔔 Ende von Börsentag ${BX.r / BX.per}</div><div class="muted">Mehr Wörter der Regeln werden aufgedeckt. Zeit für Absprachen!</div></div>${timerBtn(120, '2:00 Verhandlungszeit')}<button class="btn primary big" onclick="stopTimer();bxOpenRound()">Börsentag ${BX.r / BX.per + 1} starten ▶</button></div>`;
+    ctrl = `<div class="bxclockbox"><div><div style="font-size:1.4rem;font-weight:900">🔔 Ende von Börsentag ${Math.ceil(BX.r / BX.per)}</div><div class="muted">Mehr Wörter der Regeln werden aufgedeckt. Zeit für Absprachen!</div></div>${timerBtn(120, '2:00 Verhandlungszeit')}<button class="btn primary big" onclick="stopTimer();bxOpenRound()">Börsentag ${Math.ceil(BX.r / BX.per) + 1} starten ▶</button></div>`;
     side = `<div class="card"><h3>🏆 Zwischenstand</h3>${bxRankHTML(rk.slice(0, 5))}</div>`;
   } else if (BX.phase === 'end') {
     const rk = bxRanking();
@@ -4502,7 +4549,7 @@ function bxRulesHTML() {
    <li>Es gibt ${BX ? BX.stocks.length : 6} Aktien. <b>Jede Aktie folgt einer geheimen Regel</b>, nach der sich ihr Kurs am Ende jeder Runde ändert.</li>
    <li>In jeder Runde ist der Handel kurz geöffnet: Kaufen und verkaufen zum aktuellen Kurs. Dann würfelt der Teufel (manche Regeln brauchen den Wurf) und die Kurse ändern sich.</li>
    <li>Die Regeln sind zuerst nur zu <b>einem Viertel</b> zu lesen. Nach jedem Börsentag werden mehr Wörter aufgedeckt – am letzten Tag stehen sie ganz da.</li>
-   <li>🤫 <b>Geheimnis:</b> Einmal pro Spiel darfst du eine Aktie für 2 Runden verstecken – dann sieht niemand außer dir ihren Kurs.</li>
+   <li>🤫 <b>Geheimnis:</b> Einmal pro Spiel darfst du eine Aktie für 2 Runden verstecken – dann sieht niemand außer dir ihren Kurs. Die anderen können sie trotzdem kaufen und verkaufen – aber <b>blind</b>, ohne den Preis zu kennen.</li>
    <li><b>Absprachen sind ausdrücklich erlaubt</b> – aber niemand muss sich daran halten. 😈</li>
    <li>Am Ende gewinnt, wer am meisten wert ist: Bargeld + Aktien zum Schlusskurs.</li></ul></div>`;
 }
@@ -4513,7 +4560,7 @@ function startBoerse() {
   BX = bxNew(lv(), S.settings.duration === 90 ? 90 : 45); S.screen = 'boerse'; S.teams = []; bxSave();
   S.settings.phones = true; netConnect(); bxTick(); render();
 }
-function resumeBoerse() { BX = { ...S.bx }; if (BX.phase === 'trade') { BX.paused = true; BX.left = Math.max(10, BX.left || BX.tradeSec); } if (BX.phase === 'calc') BX.phase = 'pause'; S.screen = 'boerse'; netConnect(); bxTick(); render(); }
+function resumeBoerse() { BX = { ...S.bx }; if (BX.phase === 'trade') { BX.paused = true; BX.left = Math.max(10, BX.left || BX.tradeSec); } S.screen = 'boerse'; if (BX.phase === 'calc') { if (BX.r % BX.per === 0 || BX.r >= BX.R) { BX.phase = BX.r >= BX.R ? 'end' : 'pause'; } else { BX.phase = 'trade'; BX.dem = BX.stocks.map(() => 0); BX.res = {}; BX.total = BX.tradeSec; BX.paused = true; BX.left = BX.tradeSec; } } netConnect(); bxTick(); render(); }
 
 /* ---- Handy (Schüler) ---- */
 function stuBoerse(s) {
@@ -4539,11 +4586,11 @@ function stuBoerse(s) {
     const p = prices[i]; const exp = ST.bxOpen === i;
     return `<div class="sbx" style="--tc:${x.c}"><div class="sbxh" onclick="ST.bxOpen=ST.bxOpen===${i}?null:${i};stuRender()"><span>${x.e}</span><b>${esc(x.n)}</b><span class="sp"></span><span class="sbxp">${p === null ? '???' : p}</span>${x.d !== null && p !== null ? `<span class="${x.d > 0 ? 'up' : x.d < 0 ? 'down' : ''}">${x.d > 0 ? '▲' : x.d < 0 ? '▼' : '●'}</span>` : ''}</div>
       <div class="sbxr"><span class="muted">Besitz: <b style="color:#fff">${me.q[i]}</b></span><span class="sp"></span>
-       <button class="sell" onclick="stuBxOrder(${i},'sell')" ${open && me.q[i] ? '' : 'disabled'}>Verkaufen</button><button class="buy" onclick="stuBxOrder(${i},'buy')" ${open && p !== null ? '' : 'disabled'}>Kaufen</button></div>
+       <button class="sell" onclick="stuBxOrder(${i},'sell')" ${open && me.q[i] ? '' : 'disabled'}>Verkaufen</button><button class="buy" onclick="stuBxOrder(${i},'buy')" ${open ? '' : 'disabled'}>${p === null ? 'Blind kaufen' : 'Kaufen'}</button></div>
       ${exp ? `<div class="sbxx">${sparkSVG(x.h, x.c, true)}<div class="muted" style="font-size:.95rem">Regel: ${esc(x.rule)}</div>${!me.us && open && p !== null ? `<button class="sbtn ghost" onclick="stuBxSecret(${i})">🤫 Geheimnis: diese Aktie 2 Runden verstecken</button>` : ''}</div>` : ''}</div>`;
   }).join('');
   const top = s.top ? `<div class="sfb" style="text-align:left">🏆 ${s.phase === 'end' ? 'Endstand' : 'Zwischenstand'}: ${s.top.slice(0, 5).map((t, k) => `${k + 1}. ${esc(t.n)} (${t.v})`).join(' · ')}${(() => { const k = s.top.findIndex(t => t.id === pid); return k >= 5 ? `<br>Du: Platz ${k + 1} (${s.top[k].v})` : ''; })()}</div>` : '';
-  return `<div class="shead" style="--tc:#b5171c"><span>📈 <b>${esc(me.n)}</b></span><span>Runde ${Math.min(s.r + (s.phase === 'trade' ? 1 : 0), s.R)}/${s.R}</span></div>
+  return `<div class="shead" style="--tc:#b5171c"><span>📈 <b>${esc(me.n)}</b></span><span>${s.per ? (() => { const ri = bxRoundInfo(s.r, s.R, s.per, s.phase); return `Tag ${ri.day} · Runde ${ri.inDay}/${s.per}`; })() : `Runde ${Math.min(s.r + (s.phase === 'trade' ? 1 : 0), s.R)}/${s.R}`}</span></div>
     <div class="sbxstat">${phase}</div>
     <div class="sbxmoney"><div><span class="muted">Bargeld</span><b>${me.c}</b></div><div><span class="muted">Aktien${hidden ? ' (≈)' : ''}</span><b>${Math.round(depot)}</b></div><div><span class="muted">Gesamt</span><b class="gold">${Math.round(me.c + depot)}</b></div></div>
     ${top}${ST.bxMsg ? `<div class="sfb ${ST.bxMsg.ok ? '' : 'bad'}">${esc(ST.bxMsg.msg)}</div>` : ''}${ST.bxPend ? '<div class="muted" style="text-align:center">⏳ wird ausgeführt …</div>' : ''}
@@ -4565,7 +4612,6 @@ function stuBxClock() {
     const el = document.getElementById('stuclock'); if (el) el.textContent = fmtSec(ST.bxLeft);
   }, 500);
 }
-
 /* ================= Großes Spiel: Edelstein-Schwarzmarkt ================= */
 const MK_KIND = { D: { n: 'Diamant', e: '💎', c: '#38bdf8' }, G: { n: 'Gold', e: '🟡', c: '#f2c14e' }, S: { n: 'Silber', e: '⚪', c: '#cbd5e1' }, B: { n: 'Bronze', e: '🟤', c: '#cd7f32' }, X: { n: 'Bombe', e: '💣', c: '#ef4444' } };
 const MK_GEMS = [['D', 6], ['D', 5], ['G', 5], ['G', 4], ['S', 4], ['S', 3], ['S', 2], ['B', 2], ['B', 1], ['B', 2], ['B', 1]];
@@ -4686,7 +4732,7 @@ function marktState() {
 // private Nachrichten: nur die eigene Karte, eigene Spionage, wessen geheimer Partner man ist
 const _mkPrivCache = {};
 function marktPrivPub() {
-  if (!NET.cl || NET.status !== 'on') return;
+  if (!netLive()) return;
   Object.entries(MX.pl).forEach(([id, p]) => {
     if (p.t === undefined) return; const tb = MX.tables[p.t]; if (!tb.cards) return;
     const mine = mkCur(tb) === id; const sp = MX.spy[id];
@@ -4694,7 +4740,7 @@ function marktPrivPub() {
     const o = { r: MX.round, card: see ? tb.cards[id] : null, myturn: MX.phase === 'play' && mine, bomb: tb.cards[id].k === 'X' && mine, spyUsed: !!sp,
       spy: sp && sp.r === MX.round && sp.step === tb.step && mine ? { slot: sp.slot, c: sp.c } : null, partnerOf: MX.manitto ? MX.pl[MX.man[id]] && MX.pl[MX.man[id]].n : null };
     const js = JSON.stringify(o); if (_mkPrivCache[id] === js) return; _mkPrivCache[id] = js;
-    try { NET.cl.publish(topicOf(NET.code, 'down/p_' + id), js, { qos: 1, retain: true }); } catch (e) { }
+    netPub('down/p_' + id, js, { qos: 1, retain: true });
   });
 }
 
@@ -4720,7 +4766,7 @@ function viewMarkt() {
     ${!['lobby', 'end'].includes(MX.phase) ? `<button class="btn" onclick="confirmBox('Spiel jetzt beenden und abrechnen?','mkFinish();mkSave();netPublish();render()','Beenden')">Beenden</button>` : ''}</div>`;
   if (MX.phase === 'lobby') {
     const url = studentURL(); const T = Math.max(1, Math.ceil(n / 9));
-    return head + `<div class="grid2"><div class="card">${NET.status === 'on' && url ? `<div class="joinbox"><div class="qrbig">${qrSVG(url, 6)}</div><div><div class="muted">Jede/r scannt mit dem eigenen Handy:</div><div class="joinurl">${esc(url.replace(/^https?:\/\//, ''))}</div><div class="muted" style="margin-top:.8rem">Raum-Code</div><div class="joincode">${NET.code}</div><p class="muted">Mobile Daten statt WLAN. Die App verteilt alle auf Tische.</p></div></div>` : phonesPanelHTML()}</div>
+    return head + `<div class="grid2"><div class="card">${NET.links && NET.links.length && url ? `<div class="joinbox"><div class="qrbig">${qrSVG(url, 6)}</div><div><div class="muted">Jede/r scannt mit dem eigenen Handy:</div><div class="joinurl">${esc(url.replace(/^https?:\/\//, ''))}</div><div class="muted" style="margin-top:.8rem">Raum-Code</div><div class="joincode">${NET.code}</div><p class="muted">Mobile Daten statt WLAN. Die App verteilt alle auf Tische.</p></div></div>` : phonesPanelHTML()}</div>
       <div class="card"><h2>Spieler (${n})</h2><div class="res">${Object.values(MX.pl).map(p => `<span class="pill" style="--tc:var(--gold)">${esc(p.n)}</span>`).join('') || '<span class="muted">Noch niemand da.</span>'}</div>
       ${n >= 3 ? `<p class="muted">→ ${T} Tisch${T > 1 ? 'e' : ''} mit je ${Math.floor(n / T)}${n % T ? '–' + Math.ceil(n / T) : ''} Personen</p>` : '<p class="muted">Mindestens 3 Spieler.</p>'}
       <div class="row"><button class="btn" onclick="openModal(mkRulesHTML()+'<div class=row><button class=&quot;btn primary&quot; onclick=closeModal()>Schließen</button></div>')">📜 Regeln erklären</button><button class="btn primary big" onclick="mkStart()" ${n >= 3 ? '' : 'disabled'}>💎 Tische bilden & austeilen</button></div></div></div>`;
@@ -4840,7 +4886,6 @@ function mkNoteAfterSwap(t) { // meine bisherige Karte ist jetzt beim Tauschpart
 }
 function stuMkSwap(t) { mkNoteAfterSwap(t); if (!stuSend({ type: 'mswap', pid: ST.pid, target: t })) { stuToast('Keine Verbindung!'); return; } ST.mkSpyPick = false; if (navigator.vibrate) try { navigator.vibrate(40); } catch (e) { } stuToast('Getauscht!'); }
 function stuMkSpy(sl) { stuSend({ type: 'mspy', pid: ST.pid, slot: sl }); ST.mkSpyPick = false; stuRender(); }
-
 /* ================= Kleines Spiel: Teufelszaun (Rätsel-Rennen am Handy) ================= */
 let ZX = null;
 /* Kanten: horizontale h[r][c] (r=0..R, c=0..C-1), vertikale v[r][c] (r=0..R-1, c=0..C) */
@@ -4968,7 +5013,7 @@ function viewZaun() {
   const rankH = `<div class="board">${rank.slice(0, 10).map((x, k) => `<div class="bar" style="--tc:${['#f2c14e', '#c0c0c0', '#cd7f32'][k] || '#6b6385'}"><div class="rk">${k + 1}.</div><div>${esc(x.n)}</div><div class="tr"><i style="width:${Math.max(2, 100 * x.pts / Math.max(1, rank[0].pts))}%"></i></div><div class="s">${x.pts}</div></div>`).join('')}</div>`;
   if (ZX.phase === 'lobby') {
     const url = studentURL();
-    return head + `<div class="grid2"><div class="card">${NET.status === 'on' && url ? `<div class="joinbox"><div class="qrbig">${qrSVG(url, 6)}</div><div><div class="muted">Jede/r scannt mit dem eigenen Handy:</div><div class="joinurl">${esc(url.replace(/^https?:\/\//, ''))}</div><div class="muted" style="margin-top:.8rem">Raum-Code</div><div class="joincode">${NET.code}</div></div></div>` : phonesPanelHTML()}</div>
+    return head + `<div class="grid2"><div class="card">${NET.links && NET.links.length && url ? `<div class="joinbox"><div class="qrbig">${qrSVG(url, 6)}</div><div><div class="muted">Jede/r scannt mit dem eigenen Handy:</div><div class="joinurl">${esc(url.replace(/^https?:\/\//, ''))}</div><div class="muted" style="margin-top:.8rem">Raum-Code</div><div class="joincode">${NET.code}</div></div></div>` : phonesPanelHTML()}</div>
       <div class="card">${zRulesHTML()}<h3>Spieler (${n})</h3><div class="res">${Object.values(ZX.pl).map(p => `<span class="pill" style="--tc:var(--gold)">${esc(p.n)}</span>`).join('') || '<span class="muted">Noch niemand da.</span>'}</div>
       <div class="row"><button class="btn primary big" onclick="zNextPuzzle()" ${n ? '' : 'disabled'}>🔗 Erstes Rätsel starten</button></div></div></div>`;
   }
@@ -5068,7 +5113,6 @@ regGame({
   }
 });
 function zqTime(p) { return { 3: 120, 4: 180, 5: 240, 6: 330 }[p.R] || 240; }
-
 /* ================= Exil-Spiele aus Staffel 3: Flaggen-Gedächtnis & Symmetrie-Puzzle ================= */
 
 /* ---------- Flaggen ---------- */
@@ -5111,10 +5155,12 @@ function flagSVG(code, style) {
 function flagCfg() { return { 1: { k: 8, dur: 1500, board: 16, pick: 4, cols: 4 }, 2: { k: 10, dur: 1200, board: 20, pick: 5, cols: 5 }, 3: { k: 10, dur: 1000, board: 25, pick: 5, cols: 5 } }[lv()]; }
 function flagRound(cfg, used) {
   const all = Object.keys(FLAGS); let pool = all.filter(c => !used.includes(c)); if (pool.length < cfg.k + 4) pool = all;
-  const targets = shuffle(pool).slice(0, cfg.k); const board = new Set(targets);
-  // Verwechslungsgefahr: zu jeder Zielflagge möglichst eine ähnliche dazu
-  shuffle(targets).forEach(t => { if (board.size >= cfg.board) return; const grp = FLAG_LOOK.filter(g => g.includes(t)).flat().filter(x => !board.has(x)); if (grp.length) board.add(pick(grp)); });
-  shuffle(all).forEach(x => { if (board.size < cfg.board) board.add(x); });
+  const targets = shuffle(pool).slice(0, cfg.k);
+  // Nur so viele gezeigte Flaggen auf die Tafel, wie man auswählen darf
+  const board = new Set(shuffle(targets).slice(0, cfg.pick));
+  // Verwechslungsgefahr: zu jeder gezeigten Flagge möglichst eine ähnliche dazu (aber keine andere gezeigte)
+  shuffle(targets).forEach(t => { if (board.size >= cfg.board) return; const grp = FLAG_LOOK.filter(g => g.includes(t)).flat().filter(x => !board.has(x) && !targets.includes(x)); if (grp.length) board.add(pick(grp)); });
+  shuffle(all).forEach(x => { if (board.size < cfg.board && !targets.includes(x)) board.add(x); });
   return { targets, board: shuffle([...board]) };
 }
 function flagGridHTML(g, opts) {
@@ -5131,8 +5177,8 @@ regGame({
   material: () => how('Zettel & Stift', 'ein Handy pro Team'),
   rules: () => { const c = flagCfg(); return `<ul>
     <li><b>${c.k} Flaggen</b> blitzen nacheinander auf – je ${c.dur / 1000} s, und das Ganze <b>dreimal</b> in derselben Reihenfolge. Nicht mitschreiben, nur merken!</li>
-    <li>Danach erscheinen <b>${c.board} nummerierte Flaggen</b>. Alle ${c.k} gesuchten sind dabei – aber auch viele, die ihnen <b>zum Verwechseln ähnlich</b> sehen.</li>
-    <li>${how(`Schreibt in 60 s <b>bis zu ${c.pick} Nummern</b> auf, die ihr wiedererkennt.`, `Tippt in 60 s <b>bis zu ${c.pick} Flaggen</b> auf dem Handy an und gebt ab.`)}</li>
+    <li>Danach erscheinen <b>${c.board} nummerierte Flaggen</b>. Davon waren <b>genau ${c.pick}</b> vorher zu sehen – die anderen sind neu, viele davon sehen den gezeigten <b>zum Verwechseln ähnlich</b>.</li>
+    <li>${how(`Schreibt in 60 s die <b>${c.pick} Nummern</b> auf, die ihr wiedererkennt.`, `Tippt in 60 s die <b>${c.pick} Flaggen</b> auf dem Handy an und gebt ab.`)}</li>
     <li>Jede richtige Flagge: <b>+1 ${GEM}</b>. Falsche kosten nichts. 3 Runden.</li></ul>
     <div class="example">${['IE', 'CI', 'IT'].map(x => flagSVG(x, 'width:4.5rem')).join('')}<div class="txt">Aufgepasst: Irland, Elfenbeinküste und Italien sehen sich sehr ähnlich!</div></div>`; },
   init: () => ({ i: 0, n: 3, used: [] }),
@@ -5147,13 +5193,13 @@ regGame({
     }
     if (g.ph === 'gap') return `<div class="card center flagstage"><div class="flagbig" style="display:flex;align-items:center;justify-content:center;font-size:4rem">⏳</div><div class="flagprog">Gleich kommt die Tafel …</div></div>`;
     if (g.ph === 'pick') {
-      if (single()) return `<div class="card"><p>Welche ${cfg.k} Flaggen hast du gesehen? Tippe rechts bis zu ${cfg.pick} an und gib ab.</p><div class="row"><button class="btn" onclick="act('reveal')">Auflösen</button></div></div>`;
-      return `<div class="play"><div class="card">${flagGridHTML(g)}</div><div class="side"><div class="card"><p>${how(`Schreibt bis zu <b>${cfg.pick} Nummern</b> auf!`, `Tippt bis zu <b>${cfg.pick} Flaggen</b> auf dem Handy an.`)}</p>${subsHTML(g.ask)}<div class="row">${timerBtn(60, 'Zeit neu')}</div></div><button class="btn primary big" onclick="act('reveal')">Auflösen</button></div></div>`;
+      if (single()) return `<div class="card"><p>Genau ${cfg.pick} Flaggen auf der Tafel hast du gesehen. Tippe sie rechts an und gib ab.</p><div class="row"><button class="btn" onclick="act('reveal')">Auflösen</button></div></div>`;
+      return `<div class="play"><div class="card">${flagGridHTML(g)}</div><div class="side"><div class="card"><p>${how(`Genau <b>${cfg.pick}</b> davon waren dabei – schreibt ihre Nummern auf!`, `Genau <b>${cfg.pick}</b> davon waren dabei – tippt sie auf dem Handy an.`)}</p>${subsHTML(g.ask)}<div class="row">${timerBtn(60, 'Zeit neu')}</div></div><button class="btn primary big" onclick="act('reveal')">Auflösen</button></div></div>`;
     }
     // reveal
     const s = g.ask ? subs(g.ask) : {}; const who = {};
     Object.entries(s).forEach(([t, r]) => (r.v || []).forEach(n => (who[n] = who[n] || []).push(Number(t))));
-    const seq = `<div class="fseq">${g.targets.map(c => flagSVG(c, 'width:3.6rem')).join('')}</div>`;
+    const seq = `<div class="fseq">${g.targets.map(c => `<span class="${g.board.includes(c) ? 'on' : 'off'}">${flagSVG(c, 'width:3.6rem')}</span>`).join('')}</div><p class="muted" style="text-align:center;margin-top:-.4rem">Leuchtend: diese ${cfg.pick} waren auf der Tafel.</p>`;
     let side;
     if (pm) side = `<div class="card"><h3>Treffer</h3>${S.teams.map((t, i) => { const r = s[i]; const h = r ? r.v.filter(n => g.targets.includes(g.board[n - 1])).length : null; return `<div class="arow" style="--tc:${t.color}"><b>${esc(t.name)}</b><span class="av">${r ? r.v.join(', ') : '<span class="muted">keine Abgabe</span>'}</span><b class="gold">${h === null ? '' : '+' + h}</b></div>`; }).join('')}</div>`;
     else side = `<div class="card"><h3>Treffer eintragen</h3><p class="muted">Wie viele richtige Nummern hat jedes Team?</p>${S.teams.map((t, i) => `<div class="arow" style="--tc:${t.color}"><b>${esc(t.name)}</b><span class="fstep">${Array.from({ length: cfg.pick + 1 }, (_, k) => `<button class="${g.paper[i] === k ? 'on' : ''}" onclick="act('paperHits',${i},${k})">${k}</button>`).join('')}</span></div>`).join('')}</div>`;
@@ -5168,7 +5214,7 @@ regGame({
       later(3 * cfg.k * cfg.dur, () => { g.ph = 'gap'; });
       later(3 * cfg.k * cfg.dur + 4000, () => CUR.actions.pick(g));
     },
-    pick(g) { g.ph = 'pick'; g.ask = ask({ kind: 'flags', prompt: `Welche Flaggen waren dabei? Bis zu ${g.cfg.pick} antippen!`, items: g.board, n: g.cfg.pick }); startTimer(60); beep('tick'); },
+    pick(g) { g.ph = 'pick'; g.ask = ask({ kind: 'flags', prompt: `Genau ${g.cfg.pick} dieser Flaggen waren dabei. Welche?`, items: g.board, n: g.cfg.pick }); startTimer(60); beep('tick'); },
     reveal(g) {
       if (g.ph === 'reveal') return; g.ph = 'reveal'; stopTimer();
       if (phoneMode()) { const s = subs(g.ask); S.teams.forEach((_, i) => { const r = s[i]; if (!r) return; const h = r.v.filter(n => g.targets.includes(g.board[n - 1])).length; if (h) award(i, h); feedback(i, `${h} von ${r.v.length} richtig: +${h} 💎`); }); beep('win'); }
@@ -5318,7 +5364,6 @@ regGame({
     next(g) { g.i++; this.load(g); }
   }
 });
-
 /* ================= Großes Spiel: Wall Go & Wall Go II (Gruppen à 2–4, jede/r am eigenen Handy) ================= */
 let WX = null;
 const W_COLS = ['#ef4444', '#3b82f6', '#22c55e', '#eab308'];
@@ -5505,7 +5550,7 @@ function wStartRound() {
     if (cost < bc) { bc = cost; best = gs; }
   }
   // alte Spielfelder auf dem Server löschen
-  if (NET.cl && NET.status === 'on') WX.ms.forEach(m => { try { NET.cl.publish(topicOf(NET.code, 'down/w' + WX.round + '_' + m.id), '', { qos: 1, retain: true }); } catch (e) { } });
+  if (netLive()) WX.ms.forEach(m => netPub('down/w' + WX.round + '_' + m.id, '', { qos: 1, retain: true }));
   WX.round++; const sv = S.settings.wgVar; WX.v = sv === 'mix' ? (WX.round % 2 ? 1 : 2) : Number(sv) || 1;
   Object.values(WX.pl).forEach(p => p.m = -1);
   WX.ms = best.map((g, i) => {
@@ -5516,8 +5561,8 @@ function wStartRound() {
 }
 const _wPubT = {};
 function wPub(m) {
-  if (!NET.cl || NET.status !== 'on') return; clearTimeout(_wPubT[m.id]);
-  _wPubT[m.id] = setTimeout(() => { try { NET.cl.publish(topicOf(NET.code, 'down/w' + WX.round + '_' + m.id), JSON.stringify(wPubState(m)), { qos: 1, retain: true }); } catch (e) { } }, 60);
+  if (!netLive()) return; clearTimeout(_wPubT[m.id]);
+  _wPubT[m.id] = setTimeout(() => netPub('down/w' + WX.round + '_' + m.id, JSON.stringify(wPubState(m)), { qos: 1, retain: true }), 60);
 }
 function wAfter(m) {
   if (m.ph !== 'done') m.dl = wTurnMs() ? Date.now() + wTurnMs() : 0;
@@ -5592,7 +5637,7 @@ function viewWall() {
   const rankH = `<div class="board">${rank.slice(0, 12).map((x, k) => `<div class="bar" style="--tc:${['#f2c14e', '#c0c0c0', '#cd7f32'][k] || '#6b6385'}"><div class="rk">${k + 1}.</div><div>${esc(x.n)}</div><div class="tr"><i style="width:${Math.max(2, 100 * x.pts / Math.max(1, rank[0].pts))}%"></i></div><div class="s">${x.pts}</div></div>`).join('')}</div><p class="muted" style="font-size:.85rem">Sieg 3 · 2. Platz 1 (ab 3er-Gruppe) · bei Gleichstand zählen Siege, dann Felder.</p>`;
   if (WX.phase === 'lobby') {
     const url = studentURL();
-    return head + `<div class="grid2"><div class="card">${NET.status === 'on' && url ? `<div class="joinbox"><div class="qrbig">${qrSVG(url, 6)}</div><div><div class="muted">Jede/r scannt mit dem eigenen Handy:</div><div class="joinurl">${esc(url.replace(/^https?:\/\//, ''))}</div><div class="muted" style="margin-top:.8rem">Raum-Code</div><div class="joincode">${NET.code}</div></div></div>` : phonesPanelHTML()}
+    return head + `<div class="grid2"><div class="card">${NET.links && NET.links.length && url ? `<div class="joinbox"><div class="qrbig">${qrSVG(url, 6)}</div><div><div class="muted">Jede/r scannt mit dem eigenen Handy:</div><div class="joinurl">${esc(url.replace(/^https?:\/\//, ''))}</div><div class="muted" style="margin-top:.8rem">Raum-Code</div><div class="joincode">${NET.code}</div></div></div>` : phonesPanelHTML()}
       <h3>Spieler (${n})</h3><div class="res">${Object.values(WX.pl).map(p => `<span class="pill" style="--tc:var(--gold)">${esc(p.n)}</span>`).join('') || '<span class="muted">Noch niemand da.</span>'}</div>
       ${wSettingsHTML()}${n >= 2 ? `<p class="muted">${n} Spieler → Gruppen: ${wSizes(n, Number(S.settings.wgSize)).join(' + ')}</p>` : ''}
       <div class="row"><button class="btn primary big" onclick="wStartRound()" ${n >= 2 ? '' : 'disabled'}>🧱 Runde 1 starten</button></div></div>
@@ -5692,7 +5737,6 @@ function stuWSend() {
   G2.sent = Date.now(); if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) { }
   stuRender(); setTimeout(stuRender, 5200);
 }
-
 /* ================= Rendern ================= */
 function renderTop() {
   const showTeams = S.teams.length && !['setup', 'teams', 'boerse', 'markt', 'zaun', 'wall'].includes(S.screen);
@@ -5791,7 +5835,7 @@ function viewBigSetup() {
 }
 function resumeShow() { S._resume = false; S.planIdx = Math.min(S.planIdx, S.plan.length); if (S.settings.phones) { S._afterPhones = 'interlude'; S.screen = 'phones'; save(); netConnect(); render(); return; } S.screen = 'interlude'; save(); render(); }
 function phonesContinue() { const t = S._afterPhones; S._afterPhones = null; if (t === 'interlude') { S.screen = 'interlude'; save(); netPublish(); render(); } else toPlanAfterPhones(); }
-function toTeams() { if (NET.cl) netDisconnect(); S.netCode = null; S.teams = []; S.indiv = {}; S.mixed = false; S.history = []; S.used = []; S.finaleDone = false; NET.subs = {}; NET.logs = {}; S.pmap = {};
+function toTeams() { if (NET.links && NET.links.length) netDisconnect(); S.netCode = null; S.teams = []; S.indiv = {}; S.mixed = false; S.history = []; S.used = []; S.finaleDone = false; NET.subs = {}; NET.logs = {}; S.pmap = {};
   if (single()) { S.teams = [{ name: (S.settings.playerName || '').trim() || 'Du', color: '#f2c14e', score: 0, members: [] }]; S.settings.individual = false; S._phonesDone = true; save(); toPlanAfterPhones(); return; }
   if (solo()) { S.settings.phones = true; S.settings.individual = false; S._afterPhones = 'plan'; S.screen = 'phones'; save(); netConnect(); render(); return; }
   makeTeams(); S.screen = 'teams'; S.teamsDrawn = S.settings.teamMode === 'fixed'; save(); render(); }
@@ -5939,7 +5983,6 @@ function boot() {
   S.screen = 'setup';
   render();
 }
-
 /* ================= Schüler-Ansicht (Handy) ================= */
 const ST = { mkNoteShow: true, code: '', team: null, state: null, status: 'connecting', sent: {}, draft: {}, open: null, cl: null, dev: '' };
 function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -5953,17 +5996,45 @@ function studentBoot() {
   ST.pid = lsGet('tp_pid_' + ST.code); ST.bname = lsGet('tp_bname') || ''; stuBxClock();
   stuRender(); setTimeout(() => { if (!ST.state) { ST.slow = true; stuRender(); } }, 10000);
   if (typeof mqtt === 'undefined') { ST.status = 'fail'; stuRender(); return; }
-  const list = brokerList(); const url = list[Math.min(list.length - 1, Math.max(0, Number(QS.get('b')) || 0))];
-  const cl = mqtt.connect(url, { clientId: 'tpS' + ST.dev + Math.random().toString(36).slice(2, 5), reconnectPeriod: 2000, connectTimeout: 8000, clean: true, keepalive: 30 });
-  ST.cl = cl;
-  cl.on('connect', () => { ST.status = 'on'; cl.subscribe(topicOf(ST.code, 'down'), { qos: 1 }); if (ST.pid) cl.subscribe(topicOf(ST.code, 'down/p_' + ST.pid), { qos: 1 }); stuJoin(); if (ST.pid && ST.bname) stuSend({ type: 'bjoin', pid: ST.pid, name: ST.bname }); stuRender(); });
-  cl.on('close', () => { if (ST.status === 'on') { ST.status = 'reconnecting'; stuRender(); } });
+  const list = brokerList(); const b0 = Math.min(list.length - 1, Math.max(0, Number(QS.get('b')) || 0));
+  ST.order = list.map((_, k) => (b0 + k) % list.length); ST.k = 0; ST.out = []; ST.seq = Number(lsGet('tp_seq_' + ST.code)) || 0;
+  stuConnect();
+  // Wächter: kommt länger nichts vom Board, ist die Verbindung „tot“ (typisch bei mobilen Daten) → neu aufbauen
+  setInterval(() => {
+    const now = Date.now(); const quiet = now - Math.max(ST.lastRx || 0, ST.connAt || 0);
+    const conn = ST.cl && ST.cl.connected;
+    if (!conn && now - (ST.downAt || ST.connAt || now) > 7000) { ST.k++; stuConnect(); } // dieser Server ist nicht erreichbar → nächsten probieren
+    else if (conn && quiet > 12000) { ST.k++; stuConnect(); } // verbunden, aber es kommt nichts an → anderen Server nehmen (das Board ist auf allen)
+    stuFlush();
+    const bad = ST.status !== 'on' || quiet > 9000 || ST.out.some(e => now - e.t > 6000);
+    if (bad !== !!ST.bad) { ST.bad = bad; stuRender(); }
+  }, 2000);
+  const wake = () => { if (Date.now() - (ST.lastRx || 0) > 6000) stuConnect(); else stuFlush(true); };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
+  window.addEventListener('online', wake); window.addEventListener('focus', wake);
+}
+function stuConnect() {
+  const old = ST.cl; ST.cl = null; if (old) { try { old.removeAllListeners(); old.on('error', () => { });  old.end(true); } catch (e) { } }
+  const list = brokerList(); const url = list[ST.order[ST.k % ST.order.length]];
+  const cl = mqtt.connect(url, { clientId: 'tpS' + ST.dev + Math.random().toString(36).slice(2, 5), reconnectPeriod: 2000, connectTimeout: 7000, clean: true, keepalive: 10 });
+  ST.cl = cl; ST.connAt = Date.now(); ST.downAt = Date.now(); ST.gotHere = false; if (ST.status === 'on') ST.status = 'reconnecting';
+  cl.on('connect', () => {
+    if (ST.cl !== cl) return; ST.status = 'on'; ST.connAt = Date.now(); ST.downAt = 0;
+    const tps = [topicOf(ST.code, 'down')]; if (ST.pid) tps.push(topicOf(ST.code, 'down/p_' + ST.pid)); if (ST.wTopic) tps.push(ST.wTopic);
+    cl.subscribe(tps, { qos: 1 }); stuJoin(); if (ST.pid && ST.bname) stuSend({ type: 'bjoin', pid: ST.pid, name: ST.bname }); stuFlush(true); stuRender();
+  });
+  cl.on('close', () => { if (ST.cl !== cl) return; if (!ST.downAt) ST.downAt = Date.now(); if (ST.status === 'on') { ST.status = 'reconnecting'; stuRender(); } });
   cl.on('error', () => { });
-  cl.on('message', (tp, m) => {
+  cl.on('message', (tp, m) => { if (ST.cl !== cl) return; ST.lastRx = Date.now(); ST.gotHere = true; ST.wdFails = 0; try { stuOnMsg(tp, m); } catch (e) { console.error(e); } });
+}
+function stuOnMsg(tp, m) {
     if (ST.wTopic && tp === ST.wTopic) { let o; try { o = JSON.parse(m.toString()); } catch (e) { return; } const old = ST.wm; ST.wm = o; ST.wmRecv = Date.now(); const k = o.ids.indexOf(ST.pid); if (o.ph !== 'done' && o.turn === k && (!old || old.turn !== k || old.ph !== o.ph) && navigator.vibrate) try { navigator.vibrate([80, 60, 80]); } catch (e) { } stuRender(); return; }
     if (String(tp).startsWith(topicOf(ST.code, 'down/w'))) return;
     let ns; try { ns = JSON.parse(m.toString()); } catch (e) { return; }
+    if (ns.ak && ns.ak[ST.dev] && ST.out.length) ST.out = ST.out.filter(e => !ns.ak[ST.dev].includes(e.m.sq));
     if (ST.pid && tp === topicOf(ST.code, 'down/p_' + ST.pid)) { const old = ST.priv; ST.priv = ns; if (old && old.myturn !== ns.myturn) { ST.mkSpyPick = false; if (ns.myturn && navigator.vibrate) try { navigator.vibrate([80, 60, 80]); } catch (e) { } } stuRender(); return; }
+    // Wiederholung des gleichen Zustands (Herzschlag vom Board): nicht neu zeichnen
+    const key = JSON.stringify({ ...ns, ts: 0, ak: 0 }); if (tp === topicOf(ST.code, 'down') && key === ST.lastKey) return; if (tp === topicOf(ST.code, 'down')) ST.lastKey = key;
     const oldAsk = ST.state && ST.state.ask && ST.state.ask.id; ST.state = ns; ST.recvAt = Date.now(); ST.bxLeft = undefined;
     const known = ns.mode === 'zaun' ? (ns.top || []).some(x => x.id === ST.pid) : ns.mode === 'wall' ? !!(ns.pl && ns.pl[ST.pid]) : ns.solo ? ns.pmap && ns.pmap[ST.pid] !== undefined : ns.pl && ns.pl[ST.pid];
     if (ns.solo && ST.pid && ST.bname && !known && Date.now() - (ST.rejoinAt || 0) > 3000) { ST.rejoinAt = Date.now(); stuSend({ type: 'bjoin', pid: ST.pid, name: ST.bname }); }
@@ -5973,10 +6044,18 @@ function studentBoot() {
     if (ae && ae.tagName === 'INPUT' && oldAsk === newAsk && !(['boerse', 'markt', 'zaun', 'wall'].includes(ns.mode) && ae.id === 'bxname' && ST.pid)) return;
     if (oldAsk !== newAsk) { ST.draft = {}; }
     stuRender();
-  });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && ST.cl && !ST.cl.connected) ST.cl.reconnect(); });
 }
-function stuSend(obj) { if (single()) { netIn({ ...obj, dev: 'local', team: 0 }); return true; } if (!ST.cl || !ST.cl.connected) return false; ST.cl.publish(topicOf(ST.code, 'up'), JSON.stringify({ ...obj, dev: ST.dev, team: ST.team }), { qos: 1 }); return true; }
+function stuSend(obj) {
+  if (single()) { netIn({ ...obj, dev: 'local', team: 0 }); return true; }
+  // jede Eingabe bekommt eine Nummer und wird so lange nachgeschickt, bis das Board sie bestätigt
+  const m = { ...obj, dev: ST.dev, team: ST.team, sq: ++ST.seq }; lsSet('tp_seq_' + ST.code, String(ST.seq));
+  ST.out.push({ m, t: Date.now(), last: 0 }); stuFlush(); return true;
+}
+function stuFlush(force) {
+  if (!ST.out) return; const now = Date.now(); ST.out = ST.out.filter(e => now - e.t < 45000);
+  if (!ST.cl || !ST.cl.connected) return;
+  ST.out.forEach(e => { if (force || !e.last || now - e.last > 3500) { try { ST.cl.publish(topicOf(ST.code, 'up'), JSON.stringify(e.m), { qos: 1 }); } catch (x) { } e.last = now; } });
+}
 function stuJoin() { if (ST.team !== null) stuSend({ type: 'join' }); }
 function stuTeam(i) { ST.team = i; lsSet('tp_team_' + ST.code, String(i)); stuJoin(); stuRender(); }
 function stuSubmit(v) {
@@ -5990,7 +6069,7 @@ function stuToast(t) { const d = document.createElement('div'); d.className = 's
 function stuRender() {
   if (single()) { render(); return; }
   const s = ST.state; let h = '';
-  const st = ST.status === 'on' ? '' : `<div class="sstat">${ST.status === 'fail' ? '🔴 Keine Verbindung' : '⏳ Verbinde …'}</div>`;
+  const st = ST.status === 'fail' ? `<div class="sstat">🔴 Keine Verbindung</div>` : ST.status !== 'on' || ST.bad ? `<div class="sstat">📶 Verbindung wackelt – verbinde neu …${ST.out && ST.out.length ? ' Deine Eingabe wird nachgeschickt.' : ''} <button onclick="ST.k++;stuConnect()">🔄 Jetzt neu verbinden</button></div>` : '';
   if (!ST.code) h = `<div class="sbig">Kein Raum-Code im Link.</div>`;
   else if (!s) h = `<div class="sbig">😈<br>Verbinde mit der Show <b>${esc(ST.code)}</b> …</div>${ST.slow ? `<p class="muted" style="text-align:center">Das dauert ungewöhnlich lange. Ist das Gerät am Whiteboard verbunden (🟢)? Tipp: Am Handy WLAN aus- und mobile Daten einschalten, dann neu laden.</p>` : ''}`;
   else if (s.closed) h = `<div class="sbig">Die Show ist beendet. Danke fürs Mitspielen! 😈</div>`;
